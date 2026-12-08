@@ -1,0 +1,132 @@
+import React, { forwardRef, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import type { Language, MenuItem } from '../../types/restaurant';
+import { MenuCategoryIcon } from './LuxuryIcons';
+
+interface TiltMenuCardProps {
+  item: MenuItem;
+  lang: Language;
+  index: number;
+}
+
+export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function TiltMenuCard(
+  { item, lang, index },
+  forwardedRef
+) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 50 });
+  const [hovered, setHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current || window.innerWidth < 768) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * 10;
+    const rotateX = (0.5 - y) * 10;
+    setTilt({
+      rotateX,
+      rotateY,
+      glowX: x * 100,
+      glowY: y * 100,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    setTilt({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 50 });
+  };
+
+  const description = lang === 'fr' ? item.descriptionFr : item.descriptionEn;
+  const badge = lang === 'fr' ? item.badgeFr : item.badgeEn;
+
+  return (
+    <motion.article
+      ref={forwardedRef}
+      layout
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
+      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
+      style={{ perspective: 1000 }}
+      className="h-full"
+    >
+      <div
+        ref={cardRef}
+        data-cursor="expand"
+        onMouseEnter={() => setHovered(true)}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) translateY(${
+            hovered ? -4 : 0
+          }px)`,
+          transition: hovered ? 'transform 0.12s ease-out' : 'transform 0.45s ease-out',
+        }}
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-400/25 bg-noir-800 shadow-luxury transition-all duration-500 hover:border-gold-400/75 hover:shadow-goldGlow"
+      >
+        {/* Sophisticated gold & subtle warm orange specular sheen following pointer */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+          style={{
+            opacity: hovered ? 1 : 0,
+            background: `radial-gradient(circle 240px at ${tilt.glowX}% ${tilt.glowY}%, rgba(212, 175, 55, 0.16), rgba(232, 117, 50, 0.06) 45%, transparent 72%)`,
+          }}
+        />
+
+        {/* Dark Cinematic Dish Photography */}
+        <div className="relative aspect-[4/3] overflow-hidden bg-noir-950">
+          <img
+            src={item.image}
+            alt={lang === 'fr' ? item.nameFr : item.nameEn}
+            loading="lazy"
+            className="cinematic-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-noir-900 via-noir-900/20 to-transparent" />
+
+          {badge && (
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-gold-400/45 bg-noir-900/85 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-gold-300 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-flame-400" />
+              {badge}
+            </span>
+          )}
+
+          <div className="absolute bottom-3.5 right-4 rounded-full border border-gold-400/55 bg-noir-900/90 px-3.5 py-1.5 backdrop-blur-md">
+            <span className="font-serif text-base font-semibold tracking-wide text-gold-400">
+              {item.priceMad}
+            </span>
+          </div>
+        </div>
+
+        {/* Dish Copy: French dish name + English dish name + MAD price + short description */}
+        <div className="relative z-10 flex flex-1 flex-col justify-between p-6">
+          <div>
+            <h3 className="font-serif text-xl font-semibold leading-snug text-white transition-colors group-hover:text-gold-300">
+              {item.nameFr}
+            </h3>
+            <p className="mt-0.5 text-xs font-medium italic tracking-wide text-gold-400/90">
+              {item.nameEn}
+            </p>
+
+            <div className="my-3.5 h-px w-12 bg-gradient-to-r from-gold-400 to-flame-400/70 transition-all duration-500 group-hover:w-20" />
+
+            <p className="text-sm leading-relaxed text-warmgray">{description}</p>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between border-t border-gold-400/15 pt-3 text-[11px] uppercase tracking-[0.2em] text-warmgray/80">
+            <span className="inline-flex items-center gap-2">
+              <MenuCategoryIcon
+                category={item.category}
+                size={14}
+                className="text-gold-400/80 transition-transform duration-300 group-hover:scale-110 group-hover:text-gold-400"
+              />
+              <span>Les Fleurs</span>
+            </span>
+            <span className="font-semibold text-gold-400">{item.priceMad}</span>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+});

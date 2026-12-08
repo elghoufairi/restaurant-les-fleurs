@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .section-padding {
+    padding-block: clamp(4.5rem, 7vw, 7rem);
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-10;
+  }
+
+  .section-anchor {
+    scroll-margin-top: 7rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #111111;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #111111;
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom luxury black & gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Hairline gold & subtle warm orange gradient divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.55) 42%,
+    rgba(232, 117, 50, 0.45) 58%,
+    transparent 100%
+  );
+}
+
+/* Dark cinematic photo toning to harmonize photography with black & gold identity */
+.cinematic-photo {
+  filter: contrast(1.06) saturate(0.84) brightness(0.92);
+}
+
+@media (pointer: fine) {
+  #menu,
+  #menu * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

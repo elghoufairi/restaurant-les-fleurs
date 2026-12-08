@@ -1,0 +1,293 @@
+import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown, ChevronUp, Info, Search, X } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/restaurantData';
+import type { MenuCategoryId } from '../../types/restaurant';
+import { MenuCategoryIcon } from '../ui/LuxuryIcons';
+import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
+import { TiltMenuCard } from '../ui/TiltMenuCard';
+
+interface MenuSectionProps {
+  activeCategory: MenuCategoryId;
+  onSelectCategory: (category: MenuCategoryId) => void;
+}
+
+const INITIAL_ALL_COUNT = 12;
+
+export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionProps) {
+  const { lang, t } = useLanguage();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showAllInAllTab, setShowAllInAllTab] = useState(false);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: MENU_ITEMS.length };
+    for (const item of MENU_ITEMS) {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    }
+    return counts;
+  }, []);
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return MENU_ITEMS.filter((item) => {
+      const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+      if (!matchesCat) return false;
+      if (!q) return true;
+      return (
+        item.nameFr.toLowerCase().includes(q) ||
+        item.nameEn.toLowerCase().includes(q) ||
+        item.descriptionFr.toLowerCase().includes(q) ||
+        item.descriptionEn.toLowerCase().includes(q)
+      );
+    });
+  }, [activeCategory, searchQuery]);
+
+  const isTrimmed =
+    activeCategory === 'all' &&
+    !searchQuery.trim() &&
+    !showAllInAllTab &&
+    filteredItems.length > INITIAL_ALL_COUNT;
+
+  const displayedItems = isTrimmed
+    ? filteredItems.slice(0, INITIAL_ALL_COUNT)
+    : filteredItems;
+
+  const activeCategoryMeta = MENU_CATEGORIES.find((c) => c.id === activeCategory);
+
+  const handleCategoryClick = (category: MenuCategoryId) => {
+    onSelectCategory(category);
+    if (category !== 'all') {
+      setShowAllInAllTab(false);
+    }
+  };
+
+  return (
+    <section
+      id="menu"
+      className="section-anchor relative bg-noir-900 text-white section-padding"
+    >
+      <div className="section-container">
+        {/* Heading */}
+        <div className="mx-auto max-w-3xl text-center">
+          <RevealText>
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-flame-400" />
+              {t.menu.eyebrow}
+            </span>
+          </RevealText>
+
+          <RevealText delay={0.08}>
+            <h2 className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
+              {t.menu.title}
+            </h2>
+          </RevealText>
+
+          <BotanicalDivider tone="gold" className="my-6" />
+
+          <p className="text-base leading-relaxed text-warmgray sm:text-lg">
+            {t.menu.subtitle}
+          </p>
+        </div>
+
+        {/* Official Menu & Price Placeholder Notice */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          className="mx-auto mt-8 flex max-w-3xl items-start gap-3.5 rounded-2xl border border-gold-400/35 bg-noir-800 px-5 py-4 text-left shadow-luxury"
+        >
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-flame-400" strokeWidth={1.4} aria-hidden="true" />
+          <div className="text-xs leading-relaxed text-warmgray sm:text-sm">
+            <strong className="font-semibold text-gold-400">
+              {t.menu.placeholderBannerTitle} ({MENU_ITEMS.length} {t.menu.dishesWord}) :{' '}
+            </strong>
+            {t.menu.placeholderBannerText}
+          </div>
+        </motion.div>
+
+        {/* Search Input */}
+        <div className="mx-auto mt-8 max-w-md">
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-400"
+              strokeWidth={1.4}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t.menu.searchPlaceholder}
+              aria-label={t.menu.searchPlaceholder}
+              className="w-full rounded-full border border-gold-400/35 bg-noir-800 py-3 pl-11 pr-10 text-sm text-white placeholder:text-warmgray/60 transition focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/50"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={t.menu.clearSearch}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-warmgray transition hover:text-gold-400"
+              >
+                <X className="h-4 w-4" strokeWidth={1.4} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Animated Category Filters with Bespoke Culinary Icons */}
+        <div
+          role="tablist"
+          aria-label={t.menu.title}
+          className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === 'all'}
+            onClick={() => handleCategoryClick('all')}
+            className={`group relative rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
+              activeCategory === 'all'
+                ? 'text-noir-900'
+                : 'border border-gold-400/30 bg-noir-800 text-warmgray hover:border-gold-400 hover:text-white'
+            }`}
+          >
+            {activeCategory === 'all' && (
+              <motion.span
+                layoutId="menu-category-pill"
+                transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                className="absolute inset-0 rounded-full bg-gold-400 shadow-goldGlow"
+              />
+            )}
+            <span className="relative z-10 inline-flex items-center gap-2">
+              <MenuCategoryIcon
+                category="all"
+                size={15}
+                className={`transition-transform duration-300 group-hover:scale-110 ${
+                  activeCategory === 'all' ? 'text-noir-900' : 'text-gold-400'
+                }`}
+              />
+              <span>
+                {t.menu.allCategories} ({categoryCounts.all})
+              </span>
+            </span>
+          </button>
+
+          {MENU_CATEGORIES.map((category) => {
+            const isActive = activeCategory === category.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleCategoryClick(category.id)}
+                className={`group relative rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  isActive
+                    ? 'text-noir-900'
+                    : 'border border-gold-400/30 bg-noir-800 text-warmgray hover:border-gold-400 hover:text-white'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="menu-category-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gold-400 shadow-goldGlow"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <MenuCategoryIcon
+                    category={category.id}
+                    size={15}
+                    className={`transition-transform duration-300 group-hover:scale-110 ${
+                      isActive ? 'text-noir-900' : 'text-gold-400'
+                    }`}
+                  />
+                  <span>
+                    {lang === 'fr' ? category.labelFr : category.labelEn} (
+                    {categoryCounts[category.id] || 0})
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Selected Category Subtitle */}
+        {activeCategoryMeta && (
+          <motion.p
+            key={activeCategoryMeta.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-6 text-center font-serif text-lg italic text-gold-300"
+          >
+            {lang === 'fr' ? activeCategoryMeta.subtitleFr : activeCategoryMeta.subtitleEn}
+          </motion.p>
+        )}
+
+        {/* Menu Cards Grid */}
+        {displayedItems.length === 0 ? (
+          <div className="mt-14 rounded-2xl border border-gold-400/25 bg-noir-800 py-14 text-center">
+            <p className="font-serif text-2xl text-gold-300">{t.menu.noResults}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                onSelectCategory('all');
+              }}
+              className="mt-5 rounded-full border border-gold-400 px-6 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-400 transition hover:bg-gold-400 hover:text-noir-900"
+            >
+              {t.menu.clearSearch}
+            </button>
+          </div>
+        ) : (
+          <motion.div
+            layout
+            className="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+          >
+            <AnimatePresence mode="popLayout">
+              {displayedItems.map((item, idx) => (
+                <TiltMenuCard key={item.id} item={item} lang={lang} index={idx} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
+
+        {/* Expand / Collapse All Dishes Toggle when on "All Categories" */}
+        {activeCategory === 'all' &&
+          !searchQuery.trim() &&
+          filteredItems.length > INITIAL_ALL_COUNT && (
+            <div className="mt-12 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllInAllTab((prev) => !prev)}
+                className="group inline-flex items-center gap-3 rounded-full border border-gold-400/60 bg-noir-800 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 transition hover:border-gold-400 hover:bg-gold-400 hover:text-noir-900 hover:shadow-goldGlow"
+              >
+                {showAllInAllTab ? (
+                  <>
+                    <span>{t.menu.showLess}</span>
+                    <ChevronUp
+                      className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5"
+                      strokeWidth={1.4}
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      {t.menu.showAllPrefix} ({filteredItems.length})
+                    </span>
+                    <ChevronDown
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                      strokeWidth={1.4}
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+      </div>
+    </section>
+  );
+}
