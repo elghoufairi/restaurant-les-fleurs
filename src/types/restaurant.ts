@@ -76,6 +76,10 @@ export interface RestaurantConfig {
   addressEn: string;
   phoneDisplay: string | null;
   email: string | null;
+  whatsappNumber: string | null;
+  emailPlaceholder: string | null;
+  googleRating: number | null;
+  googleReviewCount: number | null;
   hoursFr: string;
   hoursEn: string;
   googleMapsEmbedUrl: string | null;

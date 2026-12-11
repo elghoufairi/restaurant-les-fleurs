@@ -17,6 +17,10 @@ export const RESTAURANT_CONFIG: RestaurantConfig = {
   addressEn: 'Avenue des FAR, Casablanca 20000, Morocco',
   phoneDisplay: '+212 5 22 31 27 35',
   email: null,
+  whatsappNumber: null,
+  emailPlaceholder: null,
+  googleRating: null,
+  googleReviewCount: null,
   hoursFr: 'Tous les jours · 07:00 – 00:30',
   hoursEn: 'Daily · 07:00 – 00:30',
   googleMapsEmbedUrl:

@@ -125,7 +125,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
               </p>
               <div className="mt-3 flex items-center gap-3">
                 <a
-                  href={RESTAURANT_CONFIG.instagramUrl}
+                  href={RESTAURANT_CONFIG.instagramUrl ?? undefined}
                   aria-label="Instagram Restaurant Les Fleurs"
                   className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
                 >

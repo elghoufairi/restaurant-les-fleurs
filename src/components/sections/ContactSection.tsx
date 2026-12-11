@@ -158,7 +158,7 @@ export function ContactSection() {
                     {t.contact.emailLabel}
                   </p>
                   <p className="mt-1 text-sm text-warmgray">
-                    {RESTAURANT_CONFIG.emailPlaceholder}
+                    {RESTAURANT_CONFIG.emailPlaceholder ?? t.contact.form.emailPlaceholder}
                   </p>
                 </div>
               </div>
