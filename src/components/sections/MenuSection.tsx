@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, ChevronUp, Info, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/restaurantData';
-import type { MenuCategoryId } from '../../types/restaurant';
+import type { MenuCategoryId, MenuItem } from '../../types/restaurant';
 import { MenuCategoryIcon } from '../ui/LuxuryIcons';
 import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
 import { TiltMenuCard } from '../ui/TiltMenuCard';
@@ -19,6 +19,36 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
   const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllInAllTab, setShowAllInAllTab] = useState(false);
+  const categoryFiltersRef = useRef<HTMLDivElement>(null);
+  const previousCategoryRef = useRef(activeCategory);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (previousCategoryRef.current === activeCategory) return;
+    previousCategoryRef.current = activeCategory;
+
+    if (window.matchMedia('(max-width: 639px)').matches) {
+      const filterRow = categoryFiltersRef.current;
+      const selectedFilter = filterRow?.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!filterRow || !selectedFilter) return;
+
+      const rowBounds = filterRow.getBoundingClientRect();
+      const filterBounds = selectedFilter.getBoundingClientRect();
+      const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+      if (filterBounds.left < rowBounds.left) {
+        filterRow.scrollBy({
+          left: filterBounds.left - rowBounds.left - 12,
+          behavior: scrollBehavior,
+        });
+      } else if (filterBounds.right > rowBounds.right) {
+        filterRow.scrollBy({
+          left: filterBounds.right - rowBounds.right + 12,
+          behavior: scrollBehavior,
+        });
+      }
+    }
+  }, [activeCategory, prefersReducedMotion]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: MENU_ITEMS.length };
@@ -37,6 +67,8 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
       return (
         item.nameFr.toLowerCase().includes(q) ||
         item.nameEn.toLowerCase().includes(q) ||
+        item.groupFr.toLowerCase().includes(q) ||
+        item.groupEn.toLowerCase().includes(q) ||
         item.descriptionFr.toLowerCase().includes(q) ||
         item.descriptionEn.toLowerCase().includes(q)
       );
@@ -52,6 +84,19 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
   const displayedItems = isTrimmed
     ? filteredItems.slice(0, INITIAL_ALL_COUNT)
     : filteredItems;
+
+  const displayedGroups = useMemo(() => {
+    const groups: Array<{ groupFr: string; groupEn: string; items: MenuItem[] }> = [];
+    displayedItems.forEach((item) => {
+      let group = groups[groups.length - 1];
+      if (!group || group.groupFr !== item.groupFr) {
+        group = { groupFr: item.groupFr, groupEn: item.groupEn, items: [] };
+        groups.push(group);
+      }
+      group.items.push(item);
+    });
+    return groups;
+  }, [displayedItems]);
 
   const activeCategoryMeta = MENU_CATEGORIES.find((c) => c.id === activeCategory);
 
@@ -90,22 +135,6 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
           </p>
         </div>
 
-        {/* Official Menu & Price Placeholder Notice */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          className="mx-auto mt-8 flex max-w-3xl items-start gap-3.5 rounded-2xl border border-gold-400/35 bg-noir-800 px-5 py-4 text-left shadow-luxury"
-        >
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-flame-400" strokeWidth={1.4} aria-hidden="true" />
-          <div className="text-xs leading-relaxed text-warmgray sm:text-sm">
-            <strong className="font-semibold text-gold-400">
-              {t.menu.placeholderBannerTitle} ({MENU_ITEMS.length} {t.menu.dishesWord}) :{' '}
-            </strong>
-            {t.menu.placeholderBannerText}
-          </div>
-        </motion.div>
-
         {/* Search Input */}
         <div className="mx-auto mt-8 max-w-md">
           <div className="relative">
@@ -137,16 +166,18 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
 
         {/* Animated Category Filters with Bespoke Culinary Icons */}
         <div
+          ref={categoryFiltersRef}
           role="tablist"
+          aria-orientation="horizontal"
           aria-label={t.menu.title}
-          className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+          className="menu-category-scroll -mx-4 mt-8 flex flex-nowrap items-center justify-start gap-2.5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 pb-2 scroll-smooth sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeCategory === 'all'}
             onClick={() => handleCategoryClick('all')}
-            className={`group relative rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
+            className={`group relative shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
               activeCategory === 'all'
                 ? 'text-noir-900'
                 : 'border border-gold-400/30 bg-noir-800 text-warmgray hover:border-gold-400 hover:text-white'
@@ -182,7 +213,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleCategoryClick(category.id)}
-                className={`group relative rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                className={`group relative shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                   isActive
                     ? 'text-noir-900'
                     : 'border border-gold-400/30 bg-noir-800 text-warmgray hover:border-gold-400 hover:text-white'
@@ -243,13 +274,26 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
         ) : (
           <motion.div
             layout
-            className="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+            className="mt-12 space-y-12"
           >
-            <AnimatePresence mode="popLayout">
-              {displayedItems.map((item, idx) => (
-                <TiltMenuCard key={item.id} item={item} lang={lang} index={idx} />
-              ))}
-            </AnimatePresence>
+            {displayedGroups.map((group) => (
+              <div key={group.groupFr}>
+                <h3 className="mb-5 flex items-center gap-4 font-serif text-2xl font-medium text-gold-300 sm:text-3xl">
+                  <span>{lang === 'fr' ? group.groupFr : group.groupEn}</span>
+                  <span className="h-px flex-1 bg-gold-400/25" aria-hidden="true" />
+                </h3>
+                <motion.div
+                  layout
+                  className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+                >
+                  <AnimatePresence mode="popLayout">
+                    {group.items.map((item, idx) => (
+                      <TiltMenuCard key={item.id} item={item} lang={lang} index={idx} />
+                    ))}
+                  </AnimatePresence>
+                </motion.div>
+              </div>
+            ))}
           </motion.div>
         )}
 

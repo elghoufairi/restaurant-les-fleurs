@@ -7,8 +7,8 @@ export type MenuCategoryId =
   | 'grillades'
   | 'marocain'
   | 'bistro'
+  | 'omelettes'
   | 'desserts'
-  | 'petit_dejeuner'
   | 'boissons';
 
 export interface MenuCategory {
@@ -22,9 +22,11 @@ export interface MenuCategory {
 export interface MenuItem {
   id: string;
   category: Exclude<MenuCategoryId, 'all'>;
+  groupFr: string;
+  groupEn: string;
   nameFr: string;
   nameEn: string;
-  priceMad: string;
+  priceMad: string | null;
   descriptionFr: string;
   descriptionEn: string;
   image: string;
@@ -73,15 +75,12 @@ export interface RestaurantConfig {
   addressFr: string;
   addressEn: string;
   phoneDisplay: string | null;
-  whatsappNumber: string | null;
-  emailPlaceholder: string;
+  email: string | null;
   hoursFr: string;
   hoursEn: string;
   googleMapsEmbedUrl: string | null;
   googleReviewsUrl: string;
-  googleRating: number;
-  googleReviewCount: number;
   directionsUrl: string;
-  instagramUrl: string;
-  facebookUrl: string;
+  instagramUrl: string | null;
+  facebookUrl: string | null;
 }

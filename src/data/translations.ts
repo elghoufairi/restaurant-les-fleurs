@@ -56,6 +56,7 @@ export interface TranslationSchema {
     showAllPrefix: string;
     showLess: string;
     dishesWord: string;
+    priceNotListed: string;
     placeholderBannerTitle: string;
     placeholderBannerText: string;
     frenchLabel: string;
@@ -246,6 +247,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       showAllPrefix: 'Afficher toute la carte',
       showLess: 'Réduire l’affichage',
       dishesWord: 'sélections',
+      priceNotListed: 'Prix non indiqué',
       placeholderBannerTitle: 'Carte officielle chargée',
       placeholderBannerText:
         'Tous les plats et boissons ci-dessous correspondent à votre carte officielle. Les tarifs restent indiqués en « — MAD » tant que la grille tarifaire exacte n’est pas fournie.',
@@ -465,6 +467,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       showAllPrefix: 'View full menu',
       showLess: 'Show fewer items',
       dishesWord: 'items',
+      priceNotListed: 'Price not listed',
       placeholderBannerTitle: 'Official Menu Loaded',
       placeholderBannerText:
         'All dishes and beverages below reflect your official menu. Prices remain shown as “— MAD” placeholders until exact MAD pricing is provided.',

@@ -1,6 +1,8 @@
 import React, { forwardRef, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { Language, MenuItem } from '../../types/restaurant';
+import { getMenuImageAltText } from '../../data/imageAltText';
+import { TRANSLATIONS } from '../../data/translations';
 import { MenuCategoryIcon } from './LuxuryIcons';
 
 interface TiltMenuCardProps {
@@ -18,7 +20,10 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
   const [hovered, setHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current || window.innerWidth < 768) return;
+    if (
+      !cardRef.current ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
@@ -39,6 +44,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
 
   const description = lang === 'fr' ? item.descriptionFr : item.descriptionEn;
   const badge = lang === 'fr' ? item.badgeFr : item.badgeEn;
+  const price = item.priceMad ?? TRANSLATIONS[lang].menu.priceNotListed;
 
   return (
     <motion.article
@@ -54,7 +60,11 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
       <div
         ref={cardRef}
         data-cursor="expand"
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={() => {
+          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            setHovered(true);
+          }
+        }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
@@ -63,7 +73,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
           }px)`,
           transition: hovered ? 'transform 0.12s ease-out' : 'transform 0.45s ease-out',
         }}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-400/25 bg-noir-800 shadow-luxury transition-all duration-500 hover:border-gold-400/75 hover:shadow-goldGlow"
+        className="touch-hover-static group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-400/25 bg-noir-800 shadow-luxury transition-all duration-500 hover:border-gold-400/75 hover:shadow-goldGlow"
       >
         {/* Sophisticated gold & subtle warm orange specular sheen following pointer */}
         <div
@@ -79,7 +89,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
         <div className="relative aspect-[4/3] overflow-hidden bg-noir-950">
           <img
             src={item.image}
-            alt={lang === 'fr' ? item.nameFr : item.nameEn}
+            alt={getMenuImageAltText(item.image, lang)}
             loading="lazy"
             className="cinematic-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
@@ -94,7 +104,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
 
           <div className="absolute bottom-3.5 right-4 rounded-full border border-gold-400/55 bg-noir-900/90 px-3.5 py-1.5 backdrop-blur-md">
             <span className="font-serif text-base font-semibold tracking-wide text-gold-400">
-              {item.priceMad}
+              {price}
             </span>
           </div>
         </div>
@@ -111,7 +121,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
 
             <div className="my-3.5 h-px w-12 bg-gradient-to-r from-gold-400 to-flame-400/70 transition-all duration-500 group-hover:w-20" />
 
-            <p className="text-sm leading-relaxed text-warmgray">{description}</p>
+            {description && <p className="text-sm leading-relaxed text-warmgray">{description}</p>}
           </div>
 
           <div className="mt-5 flex items-center justify-between border-t border-gold-400/15 pt-3 text-[11px] uppercase tracking-[0.2em] text-warmgray/80">
@@ -123,7 +133,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
               />
               <span>Les Fleurs</span>
             </span>
-            <span className="font-semibold text-gold-400">{item.priceMad}</span>
+            <span className="font-semibold text-gold-400">{price}</span>
           </div>
         </div>
       </div>

@@ -216,16 +216,6 @@ export function InstagramCrestIcon({ size = 18, className = '', ...props }: Luxu
   );
 }
 
-/** Minimalist WhatsApp Messaging Icon */
-export function WhatsAppCrestIcon({ size = 18, className = '', ...props }: LuxuryIconProps) {
-  return (
-    <svg {...baseProps(size, className)} {...props}>
-      <path d="M20 11.6C20 15.9 16.4 19.4 12 19.4C10.6 19.4 9.2 19 8 18.4L4 19.6L5.2 15.8C4.4 14.5 4 13.1 4 11.6C4 7.3 7.6 3.8 12 3.8C16.4 3.8 20 7.3 20 11.6Z" />
-      <path d="M9.5 9.2C9.8 11.6 11.8 13.6 14.2 13.9" />
-    </svg>
-  );
-}
-
 /** Resolves the right custom culinary icon for any menu category */
 export function MenuCategoryIcon({
   category,
@@ -249,10 +239,10 @@ export function MenuCategoryIcon({
       return <TagineIcon size={size} className={className} />;
     case 'bistro':
       return <BistroPlateIcon size={size} className={className} />;
+    case 'omelettes':
+      return <BreakfastSunIcon size={size} className={className} />;
     case 'desserts':
       return <PatisserieIcon size={size} className={className} />;
-    case 'petit_dejeuner':
-      return <BreakfastSunIcon size={size} className={className} />;
     case 'boissons':
       return <MoroccanDrinkIcon size={size} className={className} />;
   }
