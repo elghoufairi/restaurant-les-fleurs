@@ -139,7 +139,7 @@ export function GallerySection() {
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.45 }}
                   data-cursor="expand"
-                  className={`group relative overflow-hidden rounded-2xl border border-gold-400/45 bg-noir-900 text-left shadow-luxury transition-all duration-300 hover:border-gold-400 hover:shadow-goldGlow focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${spanClasses}`}
+                  className={`touch-hover-static group relative overflow-hidden rounded-2xl border border-gold-400/45 bg-noir-900 text-left shadow-luxury transition-all duration-300 hover:border-gold-400 hover:shadow-goldGlow focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${spanClasses}`}
                 >
                   <img
                     src={item.image}
@@ -150,7 +150,7 @@ export function GallerySection() {
 
                   <div className="absolute inset-0 bg-gradient-to-t from-noir-950/90 via-noir-950/25 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
 
-                  <span className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/80 text-gold-400 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
+                  <span className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/80 text-gold-400 opacity-100 backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 sm:opacity-0">
                     <Expand className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />
                   </span>
 
@@ -177,7 +177,7 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-[85] flex items-center justify-center bg-noir-950/95 p-4 backdrop-blur-xl"
+            className="safe-area-modal-backdrop fixed inset-0 z-[85] flex items-center justify-center overflow-y-auto bg-noir-950/95 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
             aria-label={lang === 'fr' ? activeItem.titleFr : activeItem.titleEn}
@@ -187,13 +187,13 @@ export function GallerySection() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-gold-400/40 bg-noir-900 shadow-luxury"
+              className="gallery-lightbox-panel relative w-full max-w-4xl overflow-hidden rounded-3xl border border-gold-400/40 bg-noir-900 shadow-luxury"
             >
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label={t.gallery.closeLightbox}
-                className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400"
+                className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400 sm:right-4 sm:top-4"
               >
                 <X className="h-5 w-5" strokeWidth={1.4} />
               </button>
@@ -208,7 +208,7 @@ export function GallerySection() {
                       )
                     }
                     aria-label={t.gallery.prevImage}
-                    className="absolute left-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400"
+                    className="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400 sm:left-4"
                   >
                     <ChevronLeft className="h-5 w-5" strokeWidth={1.4} />
                   </button>
@@ -216,14 +216,14 @@ export function GallerySection() {
                     type="button"
                     onClick={() => setActiveIndex((activeIndex + 1) % visibleItems.length)}
                     aria-label={t.gallery.nextImage}
-                    className="absolute right-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400"
+                    className="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400 sm:right-4"
                   >
                     <ChevronRight className="h-5 w-5" strokeWidth={1.4} />
                   </button>
                 </>
               )}
 
-              <div className="aspect-[16/10] max-h-[75vh] w-full bg-noir-950">
+              <div className="gallery-lightbox-image aspect-[16/10] w-full shrink-0 bg-noir-950">
                 <img
                   src={activeItem.image}
                   alt={lang === 'fr' ? activeItem.titleFr : activeItem.titleEn}

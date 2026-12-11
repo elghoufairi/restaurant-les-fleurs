@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { getMenuImageAltText } from '../../data/imageAltText';
 import { SPECIALITIES } from '../../data/restaurantData';
-import { SectionPetalsCanvas } from '../three/SectionPetalsCanvas';
 import {
   FlameGrillIcon,
   SeafoodWaveIcon,
@@ -24,9 +24,6 @@ export function SpecialitiesSection() {
       id="specialites"
       className="section-anchor relative overflow-hidden border-y border-gold-400/20 bg-noir-950 text-white section-padding"
     >
-      {/* Ambient 3D gold & cream petals on desktop */}
-      <SectionPetalsCanvas />
-
       <div className="section-container relative z-10">
         <div className="mx-auto max-w-3xl text-center">
           <RevealText>
@@ -69,7 +66,7 @@ export function SpecialitiesSection() {
                     <div className="aspect-[16/10] overflow-hidden">
                       <img
                         src={item.image}
-                        alt={lang === 'fr' ? item.titleFr : item.titleEn}
+                        alt={getMenuImageAltText(item.image, lang)}
                         loading="lazy"
                         className="cinematic-photo h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                       />

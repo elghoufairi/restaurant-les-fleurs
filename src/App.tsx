@@ -15,12 +15,12 @@ import { ContactSection } from './components/sections/ContactSection';
 import { BotanicalCursor } from './components/ui/BotanicalCursor';
 import { ScrollingChefIcon } from './components/ui/ScrollingChefIcon';
 import { PageTransitionCurtain } from './components/ui/MotionPrimitives';
-import { ReservationModal } from './components/ui/ReservationModal';
 import { CuisineFlagSlider } from './components/ui/CuisineFlagSlider';
+import { SectionReveal } from './components/ui/SectionReveal';
+import { DeferredSectionPetalsCanvas } from './components/three/DeferredSectionPetalsCanvas';
 import type { MenuCategoryId } from './types/restaurant';
 
 export function App() {
-  const [reserveOpen, setReserveOpen] = useState(false);
   const [activeMenuCategory, setActiveMenuCategory] = useState<MenuCategoryId>('all');
 
   useEffect(() => {
@@ -40,29 +40,31 @@ export function App() {
         <div className="relative min-h-screen bg-noir-900 text-white">
           <PageTransitionCurtain />
           <BotanicalCursor />
+          <DeferredSectionPetalsCanvas />
 
-          <Navbar onOpenReserve={() => setReserveOpen(true)} />
+          <Navbar />
           <ScrollingChefIcon />
 
-          <main>
-            <HeroSection onOpenReserve={() => setReserveOpen(true)} />
+          <main className="relative z-10">
+            <HeroSection />
             <AboutSection />
-            <CuisineFlagSlider />
+            <SectionReveal><CuisineFlagSlider /></SectionReveal>
             <MenuSection
               activeCategory={activeMenuCategory}
               onSelectCategory={setActiveMenuCategory}
             />
             <SpecialitiesSection />
-            <ChefsSection />
+            <SectionReveal><ChefsSection /></SectionReveal>
             <GallerySection />
-            <ReviewsSection />
+            <SectionReveal><ReviewsSection /></SectionReveal>
             <LocationSection />
             <ContactSection />
           </main>
 
-          <Footer onSelectCategory={setActiveMenuCategory} />
+          <div className="relative z-10">
+            <Footer onSelectCategory={setActiveMenuCategory} />
+          </div>
 
-          <ReservationModal open={reserveOpen} onClose={() => setReserveOpen(false)} />
         </div>
       </LanguageProvider>
     </MotionConfig>

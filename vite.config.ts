@@ -7,7 +7,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
+          'three-core': ['three'],
+          'fiber-renderer': ['@react-three/fiber'],
+          'drei-effects': ['@react-three/drei'],
           motion: ['framer-motion'],
         },
       },

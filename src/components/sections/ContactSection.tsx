@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
-import { WhatsAppCrestIcon } from '../ui/LuxuryIcons';
 import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
 
 export function ContactSection() {
@@ -36,10 +35,6 @@ export function ContactSection() {
     setPhone('');
     setMessage('');
   };
-
-  const whatsappHref = RESTAURANT_CONFIG.whatsappNumber
-    ? `https://wa.me/${RESTAURANT_CONFIG.whatsappNumber.replace(/\D/g, '')}`
-    : null;
 
   return (
     <section
@@ -108,61 +103,24 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* WhatsApp Card */}
-            <div className="group rounded-2xl border border-gold-400/25 bg-noir-800 p-6 transition hover:border-gold-400/60">
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-400/40 bg-noir-900 text-gold-400 transition-transform duration-300 group-hover:scale-105">
-                  <WhatsAppCrestIcon size={18} />
-                </div>
-                <div className="flex-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">
-                    {t.contact.whatsappLabel}
-                  </p>
-                  {whatsappHref ? (
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-noir-900 transition hover:bg-gold-300 hover:shadow-goldGlow"
-                    >
-                      <WhatsAppCrestIcon size={15} />
-                      <span>{t.contact.whatsappBtnActive}</span>
-                    </a>
-                  ) : (
-                    <>
-                      <button
-                        type="button"
-                        disabled
-                        className="mt-3 inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-gold-400/30 bg-noir-900 px-4 py-2 text-xs font-medium text-warmgray"
-                      >
-                        <WhatsAppCrestIcon size={15} className="text-flame-400" />
-                        <span>{t.contact.whatsappBtnPlaceholder}</span>
-                      </button>
-                      <p className="mt-2 text-xs leading-relaxed text-warmgray/75">
-                        {t.contact.whatsappPlaceholderNote}
-                      </p>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Email Card */}
-            <div className="group rounded-2xl border border-gold-400/25 bg-noir-800 p-6 transition hover:border-gold-400/60">
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-400/40 bg-noir-900 text-gold-400 transition-transform duration-300 group-hover:scale-105">
+            {RESTAURANT_CONFIG.email && (
+              <a
+                href={`mailto:${RESTAURANT_CONFIG.email}`}
+                className="group flex items-start gap-4 rounded-2xl border border-gold-400/25 bg-noir-800 p-6 transition hover:border-gold-400/60"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-400/40 bg-noir-900 text-gold-400 transition-transform duration-300 group-hover:scale-105">
                   <Mail className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">
+                </span>
+                <span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">
                     {t.contact.emailLabel}
-                  </p>
-                  <p className="mt-1 text-sm text-warmgray">
-                    {RESTAURANT_CONFIG.emailPlaceholder}
-                  </p>
-                </div>
-              </div>
-            </div>
+                  </span>
+                  <span className="mt-1 block text-sm text-warmgray">
+                    {RESTAURANT_CONFIG.email}
+                  </span>
+                </span>
+              </a>
+            )}
 
             {/* Google Maps Directions Card */}
             <a

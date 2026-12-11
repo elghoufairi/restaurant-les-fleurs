@@ -57,8 +57,6 @@ export interface TranslationSchema {
     showLess: string;
     dishesWord: string;
     priceNotListed: string;
-    placeholderBannerTitle: string;
-    placeholderBannerText: string;
     frenchLabel: string;
     englishLabel: string;
   };
@@ -88,16 +86,11 @@ export interface TranslationSchema {
     eyebrow: string;
     title: string;
     subtitle: string;
-    starsLabel: string;
-    ratingLabel: string;
-    ratingOutOf: string;
-    reviewCountLabel: string;
     cardTitle: string;
     cardText: string;
     cta: string;
     directionsCta: string;
     addressLabel: string;
-    snapshotNote: string;
     imageAlt: string;
   };
   chefs: {
@@ -122,8 +115,8 @@ export interface TranslationSchema {
     addressLabel: string;
     hoursLabel: string;
     directionsBtn: string;
-    mapPlaceholderTitle: string;
-    mapPlaceholderDesc: string;
+    mapUnavailableTitle: string;
+    mapUnavailableDesc: string;
     mapBadge: string;
   };
   contact: {
@@ -132,10 +125,6 @@ export interface TranslationSchema {
     subtitle: string;
     phoneLabel: string;
     phonePlaceholder: string;
-    whatsappLabel: string;
-    whatsappBtnActive: string;
-    whatsappBtnPlaceholder: string;
-    whatsappPlaceholderNote: string;
     emailLabel: string;
     directionsLabel: string;
     form: {
@@ -161,26 +150,6 @@ export interface TranslationSchema {
       successBody: string;
       sendAnother: string;
     };
-  };
-  reservation: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    dateLabel: string;
-    timeLabel: string;
-    guestsLabel: string;
-    seatingLabel: string;
-    seatingOptions: string[];
-    nameLabel: string;
-    phoneLabel: string;
-    notesLabel: string;
-    notesPlaceholder: string;
-    confirmBtn: string;
-    successTitle: string;
-    successBody: string;
-    closeBtn: string;
-    guestWord: string;
-    guestsWord: string;
   };
   footer: {
     tagline: string;
@@ -209,31 +178,32 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     hero: {
       eyebrow: 'Casablanca · Maroc',
-      title: 'Restaurant Les Fleurs',
-      tagline: 'Une expérience culinaire unique à Casablanca',
-      subtitle: 'Découvrez une cuisine raffinée dans un cadre élégant et chaleureux.',
+      title: 'Restaurant marocain à Casablanca',
+      tagline: 'Restaurant Les Fleurs · Avenue des FAR',
+      subtitle:
+        'Une carte de cuisine marocaine, de grillades, de poissons et de fruits de mer, complétée par des options méditerranéennes et internationales.',
       ctaMenu: 'Découvrir notre menu',
       ctaReserve: 'Réserver une table',
       scrollLabel: 'Défiler pour explorer',
       interactiveHint: 'Fleur 3D interactive · Déplacez votre curseur',
     },
     about: {
-      eyebrow: 'Art de Vivre & Gastronomie',
-      title: 'Notre Histoire',
+      eyebrow: 'Restaurant Les Fleurs · Casablanca',
+      title: 'Cuisine marocaine et carte variée',
       leadQuote:
-        "Bienvenue au Restaurant Les Fleurs, un lieu où la passion culinaire rencontre l'élégance. Nous vous invitons à découvrir une expérience gastronomique unique, dans une atmosphère chaleureuse et raffinée.",
+        'Restaurant Les Fleurs vous accueille avenue des FAR à Casablanca avec une carte de cuisine marocaine et des options méditerranéennes et internationales.',
       bodyPrimary:
-        'Pensé comme un jardin d’hiver contemporain au cœur de Casablanca, notre établissement célèbre l’harmonie entre la fraîcheur botanique, les saveurs méditerranéennes et l’hospitalité marocaine.',
+        'À la carte, les spécialités marocaines côtoient les grillades, les poissons et fruits de mer ainsi que des propositions méditerranéennes et internationales.',
       bodySecondary:
-        'Chaque détail — des compositions florales renouvelées aux arts de la table en grès ivoire et laiton doré — accompagne un moment suspendu, conçu pour vos déjeuners d’affaires, dîners intimes et célébrations.',
-      pillarOneTitle: 'Savoir-Faire Culinaire',
-      pillarOneText: 'Produits sélectionnés avec exigence et cuissons de précision.',
-      pillarTwoTitle: 'Écrin Floral & Or',
-      pillarTwoText: 'Une atmosphère feutrée mêlant noir profond, reflets dorés et fleurs fraîches.',
-      pillarThreeTitle: 'Accueil Sur-Mesure',
-      pillarThreeText: 'Un service attentif, discret et profondément chaleureux.',
-      captionLeft: 'La grande salle — Avenue des FAR, Casablanca',
-      captionRight: 'Terrasse & Gastronomie Les Fleurs',
+        'Consultez les catégories de la carte — entrées, poissons et fruits de mer, grillades, tajines, couscous, pastillas, desserts et boissons — puis contactez le restaurant pour confirmer les plats et tarifs disponibles.',
+      pillarOneTitle: 'Cuisine marocaine',
+      pillarOneText: 'Tajines, couscous et pastillas figurent parmi les catégories de la carte.',
+      pillarTwoTitle: 'Poissons, fruits de mer & grillades',
+      pillarTwoText: 'Retrouvez ces catégories et leurs plats dans la carte du restaurant.',
+      pillarThreeTitle: 'Carte variée',
+      pillarThreeText: 'Des options méditerranéennes et internationales complètent la cuisine marocaine.',
+      captionLeft: 'Salle intérieure du Restaurant Les Fleurs, Casablanca',
+      captionRight: 'Terrasse du Restaurant Les Fleurs, Casablanca',
     },
     menu: {
       eyebrow: 'Gastronomie & Saveurs',
@@ -248,9 +218,6 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       showLess: 'Réduire l’affichage',
       dishesWord: 'sélections',
       priceNotListed: 'Prix non indiqué',
-      placeholderBannerTitle: 'Carte officielle chargée',
-      placeholderBannerText:
-        'Tous les plats et boissons ci-dessous correspondent à votre carte officielle. Les tarifs restent indiqués en « — MAD » tant que la grille tarifaire exacte n’est pas fournie.',
       frenchLabel: 'FR',
       englishLabel: 'EN',
     },
@@ -280,17 +247,12 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     reviews: {
       eyebrow: 'Avis & Expériences',
-      ratingLabel: 'Note Google',
-      ratingOutOf: 'sur 5',
-      reviewCountLabel: 'avis',
       directionsCta: 'Nous trouver',
       addressLabel: 'Adresse',
-      snapshotNote: 'La note et le nombre d’avis peuvent évoluer. Consultez Google pour les données à jour.',
       imageAlt: 'Salle du Restaurant Les Fleurs à Casablanca',
       title: 'Les avis de nos visiteurs',
       subtitle:
         'Découvrez les expériences partagées sur Google et préparez votre prochaine visite.',
-      starsLabel: 'Avis sur Google',
       cardTitle: 'Partagez votre expérience',
       cardText:
         'Consultez les derniers retours sur notre fiche Google Maps, puis laissez le vôtre après votre visite.',
@@ -338,10 +300,10 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       addressLabel: 'Adresse',
       hoursLabel: 'Horaires',
       directionsBtn: 'Obtenir l’itinéraire',
-      mapPlaceholderTitle: 'Emplacement Google Maps vérifié à insérer',
-      mapPlaceholderDesc:
-        'Aucune coordonnée ou adresse exacte n’étant fournie dans le contexte du projet, cet espace préserve l’intégration pour votre lien Google Maps vérifié.',
-      mapBadge: 'Casablanca · Carte prête pour intégration',
+      mapUnavailableTitle: 'Carte indisponible pour le moment',
+      mapUnavailableDesc:
+        'La carte ne s’est pas chargée. Retrouvez l’adresse ci-dessous et ouvrez Google Maps pour obtenir votre itinéraire.',
+      mapBadge: 'Casablanca · Localisation',
     },
     contact: {
       eyebrow: 'Conciergerie & Informations',
@@ -350,11 +312,6 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         'Pour toute demande particulière, privatisation ou information complémentaire, notre équipe reste à votre écoute.',
       phoneLabel: 'Téléphone',
       phonePlaceholder: '+212 [Numéro de téléphone à compléter]',
-      whatsappLabel: 'WhatsApp',
-      whatsappBtnActive: 'Écrire sur WhatsApp',
-      whatsappBtnPlaceholder: 'WhatsApp — Numéro à configurer',
-      whatsappPlaceholderNote:
-        'Le bouton WhatsApp s’activera automatiquement dès que le numéro officiel sera renseigné.',
       emailLabel: 'E-mail',
       directionsLabel: 'Itinéraire Google Maps',
       form: {
@@ -382,27 +339,6 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         sendAnother: 'Envoyer un autre message',
       },
     },
-    reservation: {
-      eyebrow: 'Expérience Sur-Mesure',
-      title: 'Réserver une table',
-      subtitle: 'Préparez votre venue au Restaurant Les Fleurs à Casablanca.',
-      dateLabel: 'Date souhaitée',
-      timeLabel: 'Horaire',
-      guestsLabel: 'Convives',
-      seatingLabel: 'Espace préféré',
-      seatingOptions: ['Salle Botanique', 'Salon Intime', 'Table Près des Arches'],
-      nameLabel: 'Nom de la réservation',
-      phoneLabel: 'Téléphone ou E-mail',
-      notesLabel: 'Notes ou allergies (optionnel)',
-      notesPlaceholder: 'Anniversaire, bouquet sur table, allergie alimentaire...',
-      confirmBtn: 'Confirmer la demande',
-      successTitle: 'Demande de réservation prête',
-      successBody:
-        'Votre demande a été enregistrée dans cette interface. Ajoutez le numéro WhatsApp ou l’API du restaurant pour automatiser l’envoi.',
-      closeBtn: 'Fermer',
-      guestWord: 'personne',
-      guestsWord: 'personnes',
-    },
     footer: {
       tagline:
         'Une expérience culinaire unique à Casablanca, entre raffinement botanique et gastronomie chaleureuse.',
@@ -429,31 +365,32 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     hero: {
       eyebrow: 'Casablanca · Morocco',
-      title: 'Restaurant Les Fleurs',
-      tagline: 'A unique culinary experience in Casablanca',
-      subtitle: 'Discover refined cuisine in an elegant and welcoming setting.',
+      title: 'Moroccan Restaurant in Casablanca',
+      tagline: 'Restaurant Les Fleurs · Avenue des FAR',
+      subtitle:
+        'Explore Moroccan cuisine, grills, fish and seafood, alongside Mediterranean and international options.',
       ctaMenu: 'Explore our menu',
       ctaReserve: 'Book a table',
       scrollLabel: 'Scroll to explore',
       interactiveHint: 'Interactive 3D blossom · Move your cursor',
     },
     about: {
-      eyebrow: 'Art of Living & Gastronomy',
-      title: 'Notre Histoire',
+      eyebrow: 'Restaurant Les Fleurs · Casablanca',
+      title: 'Moroccan cuisine and a varied menu',
       leadQuote:
-        'Welcome to Restaurant Les Fleurs, a sanctuary where culinary passion meets timeless elegance. We invite you to experience bespoke gastronomy in a warm and refined atmosphere.',
+        'Restaurant Les Fleurs is on Avenue des FAR in Casablanca, with Moroccan cuisine alongside Mediterranean and international options.',
       bodyPrimary:
-        'Conceived as a contemporary botanical conservatory in the heart of Casablanca, our dining room celebrates the harmony between floral poise, coastal freshness, and Moroccan hospitality.',
+        'The menu brings Moroccan dishes together with grills, fish and seafood, as well as Mediterranean and international options.',
       bodySecondary:
-        'Every detail — from fresh morning blossoms to ivory stoneware and brushed brass — frames an unhurried moment designed for intimate dinners, business luncheons, and memorable gatherings.',
-      pillarOneTitle: 'Culinary Craft',
-      pillarOneText: 'Thoughtfully sourced ingredients prepared with precision.',
-      pillarTwoTitle: 'Floral & Gold Sanctuary',
-      pillarTwoText: 'A serene palette of deep obsidian black, burnished gold, and fresh blooms.',
-      pillarThreeTitle: 'Warm Hospitality',
-      pillarThreeText: 'Attentive, discreet service tailored to every guest.',
-      captionLeft: 'The Main Dining Hall — Avenue des FAR, Casablanca',
-      captionRight: 'Terrace & Les Fleurs Gastronomy',
+        'The menu is organised into starters, fish and seafood, grills, tagines, couscous, pastillas, desserts and drinks. Contact the restaurant to confirm current dishes and prices.',
+      pillarOneTitle: 'Moroccan cuisine',
+      pillarOneText: 'Tagines, couscous and pastillas are among the menu categories.',
+      pillarTwoTitle: 'Fish, seafood and grills',
+      pillarTwoText: 'Explore these categories and their dishes in the restaurant menu.',
+      pillarThreeTitle: 'A varied menu',
+      pillarThreeText: 'Mediterranean and international options complement the Moroccan cuisine.',
+      captionLeft: 'Restaurant Les Fleurs dining room, Casablanca',
+      captionRight: 'Restaurant Les Fleurs terrace, Casablanca',
     },
     menu: {
       eyebrow: 'Gastronomy & Flavours',
@@ -468,9 +405,6 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       showLess: 'Show fewer items',
       dishesWord: 'items',
       priceNotListed: 'Price not listed',
-      placeholderBannerTitle: 'Official Menu Loaded',
-      placeholderBannerText:
-        'All dishes and beverages below reflect your official menu. Prices remain shown as “— MAD” placeholders until exact MAD pricing is provided.',
       frenchLabel: 'FR',
       englishLabel: 'EN',
     },
@@ -500,17 +434,12 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     reviews: {
       eyebrow: 'Reviews & Experiences',
-      ratingLabel: 'Google rating',
-      ratingOutOf: 'out of 5',
-      reviewCountLabel: 'reviews',
       directionsCta: 'Get directions',
       addressLabel: 'Address',
-      snapshotNote: 'The rating and review count can change. Visit Google for the latest information.',
       imageAlt: 'Dining room at Restaurant Les Fleurs in Casablanca',
       title: 'Guest experiences',
       subtitle:
         'Explore the experiences shared on Google and plan your next visit.',
-      starsLabel: 'Google reviews',
       cardTitle: 'Share your experience',
       cardText:
         'Read the latest feedback on Google Maps, then leave your own after your visit.',
@@ -558,10 +487,10 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       addressLabel: 'Address',
       hoursLabel: 'Opening Hours',
       directionsBtn: 'Get Directions',
-      mapPlaceholderTitle: 'Verified Google Maps Embed Slot',
-      mapPlaceholderDesc:
-        'Because no exact street address or coordinates were provided in the project context, this frame cleanly reserves space for your verified Google Maps embed.',
-      mapBadge: 'Casablanca · Ready for verified map embed',
+      mapUnavailableTitle: 'Map unavailable right now',
+      mapUnavailableDesc:
+        'The map did not load. Use the address below to open directions in Google Maps.',
+      mapBadge: 'Casablanca · Restaurant location',
     },
     contact: {
       eyebrow: 'Concierge & Inquiries',
@@ -570,11 +499,6 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         'For private dining, special requests, or menu inquiries, our team is delighted to assist you.',
       phoneLabel: 'Phone',
       phonePlaceholder: '+212 [Phone number placeholder]',
-      whatsappLabel: 'WhatsApp',
-      whatsappBtnActive: 'Message on WhatsApp',
-      whatsappBtnPlaceholder: 'WhatsApp — Number to configure',
-      whatsappPlaceholderNote:
-        'The WhatsApp action activates automatically once an official restaurant number is configured.',
       emailLabel: 'Email',
       directionsLabel: 'Google Maps Directions',
       form: {
@@ -601,27 +525,6 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
           'Thank you for reaching out. Connect a backend endpoint or official contact number to route live submissions.',
         sendAnother: 'Send another message',
       },
-    },
-    reservation: {
-      eyebrow: 'Bespoke Dining',
-      title: 'Book a Table',
-      subtitle: 'Plan your evening at Restaurant Les Fleurs in Casablanca.',
-      dateLabel: 'Preferred Date',
-      timeLabel: 'Time',
-      guestsLabel: 'Guests',
-      seatingLabel: 'Seating Preference',
-      seatingOptions: ['Botanical Dining Room', 'Intimate Lounge', 'Archway Table'],
-      nameLabel: 'Guest Name',
-      phoneLabel: 'Phone or Email',
-      notesLabel: 'Special Requests (optional)',
-      notesPlaceholder: 'Celebration, floral arrangement, dietary notes...',
-      confirmBtn: 'Confirm Request',
-      successTitle: 'Reservation Request Prepared',
-      successBody:
-        'Your table preferences have been recorded in this preview. Connect your booking backend or WhatsApp number for live confirmations.',
-      closeBtn: 'Close',
-      guestWord: 'guest',
-      guestsWord: 'guests',
     },
     footer: {
       tagline:

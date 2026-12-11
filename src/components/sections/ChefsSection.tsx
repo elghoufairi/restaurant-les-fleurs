@@ -49,7 +49,7 @@ export function ChefsSection() {
             return (
               <article
                 key={chef.title}
-                className="group overflow-hidden rounded-[1.5rem] border border-gold-400/25 bg-noir-900/80 shadow-luxury transition duration-500 hover:-translate-y-1 hover:border-gold-400/65 hover:shadow-goldGlow"
+                className="touch-hover-static group overflow-hidden rounded-[1.5rem] border border-gold-400/25 bg-noir-900/80 shadow-luxury transition duration-500 hover:-translate-y-1 hover:border-gold-400/65 hover:shadow-goldGlow"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-noir-800">
                   <img

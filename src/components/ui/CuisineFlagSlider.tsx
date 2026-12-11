@@ -127,7 +127,7 @@ export function CuisineFlagSlider() {
           type="button"
           onClick={() => scroll(-1)}
           aria-label={isFrench ? 'Pays précédents' : 'Previous countries'}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold-400/20 text-gold-400 transition-colors hover:border-gold-400/60 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold-400/20 text-gold-400 transition-colors hover:border-gold-400/60 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -160,7 +160,7 @@ export function CuisineFlagSlider() {
           type="button"
           onClick={() => scroll(1)}
           aria-label={isFrench ? 'Pays suivants' : 'Next countries'}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold-400/20 text-gold-400 transition-colors hover:border-gold-400/60 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold-400/20 text-gold-400 transition-colors hover:border-gold-400/60 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>

@@ -43,7 +43,7 @@ export function ScrollingChefIcon() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="pointer-events-none fixed right-3 top-1/2 z-30 h-20 w-16 -translate-y-1/2 sm:right-5 sm:h-32 sm:w-24"
+          className="pointer-events-none fixed right-3 top-1/2 z-30 hidden h-20 w-16 -translate-y-1/2 sm:block sm:right-5 sm:h-32 sm:w-24"
         >
           <ChefIllustration />
         </motion.div>

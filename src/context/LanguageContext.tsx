@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { TRANSLATIONS, type TranslationSchema } from '../data/translations';
+import { SEO_METADATA } from '../data/seoMetadata';
 import type { Language } from '../types/restaurant';
 
 interface LanguageContextValue {
@@ -12,6 +13,18 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Language>('fr');
+
+  useEffect(() => {
+    const metadata = SEO_METADATA[lang];
+    document.documentElement.lang = lang;
+    document.title = metadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', metadata.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', metadata.description);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', metadata.locale);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', metadata.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', metadata.description);
+  }, [lang]);
 
   const value: LanguageContextValue = {
     lang,

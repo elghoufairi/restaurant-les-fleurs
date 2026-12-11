@@ -15,15 +15,16 @@ export function Footer({ onSelectCategory }: FooterProps) {
   const handleCategoryJump = (categoryId: MenuCategoryId) => {
     onSelectCategory(categoryId);
     const el = document.getElementById('menu');
-    el?.scrollIntoView({ behavior: 'smooth' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   return (
     <footer className="relative border-t border-gold-400/25 bg-noir-950 text-white">
-      <div className="section-container py-16 lg:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+      <div className="section-container py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 min-w-0 lg:col-span-4">
             <BotanicalLogo size="footer" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-warmgray">
               {t.footer.tagline}
@@ -35,43 +36,43 @@ export function Footer({ onSelectCategory }: FooterProps) {
           </div>
 
           {/* Navigation Links */}
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
               {t.footer.navigationTitle}
             </h3>
             <ul className="mt-5 space-y-3 text-sm text-warmgray">
               <li>
-                <a href="#accueil" className="transition hover:text-gold-400">
+                <a href="#accueil" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.home}
                 </a>
               </li>
               <li>
-                <a href="#histoire" className="transition hover:text-gold-400">
+                <a href="#histoire" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.story}
                 </a>
               </li>
               <li>
-                <a href="#menu" className="transition hover:text-gold-400">
+                <a href="#menu" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.menu}
                 </a>
               </li>
               <li>
-                <a href="#galerie" className="transition hover:text-gold-400">
+                <a href="#galerie" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.gallery}
                 </a>
               </li>
               <li>
-                <a href="#chefs" className="transition hover:text-gold-400">
+                <a href="#chefs" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.chefs}
                 </a>
               </li>
               <li>
-                <a href="#avis" className="transition hover:text-gold-400">
+                <a href="#avis" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.reviews}
                 </a>
               </li>
               <li>
-                <a href="#contact" className="transition hover:text-gold-400">
+                <a href="#contact" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.contact}
                 </a>
               </li>
@@ -79,7 +80,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
           </div>
 
           {/* Menu Categories with Custom Category Icons */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
               {t.footer.categoriesTitle}
             </h3>
@@ -89,7 +90,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => handleCategoryJump(cat.id)}
-                    className="group inline-flex items-center gap-2.5 text-left transition hover:text-gold-400"
+                    className="group inline-flex min-h-11 w-full items-center gap-2.5 text-left transition hover:text-gold-400"
                   >
                     <MenuCategoryIcon
                       category={cat.id}
@@ -104,7 +105,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
           </div>
 
           {/* Location, Contact & Social */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 min-w-0 lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
               {t.footer.contactTitle}
             </h3>
@@ -120,20 +121,41 @@ export function Footer({ onSelectCategory }: FooterProps) {
             </div>
 
             <div className="mt-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400/85">
-                {t.footer.followTitle}
-              </p>
-              <div className="mt-3 flex items-center gap-3">
-                <a
-                  href={RESTAURANT_CONFIG.instagramUrl}
-                  aria-label="Instagram Restaurant Les Fleurs"
-                  className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
-                >
-                  <InstagramCrestIcon
-                    size={17}
-                    className="transition-transform duration-300 group-hover:scale-110"
-                  />
-                </a>
+              {RESTAURANT_CONFIG.instagramUrl && (
+                <>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400/85">
+                    {t.footer.followTitle}
+                  </p>
+                  <div className="mt-3 flex items-center gap-3">
+                    <a
+                      href={RESTAURANT_CONFIG.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram Restaurant Les Fleurs"
+                      className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
+                    >
+                      <InstagramCrestIcon
+                        size={17}
+                        className="transition-transform duration-300 group-hover:scale-110"
+                      />
+                    </a>
+                    <a
+                      href={RESTAURANT_CONFIG.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Google Maps Restaurant Les Fleurs"
+                      className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
+                    >
+                      <MapPin
+                        className="h-4 w-4 transition-transform duration-300 group-hover:scale-110"
+                        strokeWidth={1.4}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </>
+              )}
+              {!RESTAURANT_CONFIG.instagramUrl && (
                 <a
                   href={RESTAURANT_CONFIG.directionsUrl}
                   target="_blank"
@@ -147,7 +169,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                     aria-hidden="true"
                   />
                 </a>
-              </div>
+              )}
             </div>
           </div>
         </div>

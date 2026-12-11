@@ -1,4 +1,4 @@
-import { ExternalLink, MapPin, Navigation, Star } from 'lucide-react';
+import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
 import { BotanicalDivider } from '../ui/MotionPrimitives';
@@ -6,11 +6,6 @@ import { BotanicalDivider } from '../ui/MotionPrimitives';
 export function ReviewsSection() {
   const { lang, t } = useLanguage();
   const address = lang === 'fr' ? RESTAURANT_CONFIG.addressFr : RESTAURANT_CONFIG.addressEn;
-  const reviewCount = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US').format(
-    RESTAURANT_CONFIG.googleReviewCount
-  );
-  const fullStars = Math.floor(RESTAURANT_CONFIG.googleRating);
-
   return (
     <section
       id="avis"
@@ -79,9 +74,6 @@ export function ReviewsSection() {
                   <p className="mt-1 text-sm leading-relaxed text-noir-700">{address}</p>
                 </div>
               </div>
-              <p className="mt-4 pl-7 text-[11px] leading-relaxed text-noir-700/65">
-                {t.reviews.snapshotNote}
-              </p>
             </div>
         </div>
 
@@ -101,34 +93,11 @@ export function ReviewsSection() {
 
             <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-noir-950/75 p-5 text-white backdrop-blur-md sm:inset-x-7 sm:bottom-7 sm:p-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-300">
-                {t.reviews.ratingLabel}
+                {t.reviews.addressLabel}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <span
-                  role="img"
-                  aria-label={`${RESTAURANT_CONFIG.googleRating.toFixed(1)} ${t.reviews.ratingOutOf}`}
-                  className="font-serif text-5xl leading-none text-white sm:text-6xl"
-                >
-                  {RESTAURANT_CONFIG.googleRating.toFixed(1)}
-                </span>
-                <div>
-                  <div role="img" className="flex items-center gap-1 text-gold-400" aria-label={t.reviews.starsLabel}>
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        className={`h-4 w-4 ${star <= fullStars ? 'fill-current' : 'text-white/60'}`}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-1.5 text-xs text-warmgray">
-                    {reviewCount}+ {t.reviews.reviewCountLabel}
-                  </p>
-                </div>
-                <span className="ml-auto hidden font-serif text-xl text-white sm:block">
-                  {RESTAURANT_CONFIG.name}
-                </span>
+              <div className="mt-2">
+                <p className="font-serif text-2xl text-white">{RESTAURANT_CONFIG.name}</p>
+                <p className="mt-1 text-sm leading-relaxed text-warmgray">{address}</p>
               </div>
             </div>
         </div>
