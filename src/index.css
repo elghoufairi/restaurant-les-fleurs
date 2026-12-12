@@ -217,6 +217,22 @@
   filter: contrast(1.06) saturate(0.84) brightness(0.92);
 }
 
+.hero-floral-fallback-petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-floral-fallback-petal-sway 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes hero-floral-fallback-petal-sway {
+  from {
+    transform: rotate(-4deg) scale(0.98);
+  }
+
+  to {
+    transform: rotate(4deg) scale(1.02);
+  }
+}
+
 @media (pointer: fine) {
   #menu,
   #menu * {

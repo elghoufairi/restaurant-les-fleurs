@@ -7,7 +7,7 @@ const FloralHeroScene = lazy(() =>
   }))
 );
 
-function FloralMarkFallback() {
+function FloralMarkFallback({ animate }: { animate: boolean }) {
   return (
     <div
       className="pointer-events-none absolute inset-0 z-10 opacity-40 md:opacity-100"
@@ -30,12 +30,14 @@ function FloralMarkFallback() {
         </defs>
         <g transform="translate(200 200)" fill="url(#les-fleurs-fallback-petal)" stroke="#d4af37" strokeOpacity=".42">
           {Array.from({ length: 12 }, (_, index) => (
-            <path
-              key={index}
-              d="M0 8 C-42 -28 -42 -93 0 -155 C42 -93 42 -28 0 8Z"
-              transform={`rotate(${index * 30})`}
-              opacity={index % 2 === 0 ? 0.88 : 0.7}
-            />
+            <g key={index} transform={`rotate(${index * 30})`}>
+              <path
+                className={animate ? 'hero-floral-fallback-petal' : undefined}
+                style={animate ? { animationDelay: `${-((index % 3) * 1.4)}s` } : undefined}
+                d="M0 8 C-42 -28 -42 -93 0 -155 C42 -93 42 -28 0 8Z"
+                opacity={index % 2 === 0 ? 0.88 : 0.7}
+              />
+            </g>
           ))}
           <circle r="25" fill="url(#les-fleurs-fallback-center)" stroke="#f2de9b" strokeWidth="3" />
         </g>
@@ -127,15 +129,15 @@ export function DeferredFloralHeroCanvas() {
   }, [canAnimate]);
 
   if (!canAnimate) {
-    return <FloralMarkFallback />;
+    return <FloralMarkFallback animate={!prefersReducedMotion} />;
   }
 
   return (
     <div ref={containerRef} className="absolute inset-0 z-10" aria-hidden="true">
       {!hasBeenVisible ? (
-        <FloralMarkFallback />
+        <FloralMarkFallback animate={!prefersReducedMotion} />
       ) : (
-        <Suspense fallback={<FloralMarkFallback />}>
+        <Suspense fallback={<FloralMarkFallback animate={!prefersReducedMotion} />}>
           <FloralHeroScene isVisible={isVisible} />
         </Suspense>
       )}
