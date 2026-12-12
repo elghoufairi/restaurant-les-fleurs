@@ -6,11 +6,25 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'three-core': ['three'],
-          'fiber-renderer': ['@react-three/fiber'],
-          'drei-effects': ['@react-three/drei'],
-          motion: ['framer-motion'],
+        manualChunks(id) {
+          const normalizedId = id.replace(/\\/g, '/');
+
+          if (
+            normalizedId.includes('/src/components/three/FloralHeroCanvas.tsx') ||
+            normalizedId.includes('/src/components/three/SectionPetalsCanvas.tsx') ||
+            normalizedId.includes('/node_modules/@react-three/drei/')
+          ) {
+            return 'drei-effects';
+          }
+          if (normalizedId.includes('/node_modules/three/')) {
+            return 'three-core';
+          }
+          if (normalizedId.includes('/node_modules/@react-three/fiber/')) {
+            return 'fiber-renderer';
+          }
+          if (normalizedId.includes('/node_modules/framer-motion/')) {
+            return 'motion';
+          }
         },
       },
     },
