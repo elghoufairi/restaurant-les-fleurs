@@ -7,41 +7,45 @@ const FloralHeroScene = lazy(() =>
   }))
 );
 
+const fallbackPetalRings = [
+  { count: 12, name: 'outer', angleOffset: 0 },
+  { count: 9, name: 'middle', angleOffset: 20 },
+  { count: 6, name: 'inner', angleOffset: 0 },
+] as const;
+
 function FloralMarkFallback({ animate }: { animate: boolean }) {
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-10 opacity-40 md:opacity-100"
+      className={`hero-floral-fallback${animate ? ' hero-floral-fallback--animated' : ''}`}
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 400 400"
-        className="absolute right-[2%] top-1/2 h-[min(82vw,620px)] w-[min(82vw,620px)] -translate-y-1/2 md:right-[3%] md:h-[min(50vw,720px)] md:w-[min(50vw,720px)]"
-      >
-        <defs>
-          <radialGradient id="les-fleurs-fallback-petal" cx="42%" cy="28%" r="75%">
-            <stop offset="0" stopColor="#fff4cc" />
-            <stop offset="0.55" stopColor="#e5c76b" />
-            <stop offset="1" stopColor="#9a7020" />
-          </radialGradient>
-          <radialGradient id="les-fleurs-fallback-center">
-            <stop offset="0" stopColor="#e87532" />
-            <stop offset="1" stopColor="#d4af37" />
-          </radialGradient>
-        </defs>
-        <g transform="translate(200 200)" fill="url(#les-fleurs-fallback-petal)" stroke="#d4af37" strokeOpacity=".42">
-          {Array.from({ length: 12 }, (_, index) => (
-            <g key={index} transform={`rotate(${index * 30})`}>
-              <path
-                className={animate ? 'hero-floral-fallback-petal' : undefined}
-                style={animate ? { animationDelay: `${-(index * 0.32)}s` } : undefined}
-                d="M0 8 C-42 -28 -42 -93 0 -155 C42 -93 42 -28 0 8Z"
-                opacity={index % 2 === 0 ? 0.88 : 0.7}
-              />
-            </g>
-          ))}
-          <circle r="25" fill="url(#les-fleurs-fallback-center)" stroke="#f2de9b" strokeWidth="3" />
-        </g>
-      </svg>
+      <div className="hero-floral-fallback-stage">
+        <div className="hero-floral-fallback-bloom">
+          {fallbackPetalRings.map((ring, ringIndex) =>
+            Array.from({ length: ring.count }, (_, index) => (
+              <span
+                key={`${ring.name}-${index}`}
+                className="hero-floral-fallback-anchor"
+                style={{
+                  transform: `rotateZ(${(index * 360) / ring.count + ring.angleOffset}deg)`,
+                }}
+              >
+                <span className={`hero-floral-fallback-frame hero-floral-fallback-frame--${ring.name}`}>
+                  <span
+                    className={`hero-floral-fallback-petal${animate ? ' hero-floral-fallback-petal--animated' : ''}`}
+                    style={
+                      animate
+                        ? { animationDelay: `${-((index + ringIndex * 3) * 0.32)}s` }
+                        : undefined
+                    }
+                  />
+                </span>
+              </span>
+            ))
+          )}
+          <span className="hero-floral-fallback-center" />
+        </div>
+      </div>
     </div>
   );
 }
