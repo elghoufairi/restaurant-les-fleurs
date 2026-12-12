@@ -12,19 +12,19 @@ type MenuSeed = readonly [
 ];
 
 const menuSeeds: MenuSeed[] = [
-  ['salade-marocaine', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade marocaine', 'Moroccan salad', '45 DH', '/images/dish-entree.jpg'],
-  ['salade-tomate', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade tomate', 'Tomato salad', '35 DH', '/images/dish-entree.jpg'],
+  ['salade-marocaine', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade marocaine', 'Moroccan salad', '45 DH', '/images/salad-moroccan.jpg'],
+  ['salade-tomate', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade tomate', 'Tomato salad', '35 DH', '/images/salad-tomato.jpg'],
   ['salade-thon', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade de thon', 'Tuna salad', '55 DH', '/images/dish-entree.jpg'],
-  ['salade-nicoise', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade niçoise', 'Nicoise salad', '45 DH', '/images/dish-entree.jpg'],
+  ['salade-nicoise', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade niçoise', 'Nicoise salad', '45 DH', '/images/salad-nicoise.jpg'],
   ['salade-mexicaine', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade mexicaine', 'Mexican salad', '50 DH', '/images/dish-entree.jpg'],
   ['salade-russe', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade russe', 'Russian salad', '50 DH', '/images/dish-entree.jpg'],
   ['salade-italienne', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade italienne', 'Italian salad', '50 DH', '/images/dish-entree.jpg'],
   ['salade-avocat-dinde', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade avocat à la dinde', 'Turkey avocado salad', '60 DH', '/images/dish-entree.jpg'],
-  ['salade-avocat-thon', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade avocat au thon', 'Tuna avocado salad', '65 DH', '/images/dish-entree.jpg'],
-  ['salade-chef', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade du chef', "Chef's salad", '58 DH', '/images/dish-entree.jpg'],
+  ['salade-avocat-thon', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade avocat au thon', 'Tuna avocado salad', '65 DH', '/images/salad-avocado-tuna.jpg'],
+  ['salade-chef', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade du chef', "Chef's salad", '58 DH', '/images/salad-chef.jpg'],
 
   ['crevettes-pil-pil', 'entrees', 'Entrées chaudes', 'Warm Starters', 'Crevettes pil pil', 'Shrimp pil pil', '85 DH', '/images/dish-seafood.jpg'],
-  ['crevettes-provencal', 'entrees', 'Entrées chaudes', 'Warm Starters', 'Crevettes provençal', 'Shrimp provencal', '85 DH', '/images/dish-seafood.jpg'],
+  ['crevettes-provencal', 'entrees', 'Entrées chaudes', 'Warm Starters', 'Crevettes provençal', 'Shrimp provencal', '85 DH', '/images/shrimp-plate.jpg'],
   ['gratin-fruits-de-mer', 'entrees', 'Entrées chaudes', 'Warm Starters', 'Gratin aux fruits de mer', 'Seafood gratin', '95 DH', '/images/dish-seafood.jpg'],
 
   ['soupe-harira', 'entrees', 'Soupes', 'Soups', 'Soupe marocaine (Harira)', 'Moroccan soup (Harira)', '45 DH', '/images/dish-entree.jpg'],
@@ -36,7 +36,7 @@ const menuSeeds: MenuSeed[] = [
   ['tagine-poulet', 'marocain', 'Tagines marocains', 'Moroccan Tagines', 'Tagine de poulet (aux légumes / aux prunes / au citron)', 'Chicken tagine (vegetables / prunes / lemon)', '85 DH', '/images/real-moroccan-table.jpg'],
   ['tagine-poisson', 'marocain', 'Tagines marocains', 'Moroccan Tagines', 'Tagine de poisson', 'Fish tagine', '105 DH', '/images/dish-seafood.jpg'],
   ['tagine-kefta', 'marocain', 'Tagines marocains', 'Moroccan Tagines', 'Tagine kefta', 'Kefta tagine', '99 DH', '/images/real-moroccan-table.jpg'],
-  ['tagine-legumes', 'marocain', 'Tagines marocains', 'Moroccan Tagines', 'Tagine de légumes', 'Vegetable tagine', '75 DH', '/images/real-moroccan-table.jpg'],
+  ['tagine-legumes', 'marocain', 'Tagines marocains', 'Moroccan Tagines', 'Tagine de légumes', 'Vegetable tagine', '75 DH', '/images/vegetable-tagine.jpg'],
 
   ['couscous-legumes', 'marocain', 'Couscous', 'Couscous', 'Couscous aux légumes', 'Vegetable couscous', '75 DH', '/images/real-moroccan-table.jpg'],
   ['couscous-agneau', 'marocain', 'Couscous', 'Couscous', 'Couscous d’agneau', 'Lamb couscous', '99 DH', '/images/real-moroccan-table.jpg'],
@@ -45,7 +45,7 @@ const menuSeeds: MenuSeed[] = [
   ['couscous-poisson', 'marocain', 'Couscous', 'Couscous', 'Couscous de poisson', 'Fish couscous', '120 DH', '/images/dish-seafood.jpg'],
   ['couscous-royal', 'marocain', 'Couscous', 'Couscous', 'Couscous royal', 'Royal couscous', '140 DH', '/images/real-moroccan-table.jpg'],
 
-  ['pastilla-poulet', 'marocain', 'Pastilla', 'Pastilla', 'Pastilla au poulet', 'Chicken pastilla', '99 DH', '/images/real-pastilla.jpg'],
+  ['pastilla-poulet', 'marocain', 'Pastilla', 'Pastilla', 'Pastilla au poulet', 'Chicken pastilla', '99 DH', '/images/chicken-pastilla.jpg'],
   ['pastilla-fruits-de-mer', 'marocain', 'Pastilla', 'Pastilla', 'Pastilla aux fruits de mer', 'Seafood pastilla', '120 DH', '/images/real-pastilla.jpg'],
 
   ['entrecote-boeuf', 'grillades', 'Viandes rouges', 'Red Meats', 'Entrecôte de bœuf grillée (sauce champignon / poivre vert / provençale)', 'Grilled beef steak (mushroom / green pepper / Provençal sauce)', '118 DH', '/images/real-grill-plate.jpg'],
@@ -64,8 +64,8 @@ const menuSeeds: MenuSeed[] = [
   ['filet-merlan', 'poissons', 'Poissons', 'Fish', 'Filet de merlan grillé ou meunière', 'Whiting fillet, grilled or meunière', '95 DH', '/images/dish-seafood.jpg'],
   ['filet-saint-pierre', 'poissons', 'Poissons', 'Fish', 'Filet de saint-pierre grillé ou meunière', 'John Dory fillet, grilled or meunière', '120 DH', '/images/dish-seafood.jpg'],
   ['filet-saint-pierre-normande', 'poissons', 'Poissons', 'Fish', 'Filet de saint-pierre sauce normande', 'John Dory fillet with Normandy sauce', '125 DH', '/images/dish-seafood.jpg'],
-  ['friture-mixte-poissons', 'poissons', 'Poissons', 'Fish', 'Friture mixte de poissons', 'Mixed fried fish platter', '120 DH', '/images/gallery-fried-seafood-platter.jpg'],
-  ['paella-fruits-de-mer', 'poissons', 'Poissons', 'Fish', 'Paella aux fruits de mer', 'Seafood paella', '135 DH', '/images/gallery-seafood-paella.jpg'],
+  ['friture-mixte-poissons', 'poissons', 'Poissons', 'Fish', 'Friture mixte de poissons', 'Mixed fried fish platter', '120 DH', '/images/mixed-fried-seafood.jpg'],
+  ['paella-fruits-de-mer', 'poissons', 'Poissons', 'Fish', 'Paella aux fruits de mer', 'Seafood paella', '135 DH', '/images/seafood-paella.jpg'],
   ['autre-poisson-sa', 'poissons', 'Poissons', 'Fish', 'Autre poisson (S.A)', 'Other fish (S.A)', null, '/images/dish-seafood.jpg'],
 
   ['omelette-nature', 'omelettes', 'Omelettes', 'Omelettes', 'Omelette nature', 'Plain omelette', '42 DH', '/images/dish-entree.jpg'],

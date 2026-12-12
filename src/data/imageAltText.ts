@@ -18,6 +18,46 @@ export const MENU_IMAGE_ALT_TEXT: Record<string, Record<Language, string>> = {
     fr: 'Poisson et crevettes servis avec du citron',
     en: 'Fish and shrimp served with lemon',
   },
+  '/images/salad-avocado-tuna.jpg': {
+    fr: 'Salade d’avocat et de thon avec des légumes frais',
+    en: 'Avocado and tuna salad with fresh vegetables',
+  },
+  '/images/salad-chef.jpg': {
+    fr: 'Salade du chef composée de légumes, d’œuf et de thon',
+    en: 'Chef’s salad with vegetables, egg, and tuna',
+  },
+  '/images/salad-moroccan.jpg': {
+    fr: 'Salade marocaine de crudités avec olives et légumes frais',
+    en: 'Moroccan salad with fresh vegetables and olives',
+  },
+  '/images/salad-nicoise.jpg': {
+    fr: 'Salade niçoise garnie de thon, pommes de terre, œuf et légumes',
+    en: 'Niçoise salad with tuna, potatoes, egg, and vegetables',
+  },
+  '/images/salad-tomato.jpg': {
+    fr: 'Salade de tomates fraîches avec poivrons et olives',
+    en: 'Fresh tomato salad with peppers and olives',
+  },
+  '/images/shrimp-plate.jpg': {
+    fr: 'Assiette de crevettes accompagnées de légumes, riz et citron',
+    en: 'Shrimp served with vegetables, rice, and lemon',
+  },
+  '/images/vegetable-tagine.jpg': {
+    fr: 'Tagine marocain de légumes servi dans un plat traditionnel',
+    en: 'Moroccan vegetable tagine served in a traditional dish',
+  },
+  '/images/seafood-paella.jpg': {
+    fr: 'Paella aux fruits de mer avec crevettes, moules et citron',
+    en: 'Seafood paella with shrimp, mussels, and lemon',
+  },
+  '/images/chicken-pastilla.jpg': {
+    fr: 'Pastilla marocaine saupoudrée de sucre glace et garnie d’amandes',
+    en: 'Moroccan pastilla dusted with powdered sugar and topped with almonds',
+  },
+  '/images/mixed-fried-seafood.jpg': {
+    fr: 'Friture de fruits de mer avec calamars, crevettes et poisson',
+    en: 'Mixed fried seafood with calamari, shrimp, and fish',
+  },
   '/images/drink-botanical.jpg': {
     fr: 'Table dressée avec un bouquet de fleurs blanches',
     en: 'Set dining table with a white flower arrangement',
