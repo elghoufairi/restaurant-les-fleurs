@@ -33,7 +33,7 @@ function FloralMarkFallback({ animate }: { animate: boolean }) {
             <g key={index} transform={`rotate(${index * 30})`}>
               <path
                 className={animate ? 'hero-floral-fallback-petal' : undefined}
-                style={animate ? { animationDelay: `${-((index % 3) * 1.4)}s` } : undefined}
+                style={animate ? { animationDelay: `${-(index * 0.32)}s` } : undefined}
                 d="M0 8 C-42 -28 -42 -93 0 -155 C42 -93 42 -28 0 8Z"
                 opacity={index % 2 === 0 ? 0.88 : 0.7}
               />
