@@ -7,61 +7,16 @@ const FloralHeroScene = lazy(() =>
   }))
 );
 
-const fallbackPetalRings = [
-  { count: 12, name: 'outer', angleOffset: 0 },
-  { count: 9, name: 'middle', angleOffset: 20 },
-  { count: 6, name: 'inner', angleOffset: 0 },
-] as const;
-
-function FloralMarkFallback({ animate }: { animate: boolean }) {
-  return (
-    <div
-      className={`hero-floral-fallback${animate ? ' hero-floral-fallback--animated' : ''}`}
-      aria-hidden="true"
-    >
-      <div className="hero-floral-fallback-stage">
-        <div className="hero-floral-fallback-bloom">
-          {fallbackPetalRings.map((ring, ringIndex) =>
-            Array.from({ length: ring.count }, (_, index) => (
-              <span
-                key={`${ring.name}-${index}`}
-                className="hero-floral-fallback-anchor"
-                style={{
-                  transform: `rotateZ(${(index * 360) / ring.count + ring.angleOffset}deg)`,
-                }}
-              >
-                <span className={`hero-floral-fallback-frame hero-floral-fallback-frame--${ring.name}`}>
-                  <span
-                    className={`hero-floral-fallback-petal${animate ? ' hero-floral-fallback-petal--animated' : ''}`}
-                    style={
-                      animate
-                        ? { animationDelay: `${-((index + ringIndex * 3) * 0.32)}s` }
-                        : undefined
-                    }
-                  />
-                </span>
-              </span>
-            ))
-          )}
-          <span className="hero-floral-fallback-center" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function DeferredFloralHeroCanvas() {
-  const { prefersReducedMotion, supportsWebGL } = useMediaPreferences();
+  const { supportsWebGL } = useMediaPreferences();
   const containerRef = useRef<HTMLDivElement>(null);
   const isInViewRef = useRef(false);
   const sceneScheduledRef = useRef(false);
   const [hasBeenVisible, setHasBeenVisible] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const canAnimate = supportsWebGL && !prefersReducedMotion;
-
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || !canAnimate) return;
+    if (!container || !supportsWebGL) return;
 
     let disposed = false;
     let idleId: number | undefined;
@@ -130,18 +85,16 @@ export function DeferredFloralHeroCanvas() {
       if (idleId !== undefined) idleWindow.cancelIdleCallback?.(idleId);
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     };
-  }, [canAnimate]);
+  }, [supportsWebGL]);
 
-  if (!canAnimate) {
-    return <FloralMarkFallback animate={!prefersReducedMotion} />;
-  }
+  if (!supportsWebGL) return null;
 
   return (
     <div ref={containerRef} className="absolute inset-0 z-10" aria-hidden="true">
       {!hasBeenVisible ? (
-        <FloralMarkFallback animate={!prefersReducedMotion} />
+        null
       ) : (
-        <Suspense fallback={<FloralMarkFallback animate={!prefersReducedMotion} />}>
+        <Suspense fallback={null}>
           <FloralHeroScene isVisible={isVisible} />
         </Suspense>
       )}

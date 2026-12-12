@@ -221,13 +221,13 @@ function BloomSculpture({ isMobile, isLowPower, reducedMotion }: BloomSculptureP
     const pointerX = isMobile ? 0 : state.pointer.x;
     const pointerY = isMobile ? 0 : state.pointer.y;
 
-    const targetRotY = pointerX * 0.35 + elapsed * (isMobile ? 0.24 : 0.12);
+    const targetRotY = pointerX * 0.35 + elapsed * 0.12;
     const targetRotX = 0.38 - pointerY * 0.22;
 
     rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetRotY, delta * 2.4);
     rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetRotX, delta * 2.4);
 
-    const breath = Math.sin(elapsed * (isMobile ? 1.15 : 0.9)) * (isMobile ? 0.065 : 0.04);
+    const breath = Math.sin(elapsed * 0.9) * 0.04;
     const hoverOpen = hovered ? 0.14 : 0;
 
     if (innerRingRef.current) {
