@@ -54,11 +54,10 @@ function createCurvedPetalGeometry(length = 1.45, width = 0.72, cup = 0.28): THR
 
 interface BloomSculptureProps {
   isMobile: boolean;
-  isLowPower: boolean;
   reducedMotion: boolean;
 }
 
-function BloomSculpture({ isMobile, isLowPower, reducedMotion }: BloomSculptureProps) {
+function BloomSculpture({ isMobile, reducedMotion }: BloomSculptureProps) {
   const rootRef = useRef<THREE.Group>(null);
   const innerRingRef = useRef<THREE.Group>(null);
   const middleRingRef = useRef<THREE.Group>(null);
@@ -192,7 +191,7 @@ function BloomSculpture({ isMobile, isLowPower, reducedMotion }: BloomSculptureP
 
   const stamenPositions = useMemo(() => {
     const items: Array<{ x: number; y: number; z: number; scale: number }> = [];
-    const count = isLowPower ? 12 : 18;
+    const count = 18;
     for (let i = 0; i < count; i++) {
       const angle = (i / count) * Math.PI * 2 + (i % 2) * 0.2;
       const radius = 0.08 + (i % 3) * 0.065;
@@ -204,7 +203,7 @@ function BloomSculpture({ isMobile, isLowPower, reducedMotion }: BloomSculptureP
       });
     }
     return items;
-  }, [isLowPower]);
+  }, []);
 
   useFrame((state, delta) => {
     if (!rootRef.current) return;
@@ -292,18 +291,18 @@ function BloomSculpture({ isMobile, isLowPower, reducedMotion }: BloomSculptureP
 
         {/* Layered Cream & Champagne-Gold Petals */}
         <group ref={innerRingRef}>
-          {renderRing(isLowPower ? 5 : 6, innerPetalGeo, 0.42, 0, innerPetalMaterial, 0.04)}
+          {renderRing(6, innerPetalGeo, 0.42, 0, innerPetalMaterial, 0.04)}
         </group>
         <group ref={middleRingRef}>
-          {renderRing(isLowPower ? 6 : 8, middlePetalGeo, 0.78, Math.PI / 8, middlePetalMaterial, 0)}
+          {renderRing(8, middlePetalGeo, 0.78, Math.PI / 8, middlePetalMaterial, 0)}
         </group>
         <group ref={outerRingRef}>
-          {renderRing(isLowPower ? 8 : 10, outerPetalGeo, 1.12, Math.PI / 10, outerPetalMaterial, -0.04)}
+          {renderRing(10, outerPetalGeo, 1.12, Math.PI / 10, outerPetalMaterial, -0.04)}
         </group>
 
         {/* Sculpted Obsidian-Gold Calyx Leaves underneath (no green) */}
-        {Array.from({ length: isLowPower ? 4 : 5 }).map((_, idx) => {
-          const leafCount = isLowPower ? 4 : 5;
+        {Array.from({ length: 5 }).map((_, idx) => {
+          const leafCount = 5;
           const angle = (idx / leafCount) * Math.PI * 2 + 0.3;
           return (
             <group key={`calyx-${idx}`} rotation={[0, angle, 0]} position={[0, -0.1, 0]}>
@@ -440,7 +439,7 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
   return (
     <WebGLErrorBoundary fallback={null}>
       <div
-        className="pointer-events-none absolute inset-0 z-10 opacity-60 md:pointer-events-auto md:opacity-100"
+        className="pointer-events-none absolute inset-0 z-10 opacity-100 md:pointer-events-auto"
         aria-hidden="true"
       >
         <Canvas
@@ -460,18 +459,18 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
           <directionalLight position={[-5, -2, 2]} intensity={0.95} color="#E87532" />
           <pointLight position={[2, 1.2, 2.5]} intensity={1.35} color="#D4AF37" />
 
-          <BloomSculpture isMobile={isMobile} isLowPower={liteMode} reducedMotion={prefersReducedMotion} />
+          <BloomSculpture isMobile={isMobile} reducedMotion={prefersReducedMotion} />
           <FloatingPetals
-            count={isMobile ? 8 : isLowPower ? 8 : 24}
+            count={24}
             isMobile={isMobile}
             reducedMotion={prefersReducedMotion}
           />
 
           {!prefersReducedMotion && (
             <Sparkles
-              count={isMobile ? 8 : isLowPower ? 12 : 55}
+              count={55}
               scale={[9, 6, 4]}
-              size={isMobile ? 1.4 : 2.1}
+              size={2.1}
               speed={0.28}
               opacity={0.5}
               color="#D4AF37"
