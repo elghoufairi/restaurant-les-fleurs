@@ -440,7 +440,7 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
   return (
     <WebGLErrorBoundary fallback={null}>
       <div
-        className="pointer-events-none absolute inset-0 z-10 opacity-55 md:pointer-events-auto md:opacity-100"
+        className="pointer-events-none absolute inset-0 z-10 opacity-60 md:pointer-events-auto md:opacity-100"
         aria-hidden="true"
       >
         <Canvas
