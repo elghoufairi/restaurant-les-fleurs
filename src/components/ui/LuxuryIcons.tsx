@@ -216,6 +216,16 @@ export function InstagramCrestIcon({ size = 18, className = '', ...props }: Luxu
   );
 }
 
+/** Minimal WhatsApp-style conversation crest */
+export function WhatsAppCrestIcon({ size = 18, className = '', ...props }: LuxuryIconProps) {
+  return (
+    <svg {...baseProps(size, className)} {...props}>
+      <path d="M20.5 11.8C20.5 16.3 16.7 19.9 12.2 19.9C10.7 19.9 9.3 19.5 8.1 18.8L3.5 20.2L4.9 15.8C4.1 14.5 3.7 13 3.7 11.5C3.7 7 7.5 3.4 12 3.4C16.5 3.4 20.5 7 20.5 11.8Z" />
+      <path d="M9.2 7.8C9 7.8 8.6 7.9 8.3 8.3C8 8.7 7.5 9.5 7.5 10.7C7.5 11.9 8.4 13.2 8.7 13.6C9 14 10.7 16.5 13.4 17.5C15.7 18.4 16.1 18.1 16.6 18C17.1 17.9 18.2 17.3 18.4 16.7C18.7 16.1 18.7 15.5 18.6 15.4C18.5 15.3 18.1 15.1 17.5 14.8C16.9 14.5 16.3 14.2 15.8 14.4C15.4 14.6 15 15.2 14.7 15.5C14.4 15.8 14.1 15.8 13.6 15.6C13.1 15.3 11.8 14.8 10.7 13.8C9.9 13 9.4 12.1 9.2 11.7C9 11.3 9.2 11.1 9.4 10.9C9.6 10.7 9.8 10.4 10 10.1C10.2 9.8 10.1 9.5 10 9.3C9.9 9.1 9.4 8.1 9.2 7.8Z" stroke="#E87532" />
+    </svg>
+  );
+}
+
 /** Resolves the right custom culinary icon for any menu category */
 export function MenuCategoryIcon({
   category,

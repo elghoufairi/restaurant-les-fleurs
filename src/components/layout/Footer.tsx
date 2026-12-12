@@ -122,40 +122,25 @@ export function Footer({ onSelectCategory }: FooterProps) {
 
             <div className="mt-6">
               {RESTAURANT_CONFIG.instagramUrl && (
-                <>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400/85">
-                    {t.footer.followTitle}
-                  </p>
-                  <div className="mt-3 flex items-center gap-3">
-                    <a
-                      href={RESTAURANT_CONFIG.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Instagram Restaurant Les Fleurs"
-                      className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
-                    >
-                      <InstagramCrestIcon
-                        size={17}
-                        className="transition-transform duration-300 group-hover:scale-110"
-                      />
-                    </a>
-                    <a
-                      href={RESTAURANT_CONFIG.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Google Maps Restaurant Les Fleurs"
-                      className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
-                    >
-                      <MapPin
-                        className="h-4 w-4 transition-transform duration-300 group-hover:scale-110"
-                        strokeWidth={1.4}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </div>
-                </>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400/85">
+                  {t.footer.followTitle}
+                </p>
               )}
-              {!RESTAURANT_CONFIG.instagramUrl && (
+              <div className="mt-3 flex items-center gap-3">
+                {RESTAURANT_CONFIG.instagramUrl && (
+                  <a
+                    href={RESTAURANT_CONFIG.instagramUrl ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram Restaurant Les Fleurs"
+                    className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
+                  >
+                    <InstagramCrestIcon
+                      size={17}
+                      className="transition-transform duration-300 group-hover:scale-110"
+                    />
+                  </a>
+                )}
                 <a
                   href={RESTAURANT_CONFIG.directionsUrl}
                   target="_blank"
@@ -169,7 +154,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                     aria-hidden="true"
                   />
                 </a>
-              )}
+              </div>
             </div>
           </div>
         </div>
