@@ -221,13 +221,13 @@ function BloomSculpture({ isMobile, isLowPower, reducedMotion }: BloomSculptureP
     const pointerX = isMobile ? 0 : state.pointer.x;
     const pointerY = isMobile ? 0 : state.pointer.y;
 
-    const targetRotY = pointerX * 0.35 + elapsed * 0.12;
+    const targetRotY = pointerX * 0.35 + elapsed * (isMobile ? 0.24 : 0.12);
     const targetRotX = 0.38 - pointerY * 0.22;
 
     rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetRotY, delta * 2.4);
     rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetRotX, delta * 2.4);
 
-    const breath = Math.sin(elapsed * 0.9) * 0.04;
+    const breath = Math.sin(elapsed * (isMobile ? 1.15 : 0.9)) * (isMobile ? 0.065 : 0.04);
     const hoverOpen = hovered ? 0.14 : 0;
 
     if (innerRingRef.current) {
@@ -272,8 +272,8 @@ function BloomSculpture({ isMobile, isLowPower, reducedMotion }: BloomSculptureP
     >
       <group
         ref={rootRef}
-        position={isMobile ? [1.05, -0.6, -0.5] : [1.85, 0.1, 0]}
-        scale={isMobile ? 0.58 : 0.92}
+        position={isMobile ? [0.35, -0.6, -0.5] : [1.85, 0.1, 0]}
+        scale={isMobile ? 0.65 : 0.92}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
       >
@@ -333,7 +333,15 @@ interface PetalData {
   tint: string;
 }
 
-function FloatingPetals({ count, reducedMotion }: { count: number; reducedMotion: boolean }) {
+function FloatingPetals({
+  count,
+  isMobile,
+  reducedMotion,
+}: {
+  count: number;
+  isMobile: boolean;
+  reducedMotion: boolean;
+}) {
   const petalGeo = useMemo(() => createCurvedPetalGeometry(0.45, 0.24, 0.1), []);
   const groupRef = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -353,8 +361,8 @@ function FloatingPetals({ count, reducedMotion }: { count: number; reducedMotion
   const petals = useMemo<PetalData[]>(() => {
     const palette = ['#F5F1E8', '#D4AF37', '#E5C76B', '#E87532'];
     return Array.from({ length: count }).map((_, i) => ({
-      x: ((i * 1.73) % 10) - 5,
-      y: ((i * 2.17) % 7) - 3.5,
+      x: isMobile ? ((i * 1.73) % 2.4) - 1.2 : ((i * 1.73) % 10) - 5,
+      y: isMobile ? ((i * 1.37) % 4.8) - 2.4 : ((i * 2.17) % 7) - 3.5,
       z: -3.5 + (i % 5) * 0.9,
       speed: 0.16 + (i % 4) * 0.05,
       swayOffset: i * 0.9,
@@ -363,7 +371,7 @@ function FloatingPetals({ count, reducedMotion }: { count: number; reducedMotion
       scale: 0.45 + (i % 4) * 0.14,
       tint: i % 6 === 5 ? palette[3] : palette[i % 3],
     }));
-  }, [count]);
+  }, [count, isMobile]);
 
   useEffect(() => {
     const instances = groupRef.current;
@@ -432,7 +440,7 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
   return (
     <WebGLErrorBoundary fallback={null}>
       <div
-        className="pointer-events-none absolute inset-0 z-10 opacity-40 md:pointer-events-auto md:opacity-100"
+        className="pointer-events-none absolute inset-0 z-10 opacity-55 md:pointer-events-auto md:opacity-100"
         aria-hidden="true"
       >
         <Canvas
@@ -440,7 +448,7 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
           frameloop={
             isVisible && pageVisible && !prefersReducedMotion ? 'always' : 'demand'
           }
-          camera={{ position: [0, 0.2, 5.4], fov: 42 }}
+          camera={{ position: [0, 0.2, 5.4], fov: isMobile ? 56 : 42 }}
           gl={{
             alpha: true,
             antialias: !liteMode,
@@ -454,7 +462,8 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
 
           <BloomSculpture isMobile={isMobile} isLowPower={liteMode} reducedMotion={prefersReducedMotion} />
           <FloatingPetals
-            count={isMobile ? 5 : isLowPower ? 8 : 24}
+            count={isMobile ? 8 : isLowPower ? 8 : 24}
+            isMobile={isMobile}
             reducedMotion={prefersReducedMotion}
           />
 
