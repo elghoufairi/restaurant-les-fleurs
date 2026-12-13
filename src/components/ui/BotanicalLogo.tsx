@@ -1,13 +1,18 @@
 interface BotanicalLogoProps {
   className?: string;
-  size?: 'nav' | 'footer';
+  size?: 'nav' | 'footer' | 'splash';
 }
 
 export function BotanicalLogo({
   className = '',
   size = 'nav',
 }: BotanicalLogoProps) {
-  const heightClass = size === 'footer' ? 'h-16 sm:h-20' : 'h-10 sm:h-12';
+  const heightClass =
+    size === 'splash'
+      ? 'h-24 sm:h-28'
+      : size === 'footer'
+        ? 'h-16 sm:h-20'
+        : 'h-10 sm:h-12';
 
   return (
     <div className={`inline-flex items-center ${className}`}>

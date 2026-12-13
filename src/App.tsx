@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -18,10 +18,28 @@ import { PageTransitionCurtain } from './components/ui/MotionPrimitives';
 import { CuisineFlagSlider } from './components/ui/CuisineFlagSlider';
 import { SectionReveal } from './components/ui/SectionReveal';
 import { DeferredSectionPetalsCanvas } from './components/three/DeferredSectionPetalsCanvas';
+import { BotanicalLogo } from './components/ui/BotanicalLogo';
 import type { MenuCategoryId } from './types/restaurant';
 
 export function App() {
   const [activeMenuCategory, setActiveMenuCategory] = useState<MenuCategoryId>('all');
+  const [isSplashVisible, setIsSplashVisible] = useState(true);
+  const appContentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const appContent = appContentRef.current;
+    appContent?.setAttribute('inert', '');
+
+    const splashTimeout = window.setTimeout(() => {
+      appContent?.removeAttribute('inert');
+      setIsSplashVisible(false);
+    }, 3800);
+
+    return () => {
+      window.clearTimeout(splashTimeout);
+      appContent?.removeAttribute('inert');
+    };
+  }, []);
 
   useEffect(() => {
     const targetId = window.location.hash.slice(1);
@@ -37,34 +55,73 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <div className="relative min-h-screen bg-noir-900 text-white">
-          <PageTransitionCurtain />
-          <BotanicalCursor />
-          <DeferredSectionPetalsCanvas />
+        <div
+          className="relative min-h-screen bg-noir-900 text-white"
+          aria-busy={isSplashVisible}
+        >
+          <div
+            ref={appContentRef}
+            aria-hidden={isSplashVisible}
+          >
+            <PageTransitionCurtain />
+            <BotanicalCursor />
+            <DeferredSectionPetalsCanvas />
 
-          <Navbar />
-          <ScrollingChefIcon />
+            <Navbar />
+            <ScrollingChefIcon />
 
-          <main className="relative z-10">
-            <HeroSection />
-            <AboutSection />
-            <SectionReveal><CuisineFlagSlider /></SectionReveal>
-            <MenuSection
-              activeCategory={activeMenuCategory}
-              onSelectCategory={setActiveMenuCategory}
-            />
-            <SpecialitiesSection />
-            <SectionReveal><ChefsSection /></SectionReveal>
-            <GallerySection />
-            <SectionReveal><ReviewsSection /></SectionReveal>
-            <LocationSection />
-            <ContactSection />
-          </main>
+            <main className="relative z-10">
+              <HeroSection />
+              <AboutSection />
+              <SectionReveal><CuisineFlagSlider /></SectionReveal>
+              <MenuSection
+                activeCategory={activeMenuCategory}
+                onSelectCategory={setActiveMenuCategory}
+              />
+              <SpecialitiesSection />
+              <SectionReveal><ChefsSection /></SectionReveal>
+              <GallerySection />
+              <SectionReveal><ReviewsSection /></SectionReveal>
+              <LocationSection />
+              <ContactSection />
+            </main>
 
-          <div className="relative z-10">
-            <Footer onSelectCategory={setActiveMenuCategory} />
+            <div className="relative z-10">
+              <Footer onSelectCategory={setActiveMenuCategory} />
+            </div>
           </div>
 
+          <AnimatePresence>
+            {isSplashVisible && (
+              <motion.div
+                className="fixed inset-0 z-[200] flex items-center justify-center bg-noir-900"
+                role="status"
+                aria-label="Loading Restaurant Les Fleurs"
+                initial={false}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+              >
+                <div className="flex flex-col items-center">
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, ease: 'easeOut' }}
+                  >
+                    <BotanicalLogo size="splash" />
+                  </motion.div>
+                  <div className="mt-6 h-px w-32 overflow-hidden bg-gold-400/20">
+                    <motion.div
+                      className="h-full origin-left bg-gold-400"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 4, ease: 'linear' }}
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </LanguageProvider>
     </MotionConfig>
