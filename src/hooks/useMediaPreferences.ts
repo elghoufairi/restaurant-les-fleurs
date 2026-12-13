@@ -7,8 +7,6 @@ export interface MediaPreferences {
   supportsWebGL: boolean;
 }
 
-let webGLSupport: boolean | undefined;
-
 function checkLowPowerDevice(): boolean {
   if (typeof navigator === 'undefined') return false;
 
@@ -21,19 +19,13 @@ function checkLowPowerDevice(): boolean {
 
 function checkWebGLSupport(): boolean {
   if (typeof window === 'undefined') return false;
-  if (webGLSupport !== undefined) return webGLSupport;
 
-  try {
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    const supported = Boolean(context);
-    webGLSupport = supported;
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
-    return supported;
-  } catch {
-    webGLSupport = false;
-    return false;
-  }
+  // Let R3F create the rendering context once; mobile browsers can have tight
+  // WebGL context limits, so probing and immediately losing one is avoidable.
+  return (
+    typeof WebGLRenderingContext !== 'undefined' ||
+    typeof WebGL2RenderingContext !== 'undefined'
+  );
 }
 
 export function useMediaPreferences(): MediaPreferences {

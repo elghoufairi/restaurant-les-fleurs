@@ -7,7 +7,12 @@ import { useDocumentVisibility } from '../../hooks/useDocumentVisibility';
 
 /** Error boundary ensuring graceful fallback if WebGL context fails. */
 class WebGLErrorBoundary extends Component<
-  { children: React.ReactNode; fallback: React.ReactNode },
+  {
+    children: React.ReactNode;
+    fallback: React.ReactNode;
+    active: boolean;
+    retryOnActivation: boolean;
+  },
   { hasError: boolean }
 > {
   state = { hasError: false };
@@ -18,6 +23,17 @@ class WebGLErrorBoundary extends Component<
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
     console.error('Failed to render hero WebGL scene.', error, info.componentStack);
+  }
+
+  componentDidUpdate(previousProps: Readonly<WebGLErrorBoundary['props']>) {
+    if (
+      this.state.hasError &&
+      this.props.retryOnActivation &&
+      !previousProps.active &&
+      this.props.active
+    ) {
+      this.setState({ hasError: false });
+    }
   }
 
   render() {
@@ -461,13 +477,18 @@ export function FloralHeroCanvas({
   const { isMobile, isLowPower, prefersReducedMotion, supportsWebGL } = useMediaPreferences();
   const pageVisible = useDocumentVisibility();
   const liteMode = isMobile || isLowPower;
+  const animationActive = isVisible && pageVisible && !prefersReducedMotion;
 
   if (!supportsWebGL) {
     return null;
   }
 
   return (
-    <WebGLErrorBoundary fallback={null}>
+    <WebGLErrorBoundary
+      fallback={null}
+      active={animationActive}
+      retryOnActivation={isMobile}
+    >
       <div
         className="pointer-events-auto absolute inset-0 z-10 opacity-100"
         aria-hidden="true"
@@ -475,9 +496,7 @@ export function FloralHeroCanvas({
         <Canvas
           style={{ touchAction: 'pan-y' }}
           dpr={liteMode ? 1 : [1, 1.25]}
-          frameloop={
-            isVisible && pageVisible && !prefersReducedMotion ? 'always' : 'demand'
-          }
+          frameloop={animationActive ? 'always' : 'demand'}
           camera={{ position: [0, 0.2, 5.4], fov: isMobile ? 56 : 42 }}
           gl={{
             alpha: true,
