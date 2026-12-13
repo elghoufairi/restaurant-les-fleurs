@@ -8,14 +8,27 @@ const FloralHeroScene = lazy(() =>
   }))
 );
 
+const HeroPetalsScene = lazy(() =>
+  import('./HeroPetalsCanvas').then(({ HeroPetalsCanvas }) => ({
+    default: HeroPetalsCanvas,
+  }))
+);
+
 export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPointerRef }) {
-  const { supportsWebGL } = useMediaPreferences();
+  const { isTabletOrMobile, prefersReducedMotion, supportsWebGL } = useMediaPreferences();
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!supportsWebGL || !container || !('IntersectionObserver' in window)) return;
+    if (
+      !supportsWebGL ||
+      prefersReducedMotion ||
+      !container ||
+      !('IntersectionObserver' in window)
+    ) {
+      return;
+    }
 
     const observer = new IntersectionObserver(([entry]) => {
       setIsVisible(entry.isIntersecting);
@@ -23,7 +36,19 @@ export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPoint
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, [supportsWebGL]);
+  }, [prefersReducedMotion, supportsWebGL, isTabletOrMobile]);
+
+  if (isTabletOrMobile) {
+    if (!supportsWebGL || prefersReducedMotion) return null;
+
+    return (
+      <div ref={containerRef} className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+        <Suspense fallback={null}>
+          <HeroPetalsScene isVisible={isVisible} />
+        </Suspense>
+      </div>
+    );
+  }
 
   if (!supportsWebGL) return null;
 

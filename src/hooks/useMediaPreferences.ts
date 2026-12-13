@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 export interface MediaPreferences {
   isMobile: boolean;
+  isTabletOrMobile: boolean;
   isLowPower: boolean;
   prefersReducedMotion: boolean;
   supportsWebGL: boolean;
@@ -33,6 +34,7 @@ export function useMediaPreferences(): MediaPreferences {
     // Keep the first client render identical to prerendered HTML. Browser-only
     // preferences are applied in the effect after React hydrates the page.
     isMobile: false,
+    isTabletOrMobile: false,
     isLowPower: false,
     prefersReducedMotion: false,
     supportsWebGL: false,
@@ -43,6 +45,7 @@ export function useMediaPreferences(): MediaPreferences {
     const update = () => {
       setPrefs({
         isMobile: window.innerWidth < 768,
+        isTabletOrMobile: window.innerWidth < 1024,
         isLowPower: checkLowPowerDevice(),
         prefersReducedMotion: motionQuery.matches,
         supportsWebGL: checkWebGLSupport(),

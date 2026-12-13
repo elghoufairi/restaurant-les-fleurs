@@ -4,6 +4,8 @@ import { Float, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { useMediaPreferences } from '../../hooks/useMediaPreferences';
 import { useDocumentVisibility } from '../../hooks/useDocumentVisibility';
+import { HeroFloatingPetals } from './HeroFloatingPetals';
+import { createCurvedPetalGeometry } from './heroFloralGeometry';
 
 /** Error boundary ensuring graceful fallback if WebGL context fails. */
 class WebGLErrorBoundary extends Component<
@@ -42,34 +44,6 @@ class WebGLErrorBoundary extends Component<
     }
     return this.props.children;
   }
-}
-
-/**
- * Generates an organically cupped 3D petal BufferGeometry with smooth curvature
- * so petals catch gold and warm amber highlights like sculpted porcelain & silk.
- */
-function createCurvedPetalGeometry(length = 1.45, width = 0.72, cup = 0.28): THREE.BufferGeometry {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.bezierCurveTo(width * 0.55, length * 0.25, width * 0.65, length * 0.78, 0, length);
-  shape.bezierCurveTo(-width * 0.65, length * 0.78, -width * 0.55, length * 0.25, 0, 0);
-
-  const geo = new THREE.ShapeGeometry(shape, 18);
-  const pos = geo.attributes.position;
-
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    const y = pos.getY(i);
-    const t = THREE.MathUtils.clamp(y / length, 0, 1);
-    const normalizedX = width > 0 ? x / (width * 0.55) : 0;
-
-    const bowl = (1 - Math.min(1, normalizedX * normalizedX)) * Math.sin(t * Math.PI) * cup;
-    const arch = Math.sin(t * Math.PI * 0.85) * 0.22 - Math.pow(t, 2.2) * 0.28;
-    pos.setZ(i, bowl + arch);
-  }
-
-  geo.computeVertexNormals();
-  return geo;
 }
 
 interface BloomSculptureProps {
@@ -360,113 +334,6 @@ function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureP
   );
 }
 
-interface PetalData {
-  x: number;
-  y: number;
-  z: number;
-  speed: number;
-  swayOffset: number;
-  rotSpeedX: number;
-  rotSpeedY: number;
-  scale: number;
-  tint: string;
-}
-
-function FloatingPetals({
-  count,
-  isMobile,
-  reducedMotion,
-}: {
-  count: number;
-  isMobile: boolean;
-  reducedMotion: boolean;
-}) {
-  const petalGeo = useMemo(() => createCurvedPetalGeometry(0.45, 0.24, 0.1), []);
-  const groupRef = useRef<THREE.InstancedMesh>(null);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const material = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#FFFFFF',
-        roughness: 0.32,
-        metalness: 0.28,
-        transparent: true,
-        opacity: 0.72,
-        side: THREE.DoubleSide,
-      }),
-    []
-  );
-
-  const petals = useMemo<PetalData[]>(() => {
-    const palette = ['#F5F1E8', '#D4AF37', '#E5C76B', '#E87532'];
-    return Array.from({ length: count }).map((_, i) => ({
-      x: isMobile ? ((i * 1.73) % 2.4) - 1.2 : ((i * 1.73) % 10) - 5,
-      y: isMobile ? ((i * 1.37) % 4.8) - 2.4 : ((i * 2.17) % 7) - 3.5,
-      z: -3.5 + (i % 5) * 0.9,
-      speed: 0.16 + (i % 4) * 0.05,
-      swayOffset: i * 0.9,
-      rotSpeedX: 0.25 + (i % 3) * 0.15,
-      rotSpeedY: 0.3 + (i % 4) * 0.12,
-      scale: 0.45 + (i % 4) * 0.14,
-      tint: i % 6 === 5 ? palette[3] : palette[i % 3],
-    }));
-  }, [count, isMobile]);
-
-  useEffect(() => {
-    const instances = groupRef.current;
-    if (!instances) return;
-
-    petals.forEach((petal, index) => {
-      dummy.position.set(petal.x, petal.y, petal.z);
-      dummy.rotation.set(petal.swayOffset, petal.swayOffset * 0.7, 0);
-      dummy.scale.setScalar(petal.scale);
-      dummy.updateMatrix();
-      instances.setMatrixAt(index, dummy.matrix);
-      instances.setColorAt(index, new THREE.Color(petal.tint));
-    });
-
-    instances.instanceMatrix.needsUpdate = true;
-    if (instances.instanceColor) instances.instanceColor.needsUpdate = true;
-  }, [dummy, petals]);
-
-  useEffect(
-    () => () => {
-      petalGeo.dispose();
-      material.dispose();
-    },
-    [material, petalGeo]
-  );
-
-  useFrame((state, delta) => {
-    const instances = groupRef.current;
-    if (!instances || reducedMotion) return;
-    const t = state.clock.elapsedTime;
-
-    petals.forEach((petal, index) => {
-      petal.y -= petal.speed * delta;
-      if (petal.y < -4.2) petal.y = 4.2;
-
-      dummy.position.set(
-        petal.x + Math.sin(t * 0.55 + petal.swayOffset) * 0.45,
-        petal.y,
-        petal.z
-      );
-      dummy.rotation.set(
-        petal.swayOffset + petal.rotSpeedX * t,
-        petal.swayOffset * 0.7 + petal.rotSpeedY * t,
-        0
-      );
-      dummy.scale.setScalar(petal.scale);
-      dummy.updateMatrix();
-      instances.setMatrixAt(index, dummy.matrix);
-    });
-
-    instances.instanceMatrix.needsUpdate = true;
-  });
-
-  return <instancedMesh ref={groupRef} args={[petalGeo, material, count]} frustumCulled={false} />;
-}
-
 export function FloralHeroCanvas({
   isVisible,
   pointerRef,
@@ -519,7 +386,7 @@ export function FloralHeroCanvas({
             reducedMotion={prefersReducedMotion}
             pointerRef={pointerRef}
           />
-          <FloatingPetals
+          <HeroFloatingPetals
             count={24}
             isMobile={isMobile}
             reducedMotion={prefersReducedMotion}
