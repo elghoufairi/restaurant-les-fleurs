@@ -208,8 +208,11 @@ function BloomSculpture({ isMobile, reducedMotion }: BloomSculptureProps) {
   useFrame((state, delta) => {
     if (!rootRef.current) return;
 
+    const baseY = isMobile ? -0.6 : 0.1;
+
     if (reducedMotion) {
       rootRef.current.rotation.set(0.38, 0, 0);
+      rootRef.current.position.y = baseY;
       innerRingRef.current?.children.forEach((child) => { child.rotation.x = 0.42; });
       middleRingRef.current?.children.forEach((child) => { child.rotation.x = 0.78; });
       outerRingRef.current?.children.forEach((child) => { child.rotation.x = 1.12; });
@@ -217,31 +220,40 @@ function BloomSculpture({ isMobile, reducedMotion }: BloomSculptureProps) {
     }
 
     const elapsed = state.clock.elapsedTime;
-    const pointerX = isMobile ? 0 : state.pointer.x;
-    const pointerY = isMobile ? 0 : state.pointer.y;
+    const pointerX = THREE.MathUtils.clamp(state.pointer.x, -1, 1);
+    const pointerY = THREE.MathUtils.clamp(state.pointer.y, -1, 1);
 
-    const targetRotY = pointerX * 0.35 + elapsed * 0.12;
-    const targetRotX = 0.38 - pointerY * 0.22;
+    const targetRotY =
+      elapsed * 0.065 + Math.sin(elapsed * 0.34) * 0.07 + pointerX * 0.2;
+    const targetRotX = 0.38 + Math.sin(elapsed * 0.46) * 0.045 - pointerY * 0.14;
+    const targetRotZ = Math.sin(elapsed * 0.29) * 0.025 - pointerX * 0.025;
 
-    rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetRotY, delta * 2.4);
-    rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetRotX, delta * 2.4);
+    rootRef.current.rotation.y = THREE.MathUtils.damp(rootRef.current.rotation.y, targetRotY, 2.4, delta);
+    rootRef.current.rotation.x = THREE.MathUtils.damp(rootRef.current.rotation.x, targetRotX, 2.4, delta);
+    rootRef.current.rotation.z = THREE.MathUtils.damp(rootRef.current.rotation.z, targetRotZ, 2.4, delta);
+    rootRef.current.position.y = THREE.MathUtils.damp(
+      rootRef.current.position.y,
+      baseY + Math.sin(elapsed * 0.55) * 0.035,
+      2.4,
+      delta
+    );
 
     const breath = Math.sin(elapsed * 0.9) * 0.04;
     const hoverOpen = hovered ? 0.14 : 0;
 
     if (innerRingRef.current) {
       innerRingRef.current.children.forEach((child) => {
-        child.rotation.x = THREE.MathUtils.lerp(child.rotation.x, 0.42 + breath + hoverOpen * 0.6, delta * 3);
+        child.rotation.x = THREE.MathUtils.damp(child.rotation.x, 0.42 + breath + hoverOpen * 0.6, 3, delta);
       });
     }
     if (middleRingRef.current) {
       middleRingRef.current.children.forEach((child) => {
-        child.rotation.x = THREE.MathUtils.lerp(child.rotation.x, 0.78 + breath * 1.2 + hoverOpen, delta * 3);
+        child.rotation.x = THREE.MathUtils.damp(child.rotation.x, 0.78 + breath * 1.2 + hoverOpen, 3, delta);
       });
     }
     if (outerRingRef.current) {
       outerRingRef.current.children.forEach((child) => {
-        child.rotation.x = THREE.MathUtils.lerp(child.rotation.x, 1.12 + breath * 1.3 + hoverOpen * 1.1, delta * 3);
+        child.rotation.x = THREE.MathUtils.damp(child.rotation.x, 1.12 + breath * 1.3 + hoverOpen * 1.1, 3, delta);
       });
     }
   });
@@ -439,10 +451,11 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
   return (
     <WebGLErrorBoundary fallback={null}>
       <div
-        className="pointer-events-none absolute inset-0 z-10 opacity-100 md:pointer-events-auto"
+        className="pointer-events-auto absolute inset-0 z-10 opacity-100"
         aria-hidden="true"
       >
         <Canvas
+          style={{ touchAction: 'pan-y' }}
           dpr={liteMode ? 1 : [1, 1.25]}
           frameloop={
             isVisible && pageVisible && !prefersReducedMotion ? 'always' : 'demand'
