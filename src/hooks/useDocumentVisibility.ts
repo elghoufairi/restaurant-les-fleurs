@@ -11,7 +11,13 @@ export function useDocumentVisibility(): boolean {
     };
 
     document.addEventListener('visibilitychange', updateVisibility);
-    return () => document.removeEventListener('visibilitychange', updateVisibility);
+    window.addEventListener('pageshow', updateVisibility);
+    window.addEventListener('focus', updateVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', updateVisibility);
+      window.removeEventListener('pageshow', updateVisibility);
+      window.removeEventListener('focus', updateVisibility);
+    };
   }, []);
 
   return isVisible;

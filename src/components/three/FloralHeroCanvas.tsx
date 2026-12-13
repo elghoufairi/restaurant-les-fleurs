@@ -16,6 +16,10 @@ class WebGLErrorBoundary extends Component<
     return { hasError: true };
   }
 
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
+    console.error('Failed to render hero WebGL scene.', error, info.componentStack);
+  }
+
   render() {
     if (this.state.hasError) {
       return this.props.fallback;
@@ -55,9 +59,17 @@ function createCurvedPetalGeometry(length = 1.45, width = 0.72, cup = 0.28): THR
 interface BloomSculptureProps {
   isMobile: boolean;
   reducedMotion: boolean;
+  pointerRef: HeroPointerRef;
 }
 
-function BloomSculpture({ isMobile, reducedMotion }: BloomSculptureProps) {
+export interface HeroPointer {
+  x: number;
+  y: number;
+}
+
+export type HeroPointerRef = { current: HeroPointer };
+
+function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureProps) {
   const rootRef = useRef<THREE.Group>(null);
   const innerRingRef = useRef<THREE.Group>(null);
   const middleRingRef = useRef<THREE.Group>(null);
@@ -220,8 +232,8 @@ function BloomSculpture({ isMobile, reducedMotion }: BloomSculptureProps) {
     }
 
     const elapsed = state.clock.elapsedTime;
-    const pointerX = THREE.MathUtils.clamp(state.pointer.x, -1, 1);
-    const pointerY = THREE.MathUtils.clamp(state.pointer.y, -1, 1);
+    const pointerX = THREE.MathUtils.clamp(pointerRef.current.x, -1, 1);
+    const pointerY = THREE.MathUtils.clamp(pointerRef.current.y, -1, 1);
 
     const targetRotY =
       elapsed * 0.065 + Math.sin(elapsed * 0.34) * 0.07 + pointerX * 0.2;
@@ -439,7 +451,13 @@ function FloatingPetals({
   return <instancedMesh ref={groupRef} args={[petalGeo, material, count]} frustumCulled={false} />;
 }
 
-export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
+export function FloralHeroCanvas({
+  isVisible,
+  pointerRef,
+}: {
+  isVisible: boolean;
+  pointerRef: HeroPointerRef;
+}) {
   const { isMobile, isLowPower, prefersReducedMotion, supportsWebGL } = useMediaPreferences();
   const pageVisible = useDocumentVisibility();
   const liteMode = isMobile || isLowPower;
@@ -472,7 +490,11 @@ export function FloralHeroCanvas({ isVisible }: { isVisible: boolean }) {
           <directionalLight position={[-5, -2, 2]} intensity={0.95} color="#E87532" />
           <pointLight position={[2, 1.2, 2.5]} intensity={1.35} color="#D4AF37" />
 
-          <BloomSculpture isMobile={isMobile} reducedMotion={prefersReducedMotion} />
+          <BloomSculpture
+            isMobile={isMobile}
+            reducedMotion={prefersReducedMotion}
+            pointerRef={pointerRef}
+          />
           <FloatingPetals
             count={24}
             isMobile={isMobile}

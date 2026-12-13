@@ -1,12 +1,15 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Phone } from 'lucide-react';
+import { useRef, type PointerEvent } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
 import { useMediaPreferences } from '../../hooks/useMediaPreferences';
+import type { HeroPointer } from '../three/FloralHeroCanvas';
 import { DeferredFloralHeroCanvas } from '../three/DeferredFloralHeroCanvas';
 import { ClocheIcon } from '../ui/LuxuryIcons';
 
 export function HeroSection() {
+  const pointerRef = useRef<HeroPointer>({ x: 0, y: 0 });
   const { t } = useLanguage();
   const { isMobile, prefersReducedMotion } = useMediaPreferences();
   const phoneHref = RESTAURANT_CONFIG.phoneDisplay
@@ -25,10 +28,35 @@ export function HeroSection() {
     [baseScale, prefersReducedMotion ? baseScale : isMobile ? 1.12 : 1.18]
   );
 
+  const updatePointer = (event: PointerEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+
+    pointerRef.current.x = Math.max(
+      -1,
+      Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1)
+    );
+    pointerRef.current.y = Math.max(
+      -1,
+      Math.min(1, 1 - ((event.clientY - bounds.top) / bounds.height) * 2)
+    );
+  };
+  const resetPointer = () => {
+    pointerRef.current.x = 0;
+    pointerRef.current.y = 0;
+  };
+  const releaseTouchPointer = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'touch') resetPointer();
+  };
+
   return (
     <section
       id="accueil"
       className="hero-section relative flex items-center overflow-hidden bg-noir-900"
+      onPointerMoveCapture={updatePointer}
+      onPointerLeave={resetPointer}
+      onPointerCancelCapture={resetPointer}
+      onPointerUpCapture={releaseTouchPointer}
     >
       {/* Dark Cinematic Background Photography with Black Vignette & Parallax */}
       <motion.div
@@ -58,7 +86,7 @@ export function HeroSection() {
       </motion.div>
 
       {/* Interactive 3D Gold & Cream Floral Experience */}
-      <DeferredFloralHeroCanvas />
+      <DeferredFloralHeroCanvas pointerRef={pointerRef} />
 
       {/* Foreground Editorial Content */}
       <div className="section-container relative z-20">

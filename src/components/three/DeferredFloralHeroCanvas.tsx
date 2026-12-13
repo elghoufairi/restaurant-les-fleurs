@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useMediaPreferences } from '../../hooks/useMediaPreferences';
+import type { HeroPointerRef } from './FloralHeroCanvas';
 
 const FloralHeroScene = lazy(() =>
   import('./FloralHeroCanvas').then(({ FloralHeroCanvas }) => ({
@@ -7,7 +8,7 @@ const FloralHeroScene = lazy(() =>
   }))
 );
 
-export function DeferredFloralHeroCanvas() {
+export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPointerRef }) {
   const { supportsWebGL } = useMediaPreferences();
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
@@ -29,7 +30,7 @@ export function DeferredFloralHeroCanvas() {
   return (
     <div ref={containerRef} className="absolute inset-0 z-10" aria-hidden="true">
       <Suspense fallback={null}>
-        <FloralHeroScene isVisible={isVisible} />
+        <FloralHeroScene isVisible={isVisible} pointerRef={pointerRef} />
       </Suspense>
     </div>
   );
