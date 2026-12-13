@@ -1,5 +1,5 @@
 import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, type Dpr } from '@react-three/fiber';
 import { Float, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { useMediaPreferences } from '../../hooks/useMediaPreferences';
@@ -477,6 +477,11 @@ export function FloralHeroCanvas({
   const { isMobile, isLowPower, prefersReducedMotion, supportsWebGL } = useMediaPreferences();
   const pageVisible = useDocumentVisibility();
   const liteMode = isMobile || isLowPower;
+  const dpr: Dpr = isMobile
+    ? [1, isLowPower ? 1.25 : 1.5]
+    : liteMode
+      ? 1
+      : [1, 1.25];
   const animationActive = isVisible && pageVisible && !prefersReducedMotion;
 
   if (!supportsWebGL) {
@@ -495,13 +500,13 @@ export function FloralHeroCanvas({
       >
         <Canvas
           style={{ touchAction: 'pan-y' }}
-          dpr={liteMode ? 1 : [1, 1.25]}
+          dpr={dpr}
           frameloop={animationActive ? 'always' : 'demand'}
           camera={{ position: [0, 0.2, 5.4], fov: isMobile ? 56 : 42 }}
           gl={{
             alpha: true,
-            antialias: !liteMode,
-            powerPreference: liteMode ? 'low-power' : 'high-performance',
+            antialias: isMobile ? !isLowPower : !liteMode,
+            powerPreference: isLowPower ? 'low-power' : 'high-performance',
           }}
         >
           <ambientLight intensity={0.7} color="#F5F1E8" />
