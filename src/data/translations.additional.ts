@@ -206,6 +206,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       followTitle: 'Síganos',
       rights: 'Todos los derechos reservados.',
       backToTop: 'Volver arriba',
+      developedBy: 'Desarrollado por',
     },
   },
   de: {
@@ -413,6 +414,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       followTitle: 'Folgen Sie uns',
       rights: 'Alle Rechte vorbehalten.',
       backToTop: 'Nach oben',
+      developedBy: 'Entwickelt von',
     },
   },
   it: {
@@ -620,6 +622,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       followTitle: 'Seguici',
       rights: 'Tutti i diritti riservati.',
       backToTop: 'Torna in alto',
+      developedBy: 'Sviluppato da',
     },
   },
   ar: {
@@ -827,6 +830,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       followTitle: 'تابعونا',
       rights: 'جميع الحقوق محفوظة.',
       backToTop: 'العودة إلى الأعلى',
+      developedBy: 'تم التطوير بواسطة',
     },
   },
 };

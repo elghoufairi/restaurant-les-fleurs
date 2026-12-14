@@ -181,6 +181,7 @@ export interface TranslationSchema {
     followTitle: string;
     rights: string;
     backToTop: string;
+    developedBy: string;
   };
 }
 
@@ -391,6 +392,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       followTitle: 'Réseaux',
       rights: 'Tous droits réservés.',
       backToTop: 'Haut de page',
+      developedBy: 'Développé par',
     },
   },
   en: {
@@ -599,6 +601,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       followTitle: 'Social',
       rights: 'All rights reserved.',
       backToTop: 'Back to top',
+      developedBy: 'Developed by',
     },
   },
   ...ADDITIONAL_TRANSLATIONS,

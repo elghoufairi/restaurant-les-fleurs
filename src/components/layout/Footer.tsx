@@ -170,6 +170,18 @@ export function Footer({ onSelectCategory }: FooterProps) {
             {restaurantText.city}. {t.footer.rights}
           </p>
 
+          <p>
+            {t.footer.developedBy}{' '}
+            <a
+              href="https://wa.me/212755256078"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold-400 transition-colors hover:text-gold-300"
+            >
+              Elghoufairi
+            </a>
+          </p>
+
           <a
             href="#accueil"
             className="group inline-flex items-center gap-2 rounded-full border border-gold-400/35 px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-gold-400 transition hover:border-gold-400 hover:bg-noir-900 hover:shadow-goldGlow"
