@@ -2,6 +2,7 @@ import React, { forwardRef, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { Language, MenuItem } from '../../types/restaurant';
 import { getMenuImageAltText } from '../../data/imageAltText';
+import { getMenuItemText } from '../../data/menuLocalization';
 import { TRANSLATIONS } from '../../data/translations';
 import { MenuCategoryIcon } from './LuxuryIcons';
 
@@ -42,8 +43,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
     setTilt({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 50 });
   };
 
-  const description = lang === 'fr' ? item.descriptionFr : item.descriptionEn;
-  const badge = lang === 'fr' ? item.badgeFr : item.badgeEn;
+  const { name, description, badge } = getMenuItemText(item, lang);
   const price = item.priceMad ?? TRANSLATIONS[lang].menu.priceNotListed;
 
   return (
@@ -109,15 +109,12 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
           </div>
         </div>
 
-        {/* Dish Copy: French dish name + English dish name + MAD price + short description */}
+        {/* Dish name, MAD price, and an optional description */}
         <div className="relative z-10 flex flex-1 flex-col justify-between p-6">
           <div>
             <h3 className="font-serif text-xl font-semibold leading-snug text-white transition-colors group-hover:text-gold-300">
-              {item.nameFr}
+              {name}
             </h3>
-            <p className="mt-0.5 text-xs font-medium italic tracking-wide text-gold-400/90">
-              {item.nameEn}
-            </p>
 
             <div className="my-3.5 h-px w-12 bg-gradient-to-r from-gold-400 to-flame-400/70 transition-all duration-500 group-hover:w-20" />
 

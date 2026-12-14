@@ -1,14 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Phone, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
+import { getRestaurantText } from '../../data/visualLocalization';
+import { SUPPORTED_LANGUAGES } from '../../data/languages';
 import { BotanicalLogo } from '../ui/BotanicalLogo';
+import { LanguageFlag } from '../ui/LanguageFlag';
 
 export function Navbar() {
   const { lang, setLang, t } = useLanguage();
+  const restaurantText = getRestaurantText(RESTAURANT_CONFIG, lang);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
+  const languageTriggerRef = useRef<HTMLButtonElement>(null);
+  const languageMenuRef = useRef<HTMLDivElement>(null);
+  const selectedLanguage = SUPPORTED_LANGUAGES.find(({ code }) => code === lang);
   const phoneHref = RESTAURANT_CONFIG.phoneDisplay
     ? `tel:${RESTAURANT_CONFIG.phoneDisplay.replace(/\s+/g, '')}`
     : '#contact';
@@ -37,6 +45,29 @@ export function Navbar() {
     return () => desktopQuery.removeEventListener('change', closeOnDesktop);
   }, []);
 
+  useEffect(() => {
+    if (!languageMenuOpen) return;
+
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!languageMenuRef.current?.contains(event.target as Node)) {
+        setLanguageMenuOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLanguageMenuOpen(false);
+        languageTriggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [languageMenuOpen]);
+
   const navItems = [
     { href: '#accueil', label: t.nav.home },
     { href: '#histoire', label: t.nav.story },
@@ -59,7 +90,7 @@ export function Navbar() {
         }`}
       >
         <nav
-          aria-label="Navigation principale"
+          aria-label={t.common.primaryNavigation}
           className={`mx-auto flex max-w-7xl items-center justify-between rounded-full transition-all duration-500 ${
             scrolled
               ? 'border border-gold-400/35 bg-noir-900/90 px-5 py-3 shadow-luxury backdrop-blur-xl'
@@ -70,7 +101,7 @@ export function Navbar() {
           <a
             href="#accueil"
             className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-            aria-label="Restaurant Les Fleurs — Accueil"
+            aria-label={t.common.homeLink}
           >
             <BotanicalLogo />
           </a>
@@ -94,34 +125,49 @@ export function Navbar() {
 
           {/* Actions: Language Selector + Reserve CTA + Mobile Hamburger */}
           <div className="flex items-center gap-3">
-            {/* FR / EN Toggle */}
-            <div
-              role="group"
-              aria-label="Language selector"
-              className="flex items-center rounded-full border border-gold-400/35 bg-noir-800/85 p-0.5"
-            >
-              {(['fr', 'en'] as const).map((code) => {
-                const active = lang === code;
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => setLang(code)}
-                    className={`relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
-                      active ? 'text-noir-900' : 'text-warmgray hover:text-white'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="lang-pill"
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-gold-400"
-                      />
-                    )}
-                    <span className="relative z-10">{code.toUpperCase()}</span>
-                  </button>
-                );
-              })}
+            <div className="relative" ref={languageMenuRef}>
+              <button
+                ref={languageTriggerRef}
+                type="button"
+                aria-label={`${t.common.languageSelector}: ${selectedLanguage?.label ?? lang}`}
+                aria-expanded={languageMenuOpen}
+                aria-controls="language-options"
+                onClick={() => setLanguageMenuOpen((open) => !open)}
+                className="inline-flex h-11 w-14 items-center justify-center rounded-full border border-gold-400/35 bg-noir-800/90 px-2.5 transition-colors hover:border-gold-400 focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/50"
+              >
+                <LanguageFlag language={lang} />
+              </button>
+              {languageMenuOpen && (
+                <div
+                  id="language-options"
+                  role="group"
+                  aria-label={t.common.languageSelector}
+                  className="language-menu-popover absolute top-full z-[60] mt-2 w-44 overflow-hidden rounded-2xl border border-gold-400/35 bg-noir-900/98 p-1.5 shadow-luxury backdrop-blur-xl"
+                >
+                  {SUPPORTED_LANGUAGES.map(({ code, label }) => (
+                    <button
+                      key={code}
+                      type="button"
+                      aria-label={label}
+                      aria-pressed={lang === code}
+                      lang={code}
+                      onClick={() => {
+                        setLang(code);
+                        setLanguageMenuOpen(false);
+                        languageTriggerRef.current?.focus();
+                      }}
+                      className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition-colors ${
+                        lang === code
+                          ? 'bg-gold-400/15 font-semibold text-gold-300'
+                          : 'text-white hover:bg-white/10'
+                      }`}
+                    >
+                      <LanguageFlag language={code} />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Reserve CTA (Desktop/Tablet) */}
@@ -183,7 +229,7 @@ export function Navbar() {
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="mobile-nav-drawer fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto overscroll-contain bg-noir-950/95 px-5 backdrop-blur-2xl lg:hidden"
           >
-            <nav aria-label="Navigation mobile">
+            <nav aria-label={t.common.mobileNavigation}>
               <motion.ul
                 initial="hidden"
                 animate="visible"
@@ -239,7 +285,7 @@ export function Navbar() {
                 <span>{t.nav.reserve}</span>
               </a>
               <p className="text-center text-xs tracking-[0.2em] text-warmgray">
-                Restaurant Les Fleurs · Casablanca
+                Restaurant Les Fleurs · {restaurantText.city}
               </p>
             </motion.div>
           </motion.div>

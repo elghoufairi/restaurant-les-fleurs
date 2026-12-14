@@ -3,6 +3,12 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/restaurantData';
+import {
+  assertMenuTranslations,
+  getLocalizedMenuSearchText,
+  getMenuCategoryText,
+  getMenuItemText,
+} from '../../data/menuLocalization';
 import type { MenuCategoryId, MenuItem } from '../../types/restaurant';
 import { MenuCategoryIcon } from '../ui/LuxuryIcons';
 import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
@@ -14,6 +20,8 @@ interface MenuSectionProps {
 }
 
 const INITIAL_ALL_COUNT = 12;
+
+assertMenuTranslations(MENU_ITEMS);
 
 export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionProps) {
   const { lang, t } = useLanguage();
@@ -59,21 +67,16 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
   }, []);
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.trim().toLocaleLowerCase(lang);
     return MENU_ITEMS.filter((item) => {
       const matchesCat = activeCategory === 'all' || item.category === activeCategory;
       if (!matchesCat) return false;
       if (!q) return true;
-      return (
-        item.nameFr.toLowerCase().includes(q) ||
-        item.nameEn.toLowerCase().includes(q) ||
-        item.groupFr.toLowerCase().includes(q) ||
-        item.groupEn.toLowerCase().includes(q) ||
-        item.descriptionFr.toLowerCase().includes(q) ||
-        item.descriptionEn.toLowerCase().includes(q)
+      return getLocalizedMenuSearchText(item, lang).some((text) =>
+        text.toLocaleLowerCase(lang).includes(q)
       );
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, lang, searchQuery]);
 
   const isTrimmed =
     activeCategory === 'all' &&
@@ -86,17 +89,21 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
     : filteredItems;
 
   const displayedGroups = useMemo(() => {
-    const groups: Array<{ groupFr: string; groupEn: string; items: MenuItem[] }> = [];
+    const groups: Array<{ key: string; label: string; items: MenuItem[] }> = [];
     displayedItems.forEach((item) => {
       let group = groups[groups.length - 1];
-      if (!group || group.groupFr !== item.groupFr) {
-        group = { groupFr: item.groupFr, groupEn: item.groupEn, items: [] };
+      if (!group || group.key !== item.groupFr) {
+        group = {
+          key: item.groupFr,
+          label: getMenuItemText(item, lang).group,
+          items: [],
+        };
         groups.push(group);
       }
       group.items.push(item);
     });
     return groups;
-  }, [displayedItems]);
+  }, [displayedItems, lang]);
 
   const activeCategoryMeta = MENU_CATEGORIES.find((c) => c.id === activeCategory);
 
@@ -139,7 +146,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
         <div className="mx-auto mt-8 max-w-md">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-400"
+              className="menu-search-icon pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-400"
               strokeWidth={1.4}
               aria-hidden="true"
             />
@@ -149,14 +156,14 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t.menu.searchPlaceholder}
               aria-label={t.menu.searchPlaceholder}
-              className="w-full rounded-full border border-gold-400/35 bg-noir-800 py-3 pl-11 pr-10 text-sm text-white placeholder:text-warmgray/60 transition focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/50"
+              className="menu-search-input w-full rounded-full border border-gold-400/35 bg-noir-800 py-3 pl-11 pr-10 text-sm text-white placeholder:text-warmgray/60 transition focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/50"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label={t.menu.clearSearch}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-warmgray transition hover:text-gold-400"
+                className="menu-search-clear absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-warmgray transition hover:text-gold-400"
               >
                 <X className="h-4 w-4" strokeWidth={1.4} />
               </button>
@@ -206,6 +213,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
 
           {MENU_CATEGORIES.map((category) => {
             const isActive = activeCategory === category.id;
+            const categoryText = getMenuCategoryText(category, lang);
             return (
               <button
                 key={category.id}
@@ -235,7 +243,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
                     }`}
                   />
                   <span>
-                    {lang === 'fr' ? category.labelFr : category.labelEn} (
+                    {categoryText.label} (
                     {categoryCounts[category.id] || 0})
                   </span>
                 </span>
@@ -252,7 +260,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
             animate={{ opacity: 1, y: 0 }}
             className="mt-6 text-center font-serif text-lg italic text-gold-300"
           >
-            {lang === 'fr' ? activeCategoryMeta.subtitleFr : activeCategoryMeta.subtitleEn}
+            {getMenuCategoryText(activeCategoryMeta, lang).subtitle}
           </motion.p>
         )}
 
@@ -277,9 +285,9 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
             className="mt-12 space-y-12"
           >
             {displayedGroups.map((group) => (
-              <div key={group.groupFr}>
+              <div key={group.key}>
                 <h3 className="mb-5 flex items-center gap-4 font-serif text-2xl font-medium text-gold-300 sm:text-3xl">
-                  <span>{lang === 'fr' ? group.groupFr : group.groupEn}</span>
+                  <span>{group.label}</span>
                   <span className="h-px flex-1 bg-gold-400/25" aria-hidden="true" />
                 </h3>
                 <motion.div

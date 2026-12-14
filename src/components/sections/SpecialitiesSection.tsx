@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { getMenuImageAltText } from '../../data/imageAltText';
 import { SPECIALITIES } from '../../data/restaurantData';
+import { getSpecialityText } from '../../data/visualLocalization';
 import {
   FlameGrillIcon,
   SeafoodWaveIcon,
@@ -49,6 +50,7 @@ export function SpecialitiesSection() {
         <div className="mt-14 space-y-16 lg:space-y-20">
           {SPECIALITIES.map((item, idx) => {
             const reverse = idx % 2 === 1;
+            const text = getSpecialityText(item, lang);
             return (
               <motion.article
                 key={item.id}
@@ -75,7 +77,7 @@ export function SpecialitiesSection() {
                     <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between">
                       <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-noir-900/85 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-300 backdrop-blur-md">
                         {renderSpecialityIcon(item.id)}
-                        <span>{lang === 'fr' ? item.tagFr : item.tagEn}</span>
+                        <span>{text.tag}</span>
                       </span>
                       <span className="font-serif text-xl font-medium text-gold-400">
                         {item.priceMad}
@@ -90,17 +92,17 @@ export function SpecialitiesSection() {
                 >
                   <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-flame-400">
                     {renderSpecialityIcon(item.id)}
-                    <span>{lang === 'fr' ? item.subtitleFr : item.subtitleEn}</span>
+                    <span>{text.subtitle}</span>
                   </span>
 
                   <h3 className="mt-3 font-serif text-3xl font-normal leading-tight text-white sm:text-4xl">
-                    {lang === 'fr' ? item.titleFr : item.titleEn}
+                    {text.title}
                   </h3>
 
                   <div className="my-5 h-px w-16 bg-gradient-to-r from-gold-400 to-flame-400" />
 
                   <p className="text-base leading-relaxed text-warmgray">
-                    {lang === 'fr' ? item.descriptionFr : item.descriptionEn}
+                    {text.description}
                   </p>
 
                   <a

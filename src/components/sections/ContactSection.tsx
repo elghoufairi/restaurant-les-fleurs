@@ -10,10 +10,12 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
+import { getRestaurantText } from '../../data/visualLocalization';
 import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
 
 export function ContactSection() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const restaurantText = getRestaurantText(RESTAURANT_CONFIG, lang);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -22,9 +24,19 @@ export function ContactSection() {
   );
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setFormError(t.contact.form.validation.required);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFormError(t.contact.form.validation.invalidEmail);
+      return;
+    }
+    setFormError('');
     setSubmitted(true);
   };
 
@@ -34,6 +46,7 @@ export function ContactSection() {
     setEmail('');
     setPhone('');
     setMessage('');
+    setFormError('');
   };
 
   return (
@@ -138,12 +151,12 @@ export function ContactSection() {
                     {t.contact.directionsLabel}
                   </p>
                   <p className="mt-1 font-serif text-lg text-white group-hover:text-gold-300">
-                    {RESTAURANT_CONFIG.name} — Casablanca
+                    {RESTAURANT_CONFIG.name} — {restaurantText.city}
                   </p>
                 </div>
               </div>
               <ArrowRight
-                className="h-4 w-4 text-gold-400 transition-transform duration-300 group-hover:translate-x-1"
+                className="rtl-mirror h-4 w-4 text-gold-400 transition-transform duration-300 group-hover:translate-x-1"
                 strokeWidth={1.4}
                 aria-hidden="true"
               />
@@ -183,7 +196,7 @@ export function ContactSection() {
                   {t.contact.form.title}
                 </h3>
 
-                <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-noir-900">
@@ -191,9 +204,12 @@ export function ContactSection() {
                       </span>
                       <input
                         type="text"
-                        required
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          setFormError('');
+                        }}
+                        aria-required="true"
                         placeholder={t.contact.form.namePlaceholder}
                         className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 placeholder:text-noir-700/45 focus:border-gold-400 focus:bg-white focus:outline-none"
                       />
@@ -205,9 +221,13 @@ export function ContactSection() {
                       </span>
                       <input
                         type="email"
-                        required
+                        dir="ltr"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          setFormError('');
+                        }}
+                        aria-required="true"
                         placeholder={t.contact.form.emailPlaceholder}
                         className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 placeholder:text-noir-700/45 focus:border-gold-400 focus:bg-white focus:outline-none"
                       />
@@ -221,6 +241,7 @@ export function ContactSection() {
                       </span>
                       <input
                         type="tel"
+                        dir="ltr"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={t.contact.form.phonePlaceholder}
@@ -265,13 +286,22 @@ export function ContactSection() {
                     </span>
                     <textarea
                       rows={4}
-                      required
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        setFormError('');
+                      }}
+                      aria-required="true"
                       placeholder={t.contact.form.messagePlaceholder}
                       className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 placeholder:text-noir-700/45 focus:border-gold-400 focus:bg-white focus:outline-none"
                     />
                   </label>
+
+                  {formError && (
+                    <p className="text-sm font-medium text-flame-500" role="alert">
+                      {formError}
+                    </p>
+                  )}
 
                   <button
                     type="submit"

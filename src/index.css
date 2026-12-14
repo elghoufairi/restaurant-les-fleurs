@@ -126,6 +126,19 @@
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
+  html[lang='ar'] {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3,
+  html[lang='ar'] h4,
+  html[lang='ar'] .font-serif,
+  html[lang='ar'] .font-editorial {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+
   body {
     overflow-x: hidden;
     background-color: #111111;
@@ -144,6 +157,87 @@
   p {
     text-wrap: pretty;
   }
+}
+
+[dir='rtl'] .text-left {
+  text-align: right;
+}
+
+[dir='rtl'] .text-right {
+  text-align: left;
+}
+
+[dir='rtl'] .border-l-2 {
+  border-left-width: 0;
+  border-right-width: 2px;
+}
+
+[dir='rtl'] .pl-5 {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
+[dir='rtl'] .sm\:pl-6 {
+  padding-left: 0;
+  padding-right: 1.5rem;
+}
+
+[dir='rtl'] .ml-2 {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+[dir='rtl'] .left-3 {
+  right: 0.75rem;
+  left: auto;
+}
+
+[dir='rtl'] .right-3 {
+  right: auto;
+  left: 0.75rem;
+}
+
+[dir='rtl'] .left-4 {
+  right: 1rem;
+  left: auto;
+}
+
+[dir='rtl'] .right-4 {
+  right: auto;
+  left: 1rem;
+}
+
+[dir='rtl'] .left-5 {
+  right: 1.25rem;
+  left: auto;
+}
+
+[dir='rtl'] .right-5 {
+  right: auto;
+  left: 1.25rem;
+}
+
+[dir='rtl'] .menu-search-icon {
+  right: 1rem;
+  left: auto;
+}
+
+[dir='rtl'] .menu-search-input {
+  padding-right: 2.75rem;
+  padding-left: 2.5rem;
+}
+
+[dir='rtl'] .menu-search-clear {
+  right: auto;
+  left: 0.75rem;
+}
+
+[dir='rtl'] .rtl-mirror {
+  scale: -1 1;
+}
+
+.language-menu-popover {
+  inset-inline-end: 0;
 }
 
 @media (max-width: 360px) {

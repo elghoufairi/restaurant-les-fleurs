@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/sections/HeroSection';
@@ -19,9 +19,50 @@ import { CuisineFlagSlider } from './components/ui/CuisineFlagSlider';
 import { SectionReveal } from './components/ui/SectionReveal';
 import { DeferredSectionPetalsCanvas } from './components/three/DeferredSectionPetalsCanvas';
 import { BotanicalLogo } from './components/ui/BotanicalLogo';
-import type { MenuCategoryId } from './types/restaurant';
+import { getLanguageFromPath } from './data/languages';
+import type { Language, MenuCategoryId } from './types/restaurant';
 
-export function App() {
+function getInitialLanguage(): Language {
+  return typeof window === 'undefined'
+    ? 'fr'
+    : getLanguageFromPath(window.location.pathname) ?? 'fr';
+}
+
+function LoadingSplash() {
+  const { t } = useLanguage();
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-noir-900"
+      role="status"
+      aria-label={t.common.loading}
+      initial={false}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
+    >
+      <div className="flex flex-col items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <BotanicalLogo size="splash" />
+        </motion.div>
+        <div className="mt-6 h-px w-32 overflow-hidden bg-gold-400/20">
+          <motion.div
+            className="h-full origin-left bg-gold-400"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 4, ease: 'linear' }}
+          />
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export function App({ initialLanguage = getInitialLanguage() }: { initialLanguage?: Language } = {}) {
   const [activeMenuCategory, setActiveMenuCategory] = useState<MenuCategoryId>('all');
   const [isSplashVisible, setIsSplashVisible] = useState(true);
   const appContentRef = useRef<HTMLDivElement>(null);
@@ -54,7 +95,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <LanguageProvider>
+      <LanguageProvider initialLanguage={initialLanguage}>
         <div
           className="relative min-h-screen bg-noir-900 text-white"
           aria-busy={isSplashVisible}
@@ -93,33 +134,7 @@ export function App() {
 
           <AnimatePresence>
             {isSplashVisible && (
-              <motion.div
-                className="fixed inset-0 z-[200] flex items-center justify-center bg-noir-900"
-                role="status"
-                aria-label="Loading Restaurant Les Fleurs"
-                initial={false}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
-              >
-                <div className="flex flex-col items-center">
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: 'easeOut' }}
-                  >
-                    <BotanicalLogo size="splash" />
-                  </motion.div>
-                  <div className="mt-6 h-px w-32 overflow-hidden bg-gold-400/20">
-                    <motion.div
-                      className="h-full origin-left bg-gold-400"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 4, ease: 'linear' }}
-                    />
-                  </div>
-                </div>
-              </motion.div>
+              <LoadingSplash />
             )}
           </AnimatePresence>
         </div>

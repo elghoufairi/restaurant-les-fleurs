@@ -3,10 +3,16 @@ import { motion } from 'framer-motion';
 import { Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
+import { getRestaurantText } from '../../data/visualLocalization';
 import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
 
 export function LocationSection() {
   const { lang, t } = useLanguage();
+  const restaurantText = getRestaurantText(RESTAURANT_CONFIG, lang);
+  const mapUrl = RESTAURANT_CONFIG.googleMapsEmbedUrl
+    ? new URL(RESTAURANT_CONFIG.googleMapsEmbedUrl)
+    : null;
+  mapUrl?.searchParams.set('hl', lang);
   const [mapStatus, setMapStatus] = useState<'loading' | 'loaded' | 'failed'>('loading');
   const mapPanelRef = useRef<HTMLDivElement>(null);
   const mapLoadTimeoutRef = useRef<number | null>(null);
@@ -111,7 +117,7 @@ export function LocationSection() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-noir-900 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.22em] text-gold-400">
                 <MapPin className="h-3.5 w-3.5 text-flame-400" strokeWidth={1.4} aria-hidden="true" />
-                Casablanca
+                {restaurantText.city}
               </span>
 
               <h3 className="mt-6 font-serif text-3xl font-normal text-white">
@@ -128,7 +134,7 @@ export function LocationSection() {
                       {t.location.addressLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-warmgray">
-                      {lang === 'fr' ? RESTAURANT_CONFIG.addressFr : RESTAURANT_CONFIG.addressEn}
+                      {restaurantText.address}
                     </p>
                   </div>
                 </div>
@@ -142,7 +148,7 @@ export function LocationSection() {
                       {t.location.hoursLabel}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-warmgray">
-                      {lang === 'fr' ? RESTAURANT_CONFIG.hoursFr : RESTAURANT_CONFIG.hoursEn}
+                      {restaurantText.hours}
                     </p>
                   </div>
                 </div>
@@ -180,11 +186,11 @@ export function LocationSection() {
             ref={mapPanelRef}
             className="relative min-h-[320px] overflow-hidden rounded-3xl border border-gold-400/35 bg-noir-950 shadow-luxury sm:min-h-[380px] lg:col-span-7"
           >
-            {RESTAURANT_CONFIG.googleMapsEmbedUrl && mapStatus !== 'failed' ? (
+            {mapUrl && mapStatus !== 'failed' ? (
               <>
                 <iframe
-                  title="Restaurant Les Fleurs — Google Maps"
-                  src={RESTAURANT_CONFIG.googleMapsEmbedUrl}
+                  title={t.location.mapFrameTitle}
+                  src={mapUrl.toString()}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="h-full min-h-[320px] w-full border-0 sm:min-h-[380px]"
@@ -198,7 +204,7 @@ export function LocationSection() {
                       {t.location.addressLabel}
                     </p>
                     <p className="truncate text-xs text-white">
-                      {lang === 'fr' ? RESTAURANT_CONFIG.addressFr : RESTAURANT_CONFIG.addressEn}
+                      {restaurantText.address}
                     </p>
                   </div>
                   <a
@@ -255,7 +261,7 @@ export function LocationSection() {
                   </p>
 
                   <p className="text-sm font-medium text-white">
-                    {lang === 'fr' ? RESTAURANT_CONFIG.addressFr : RESTAURANT_CONFIG.addressEn}
+                    {restaurantText.address}
                   </p>
 
                   <a

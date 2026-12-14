@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { GALLERY_ITEMS } from '../../data/restaurantData';
+import { getGalleryText } from '../../data/visualLocalization';
 import type { GalleryCategoryId } from '../../types/restaurant';
 import { GalleryCategoryIcon } from '../ui/LuxuryIcons';
 import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
@@ -46,6 +47,7 @@ export function GallerySection() {
   }, [activeIndex, visibleItems.length]);
 
   const activeItem = activeIndex !== null ? visibleItems[activeIndex] : null;
+  const activeItemText = activeItem ? getGalleryText(activeItem, lang) : null;
 
   return (
     <section
@@ -121,6 +123,7 @@ export function GallerySection() {
         >
           <AnimatePresence mode="popLayout">
             {visibleItems.map((item, idx) => {
+              const text = getGalleryText(item, lang);
               const spanClasses =
                 filter === 'all' && item.span === 'wide'
                   ? 'sm:col-span-2'
@@ -143,7 +146,7 @@ export function GallerySection() {
                 >
                   <img
                     src={item.image}
-                    alt={lang === 'fr' ? item.titleFr : item.titleEn}
+                    alt={text.title}
                     loading="lazy"
                     className="cinematic-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -156,10 +159,10 @@ export function GallerySection() {
 
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <h3 className="font-serif text-xl font-medium text-white group-hover:text-gold-300 transition-colors">
-                      {lang === 'fr' ? item.titleFr : item.titleEn}
+                      {text.title}
                     </h3>
                     <p className="mt-1 text-xs text-warmgray line-clamp-2">
-                      {lang === 'fr' ? item.captionFr : item.captionEn}
+                      {text.caption}
                     </p>
                   </div>
                 </motion.button>
@@ -180,7 +183,7 @@ export function GallerySection() {
             className="safe-area-modal-backdrop fixed inset-0 z-[85] flex items-center justify-center overflow-y-auto bg-noir-950/95 backdrop-blur-xl"
             role="dialog"
             aria-modal="true"
-            aria-label={lang === 'fr' ? activeItem.titleFr : activeItem.titleEn}
+            aria-label={activeItemText?.title}
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
@@ -210,7 +213,7 @@ export function GallerySection() {
                     aria-label={t.gallery.prevImage}
                     className="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400 sm:left-4"
                   >
-                    <ChevronLeft className="h-5 w-5" strokeWidth={1.4} />
+                    <ChevronLeft className="rtl-mirror h-5 w-5" strokeWidth={1.4} />
                   </button>
                   <button
                     type="button"
@@ -218,7 +221,7 @@ export function GallerySection() {
                     aria-label={t.gallery.nextImage}
                     className="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-400/50 bg-noir-900/85 text-white backdrop-blur-md transition hover:border-gold-400 hover:text-gold-400 sm:right-4"
                   >
-                    <ChevronRight className="h-5 w-5" strokeWidth={1.4} />
+                    <ChevronRight className="rtl-mirror h-5 w-5" strokeWidth={1.4} />
                   </button>
                 </>
               )}
@@ -226,18 +229,16 @@ export function GallerySection() {
               <div className="gallery-lightbox-image aspect-[16/10] w-full shrink-0 bg-noir-950">
                 <img
                   src={activeItem.image}
-                  alt={lang === 'fr' ? activeItem.titleFr : activeItem.titleEn}
+                  alt={activeItemText?.title ?? ''}
                   className="h-full w-full object-contain"
                 />
               </div>
 
               <div className="flex flex-col justify-between gap-2 border-t border-gold-400/25 px-6 py-4 sm:flex-row sm:items-center">
                 <div>
-                  <h3 className="font-serif text-2xl text-white">
-                    {lang === 'fr' ? activeItem.titleFr : activeItem.titleEn}
-                  </h3>
+                  <h3 className="font-serif text-2xl text-white">{activeItemText?.title}</h3>
                   <p className="text-sm text-warmgray">
-                    {lang === 'fr' ? activeItem.captionFr : activeItem.captionEn}
+                    {activeItemText?.caption}
                   </p>
                 </div>
                 <span className="text-xs tracking-[0.2em] text-gold-400">

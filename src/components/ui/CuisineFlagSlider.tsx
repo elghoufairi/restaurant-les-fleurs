@@ -1,81 +1,43 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
+import { SUPPORTED_LANGUAGES } from '../../data/languages';
+import { TRANSLATIONS } from '../../data/translations';
 
 const countryFlag = (code: string) =>
   String.fromCodePoint(...Array.from(code, (letter) => 0x1f1e6 + letter.charCodeAt(0) - 65));
 
 const COUNTRIES = [
-  { code: 'MA', fr: 'Maroc', en: 'Morocco' },
-  { code: 'FR', fr: 'France', en: 'France' },
-  { code: 'ES', fr: 'Espagne', en: 'Spain' },
-  { code: 'IT', fr: 'Italie', en: 'Italy' },
-  { code: 'PT', fr: 'Portugal', en: 'Portugal' },
-  { code: 'DE', fr: 'Allemagne', en: 'Germany' },
-  { code: 'GB', fr: 'Royaume-Uni', en: 'United Kingdom' },
-  { code: 'NL', fr: 'Pays-Bas', en: 'Netherlands' },
-  { code: 'BE', fr: 'Belgique', en: 'Belgium' },
-  { code: 'CH', fr: 'Suisse', en: 'Switzerland' },
-  { code: 'AT', fr: 'Autriche', en: 'Austria' },
-  { code: 'GR', fr: 'Grèce', en: 'Greece' },
-  { code: 'SE', fr: 'Suède', en: 'Sweden' },
-  { code: 'NO', fr: 'Norvège', en: 'Norway' },
-  { code: 'DK', fr: 'Danemark', en: 'Denmark' },
-  { code: 'FI', fr: 'Finlande', en: 'Finland' },
-  { code: 'IE', fr: 'Irlande', en: 'Ireland' },
-  { code: 'PL', fr: 'Pologne', en: 'Poland' },
-  { code: 'CZ', fr: 'Tchéquie', en: 'Czechia' },
-  { code: 'HR', fr: 'Croatie', en: 'Croatia' },
-  { code: 'CN', fr: 'Chine', en: 'China' },
-  { code: 'JP', fr: 'Japon', en: 'Japan' },
-  { code: 'SN', fr: 'Sénégal', en: 'Senegal' },
-  { code: 'CI', fr: 'Côte d’Ivoire', en: 'Côte d’Ivoire' },
-  { code: 'EG', fr: 'Égypte', en: 'Egypt' },
-  { code: 'NG', fr: 'Nigeria', en: 'Nigeria' },
-  { code: 'GH', fr: 'Ghana', en: 'Ghana' },
-  { code: 'ZA', fr: 'Afrique du Sud', en: 'South Africa' },
-].map((country) => ({ ...country, flag: countryFlag(country.code) }));
+  'MA', 'FR', 'ES', 'IT', 'PT', 'DE', 'GB', 'NL', 'BE', 'CH', 'AT', 'GR', 'SE', 'NO',
+  'DK', 'FI', 'IE', 'PL', 'CZ', 'HR', 'CN', 'JP', 'SN', 'CI', 'EG', 'NG', 'GH', 'ZA',
+].map((code) => ({ code, flag: countryFlag(code) }));
 
-const WELCOME_MESSAGES = [
-  { language: 'العربية', text: 'مرحبًا بكم في ليه فلور' },
-  { language: 'Français', text: 'Bienvenue chez Les Fleurs' },
-  { language: 'English', text: 'Welcome to Les Fleurs' },
-  { language: 'Español', text: 'Bienvenidos a Les Fleurs' },
-  { language: 'Italiano', text: 'Benvenuti a Les Fleurs' },
-  { language: 'Português', text: 'Bem-vindos ao Les Fleurs' },
-  { language: 'Deutsch', text: 'Willkommen bei Les Fleurs' },
-  { language: '中文', text: '欢迎来到 Les Fleurs' },
-  { language: '日本語', text: 'Les Fleursへようこそ' },
-  { language: 'Nederlands', text: 'Welkom bij Les Fleurs' },
-  { language: 'Ελληνικά', text: 'Καλώς ήρθατε στο Les Fleurs' },
-  { language: 'Svenska', text: 'Välkommen till Les Fleurs' },
-  { language: 'Norsk', text: 'Velkommen til Les Fleurs' },
-  { language: 'Dansk', text: 'Velkommen til Les Fleurs' },
-  { language: 'Suomi', text: 'Tervetuloa Les Fleursiin' },
-  { language: 'Polski', text: 'Witamy w Les Fleurs' },
-  { language: 'Čeština', text: 'Vítejte v Les Fleurs' },
-  { language: 'Hrvatski', text: 'Dobro došli u Les Fleurs' },
-  { language: 'Wolof', text: 'Dalal ak jàmm ci Les Fleurs' },
-  { language: 'Yorùbá', text: 'Ẹ káàbọ̀ sí Les Fleurs' },
-  { language: 'isiZulu', text: 'Siyakwamukela e-Les Fleurs' },
-];
+const WELCOME_MESSAGES = SUPPORTED_LANGUAGES.map(({ code }) => ({
+  language: code,
+  text: TRANSLATIONS[code].slider.welcome,
+}));
 
 export function CuisineFlagSlider() {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
-  const [welcomeIndex, setWelcomeIndex] = useState(0);
   const reduceMotion = useReducedMotion();
-  const isFrench = lang === 'fr';
+  const [welcomeIndex, setWelcomeIndex] = useState(() =>
+    Math.max(0, WELCOME_MESSAGES.findIndex(({ language }) => language === lang))
+  );
+  const countryNames = useMemo(() => new Intl.DisplayNames([lang], { type: 'region' }), [lang]);
+  const activeWelcome = reduceMotion
+    ? WELCOME_MESSAGES.find(({ language }) => language === lang) ?? WELCOME_MESSAGES[0]
+    : WELCOME_MESSAGES[welcomeIndex];
 
   useEffect(() => {
+    if (reduceMotion) return;
     const interval = window.setInterval(() => {
       setWelcomeIndex((current) => (current + 1) % WELCOME_MESSAGES.length);
-    }, 2600);
-
+    }, 4000);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [reduceMotion]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -100,12 +62,13 @@ export function CuisineFlagSlider() {
   }, [paused, reduceMotion]);
 
   const scroll = (direction: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: direction * 220, behavior: 'smooth' });
+    const inlineDirection = lang === 'ar' ? -1 : 1;
+    trackRef.current?.scrollBy({ left: direction * inlineDirection * 220, behavior: 'smooth' });
   };
 
   return (
     <section
-      aria-label={isFrench ? 'Drapeaux des visiteurs internationaux' : 'Flags of international visitors'}
+      aria-label={t.slider.countriesLabel}
       className="border-y border-gold-400/10 bg-noir-800/60"
     >
       <div
@@ -120,16 +83,20 @@ export function CuisineFlagSlider() {
         onTouchEnd={() => setPaused(false)}
       >
         <p className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-400 sm:block">
-          {isFrench ? 'Bienvenue aux voyageurs' : 'Welcome, travelers'}
+          {t.slider.welcomeTravelers}
         </p>
 
         <button
           type="button"
           onClick={() => scroll(-1)}
-          aria-label={isFrench ? 'Pays précédents' : 'Previous countries'}
+          aria-label={t.slider.previousCountries}
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold-400/20 text-gold-400 transition-colors hover:border-gold-400/60 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
-          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          {lang === 'ar' ? (
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          )}
         </button>
 
         <div
@@ -149,7 +116,9 @@ export function CuisineFlagSlider() {
                   className="flex min-w-[7.5rem] shrink-0 items-center justify-center gap-2 rounded-full border border-gold-400/15 bg-noir-900/75 px-3 py-2 sm:min-w-[10rem] sm:px-4"
                 >
                   <span className="text-xl leading-none" aria-hidden="true">{country.flag}</span>
-                  <span className="text-xs text-warmgray">{isFrench ? country.fr : country.en}</span>
+                  <span className="text-xs text-warmgray">
+                    {countryNames.of(country.code) ?? country.code}
+                  </span>
                 </div>
               ))}
             </div>
@@ -159,10 +128,14 @@ export function CuisineFlagSlider() {
         <button
           type="button"
           onClick={() => scroll(1)}
-          aria-label={isFrench ? 'Pays suivants' : 'Next countries'}
+          aria-label={t.slider.nextCountries}
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold-400/20 text-gold-400 transition-colors hover:border-gold-400/60 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
-          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          {lang === 'ar' ? (
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -170,16 +143,17 @@ export function CuisineFlagSlider() {
         <div className="flex min-h-9 items-center justify-center overflow-hidden">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
-              key={welcomeIndex}
+              key={activeWelcome.language}
               aria-hidden="true"
-              dir="auto"
+              lang={activeWelcome.language}
+              dir={activeWelcome.language === 'ar' ? 'rtl' : 'ltr'}
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: reduceMotion ? 0.15 : 0.35 }}
               className="font-serif text-lg font-light tracking-wide text-white sm:text-xl"
             >
-              {WELCOME_MESSAGES[welcomeIndex].text}
+              {activeWelcome.text}
             </motion.p>
           </AnimatePresence>
           <motion.span
@@ -190,7 +164,7 @@ export function CuisineFlagSlider() {
           >
             👋
           </motion.span>
-          <span className="sr-only">{isFrench ? 'Bienvenue chez Les Fleurs' : 'Welcome to Les Fleurs'}</span>
+          <span className="sr-only">{t.slider.welcome}</span>
         </div>
       </div>
     </section>

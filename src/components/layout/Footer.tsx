@@ -1,6 +1,8 @@
 import { ArrowUp, MapPin, Phone } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { MENU_CATEGORIES, RESTAURANT_CONFIG } from '../../data/restaurantData';
+import { getMenuCategoryText } from '../../data/menuLocalization';
+import { getRestaurantText } from '../../data/visualLocalization';
 import type { MenuCategoryId } from '../../types/restaurant';
 import { BotanicalLogo } from '../ui/BotanicalLogo';
 import { InstagramCrestIcon, MenuCategoryIcon } from '../ui/LuxuryIcons';
@@ -11,6 +13,7 @@ interface FooterProps {
 
 export function Footer({ onSelectCategory }: FooterProps) {
   const { lang, t } = useLanguage();
+  const restaurantText = getRestaurantText(RESTAURANT_CONFIG, lang);
 
   const handleCategoryJump = (categoryId: MenuCategoryId) => {
     onSelectCategory(categoryId);
@@ -31,7 +34,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-noir-900 px-3.5 py-1.5 text-xs text-gold-300">
               <MapPin className="h-3.5 w-3.5 text-flame-400" strokeWidth={1.4} aria-hidden="true" />
-              <span>{RESTAURANT_CONFIG.name} — Casablanca</span>
+              <span>{RESTAURANT_CONFIG.name} — {restaurantText.city}</span>
             </div>
           </div>
 
@@ -97,7 +100,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                       size={14}
                       className="shrink-0 text-gold-400/75 transition-transform duration-300 group-hover:scale-110 group-hover:text-gold-400"
                     />
-                    <span>{lang === 'fr' ? cat.labelFr : cat.labelEn}</span>
+                    <span>{getMenuCategoryText(cat, lang).label}</span>
                   </button>
                 </li>
               ))}
@@ -112,7 +115,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
             <div className="mt-5 space-y-3 text-sm text-warmgray">
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" strokeWidth={1.4} aria-hidden="true" />
-                <span>{lang === 'fr' ? RESTAURANT_CONFIG.addressFr : RESTAURANT_CONFIG.addressEn}</span>
+                <span>{restaurantText.address}</span>
               </p>
               <p className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" strokeWidth={1.4} aria-hidden="true" />
@@ -132,7 +135,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                     href={RESTAURANT_CONFIG.instagramUrl ?? undefined}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Instagram Restaurant Les Fleurs"
+                    aria-label={t.common.instagram}
                     className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
                   >
                     <InstagramCrestIcon
@@ -145,7 +148,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                   href={RESTAURANT_CONFIG.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Google Maps Restaurant Les Fleurs"
+                  aria-label={t.common.maps}
                   className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/35 bg-noir-900 text-warmgray transition hover:border-gold-400 hover:text-gold-400 hover:shadow-goldGlow"
                 >
                   <MapPin
@@ -164,7 +167,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-warmgray/80 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {RESTAURANT_CONFIG.name} —{' '}
-            {lang === 'fr' ? RESTAURANT_CONFIG.cityFr : RESTAURANT_CONFIG.cityEn}. {t.footer.rights}
+            {restaurantText.city}. {t.footer.rights}
           </p>
 
           <a

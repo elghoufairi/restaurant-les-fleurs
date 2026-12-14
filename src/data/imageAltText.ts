@@ -1,7 +1,7 @@
 import type { Language } from '../types/restaurant';
 
 /** Describes the actual reusable category photos, not the dish title beside them. */
-export const MENU_IMAGE_ALT_TEXT: Record<string, Record<Language, string>> = {
+export const MENU_IMAGE_ALT_TEXT: Record<string, Partial<Record<Language, string>>> = {
   '/images/dish-dessert.jpg': {
     fr: 'Dessert glacé présenté avec une tuile croustillante',
     en: 'Chilled dessert served with a crisp pastry garnish',
@@ -80,6 +80,132 @@ export const MENU_IMAGE_ALT_TEXT: Record<string, Record<Language, string>> = {
   },
 };
 
+const ADDITIONAL_MENU_IMAGE_ALT_TEXT: Record<
+  string,
+  Record<'ar' | 'es' | 'de' | 'it', string>
+> = {
+  '/images/dish-dessert.jpg': {
+    es: 'Postre frío servido con una teja crujiente',
+    de: 'Gekühltes Dessert mit knuspriger Gebäckgarnitur',
+    it: 'Dessert freddo servito con una cialda croccante',
+    ar: 'حلوى باردة تقدم مع قطعة مقرمشة',
+  },
+  '/images/dish-entree.jpg': {
+    es: 'Verduras presentadas con huevo y gambas',
+    de: 'Angerichtetes Gemüse mit Ei und Garnelen',
+    it: 'Verdure impiattate con uovo e gamberi',
+    ar: 'خضروات مرتبة مع البيض والروبيان',
+  },
+  '/images/dish-grill.jpg': {
+    es: 'Ternera a la parrilla con verduras asadas',
+    de: 'Gegrilltes Rindfleisch mit geröstetem Gemüse',
+    it: 'Manzo alla griglia con verdure arrostite',
+    ar: 'لحم بقري مشوي يقدم مع خضروات محمرة',
+  },
+  '/images/dish-seafood.jpg': {
+    es: 'Pescado y gambas servidos con limón',
+    de: 'Fisch und Garnelen mit Zitrone serviert',
+    it: 'Pesce e gamberi serviti con limone',
+    ar: 'سمك وروبيان يقدمان مع الليمون',
+  },
+  '/images/salad-avocado-tuna.jpg': {
+    es: 'Ensalada de aguacate y atún con verduras frescas',
+    de: 'Avocado-Thunfisch-Salat mit frischem Gemüse',
+    it: 'Insalata di avocado e tonno con verdure fresche',
+    ar: 'سلطة أفوكادو وتونة مع خضروات طازجة',
+  },
+  '/images/salad-chef.jpg': {
+    es: 'Ensalada del chef con verduras, huevo y atún',
+    de: 'Salat des Küchenchefs mit Gemüse, Ei und Thunfisch',
+    it: 'Insalata dello chef con verdure, uovo e tonno',
+    ar: 'سلطة الشيف بالخضروات والبيض والتونة',
+  },
+  '/images/salad-moroccan.jpg': {
+    es: 'Ensalada marroquí de verduras frescas y aceitunas',
+    de: 'Marokkanischer Salat mit frischem Gemüse und Oliven',
+    it: 'Insalata marocchina con verdure fresche e olive',
+    ar: 'سلطة مغربية بالخضروات الطازجة والزيتون',
+  },
+  '/images/salad-nicoise.jpg': {
+    es: 'Ensalada nizarda con atún, patatas, huevo y verduras',
+    de: 'Nizza-Salat mit Thunfisch, Kartoffeln, Ei und Gemüse',
+    it: 'Insalata nizzarda con tonno, patate, uovo e verdure',
+    ar: 'سلطة نيسواز بالتونة والبطاطس والبيض والخضروات',
+  },
+  '/images/salad-tomato.jpg': {
+    es: 'Ensalada de tomate fresco con pimientos y aceitunas',
+    de: 'Frischer Tomatensalat mit Paprika und Oliven',
+    it: 'Insalata di pomodori freschi con peperoni e olive',
+    ar: 'سلطة طماطم طازجة بالفلفل والزيتون',
+  },
+  '/images/shrimp-plate.jpg': {
+    es: 'Gambas con verduras, arroz y limón',
+    de: 'Garnelen mit Gemüse, Reis und Zitrone',
+    it: 'Gamberi con verdure, riso e limone',
+    ar: 'روبيان يقدم مع الخضروات والأرز والليمون',
+  },
+  '/images/vegetable-tagine.jpg': {
+    es: 'Tajín marroquí de verduras servido en un plato tradicional',
+    de: 'Marokkanische Gemüse-Tajine in einer traditionellen Schale',
+    it: 'Tajine marocchina di verdure servita in un piatto tradizionale',
+    ar: 'طاجين خضار مغربي يقدم في طبق تقليدي',
+  },
+  '/images/seafood-paella.jpg': {
+    es: 'Paella de marisco con gambas, mejillones y limón',
+    de: 'Meeresfrüchte-Paella mit Garnelen, Muscheln und Zitrone',
+    it: 'Paella ai frutti di mare con gamberi, cozze e limone',
+    ar: 'باييّا بحرية بالروبيان وبلح البحر والليمون',
+  },
+  '/images/chicken-pastilla.jpg': {
+    es: 'Pastela marroquí espolvoreada con azúcar glas y almendras',
+    de: 'Marokkanische Pastilla mit Puderzucker und Mandeln',
+    it: 'Pastilla marocchina con zucchero a velo e mandorle',
+    ar: 'بسطيلة مغربية مرشوشة بالسكر الناعم ومزينة باللوز',
+  },
+  '/images/mixed-fried-seafood.jpg': {
+    es: 'Fritura variada de marisco con calamar, gambas y pescado',
+    de: 'Gemischte Meeresfrüchtefritüre mit Tintenfisch, Garnelen und Fisch',
+    it: 'Frittura mista di mare con calamari, gamberi e pesce',
+    ar: 'تشكيلة مقلية من الحبار والروبيان والسمك',
+  },
+  '/images/drink-botanical.jpg': {
+    es: 'Mesa preparada con un ramo de flores blancas',
+    de: 'Gedeckter Tisch mit einem Strauß weißer Blumen',
+    it: 'Tavolo apparecchiato con un mazzo di fiori bianchi',
+    ar: 'مائدة مجهزة مع باقة من الزهور البيضاء',
+  },
+  '/images/real-grill-plate.jpg': {
+    es: 'Carne a la parrilla con arroz, patatas fritas y brócoli',
+    de: 'Gegrilltes Fleisch mit Reis, Pommes frites und Brokkoli',
+    it: 'Carne alla griglia con riso, patatine e broccoli',
+    ar: 'لحم مشوي يقدم مع الأرز والبطاطس المقلية والبروكلي',
+  },
+  '/images/real-moroccan-table.jpg': {
+    es: 'Comida servida en la mesa con pan y platos marroquíes',
+    de: 'Mahlzeit mit Brot und marokkanischen Gerichten am Tisch serviert',
+    it: 'Pasto servito a tavola con pane e piatti marocchini',
+    ar: 'وجبة تقدم على المائدة مع الخبز وأطباق مغربية',
+  },
+  '/images/real-pastilla.jpg': {
+    es: 'Pastela marroquí con azúcar glas, canela y almendras',
+    de: 'Marokkanisches Gebäck mit Puderzucker, Zimt und Mandeln',
+    it: 'Pasticceria marocchina con zucchero a velo, cannella e mandorle',
+    ar: 'حلوى مغربية مرشوشة بالسكر الناعم والقرفة واللوز',
+  },
+  '/images/story-table.jpg': {
+    es: 'Mesa preparada con un ramo de flores blancas',
+    de: 'Gedeckter Tisch mit einem Strauß weißer Blumen',
+    it: 'Tavolo apparecchiato con un mazzo di fiori bianchi',
+    ar: 'مائدة مجهزة مع باقة من الزهور البيضاء',
+  },
+};
+
 export function getMenuImageAltText(image: string, lang: Language): string {
-  return MENU_IMAGE_ALT_TEXT[image]?.[lang] ?? '';
+  const text =
+    MENU_IMAGE_ALT_TEXT[image]?.[lang] ??
+    (lang === 'fr' || lang === 'en'
+      ? undefined
+      : ADDITIONAL_MENU_IMAGE_ALT_TEXT[image]?.[lang]);
+  if (!text) throw new Error(`Missing menu image alternative text: ${image}/${lang}`);
+  return text;
 }

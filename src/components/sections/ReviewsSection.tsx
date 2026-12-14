@@ -1,11 +1,12 @@
 import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
+import { getRestaurantText } from '../../data/visualLocalization';
 import { BotanicalDivider } from '../ui/MotionPrimitives';
 
 export function ReviewsSection() {
   const { lang, t } = useLanguage();
-  const address = lang === 'fr' ? RESTAURANT_CONFIG.addressFr : RESTAURANT_CONFIG.addressEn;
+  const { address } = getRestaurantText(RESTAURANT_CONFIG, lang);
   return (
     <section
       id="avis"

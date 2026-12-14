@@ -1,4 +1,5 @@
 import type { Language } from '../types/restaurant';
+import { ADDITIONAL_TRANSLATIONS } from './translations.additional';
 
 interface ChefCardTranslation {
   title: string;
@@ -8,6 +9,22 @@ interface ChefCardTranslation {
 }
 
 export interface TranslationSchema {
+  common: {
+    languageSelector: string;
+    primaryNavigation: string;
+    mobileNavigation: string;
+    homeLink: string;
+    loading: string;
+    instagram: string;
+    maps: string;
+  };
+  slider: {
+    countriesLabel: string;
+    welcomeTravelers: string;
+    previousCountries: string;
+    nextCountries: string;
+    welcome: string;
+  };
   nav: {
     home: string;
     story: string;
@@ -118,6 +135,7 @@ export interface TranslationSchema {
     mapUnavailableTitle: string;
     mapUnavailableDesc: string;
     mapBadge: string;
+    mapFrameTitle: string;
   };
   contact: {
     eyebrow: string;
@@ -149,6 +167,10 @@ export interface TranslationSchema {
       successTitle: string;
       successBody: string;
       sendAnother: string;
+      validation: {
+        required: string;
+        invalidEmail: string;
+      };
     };
   };
   footer: {
@@ -164,6 +186,22 @@ export interface TranslationSchema {
 
 export const TRANSLATIONS: Record<Language, TranslationSchema> = {
   fr: {
+    common: {
+      languageSelector: 'Choisir la langue',
+      primaryNavigation: 'Navigation principale',
+      mobileNavigation: 'Navigation mobile',
+      homeLink: 'Restaurant Les Fleurs — Accueil',
+      loading: 'Chargement du Restaurant Les Fleurs',
+      instagram: 'Instagram Restaurant Les Fleurs',
+      maps: 'Google Maps Restaurant Les Fleurs',
+    },
+    slider: {
+      countriesLabel: 'Drapeaux des visiteurs internationaux',
+      welcomeTravelers: 'Bienvenue aux voyageurs',
+      previousCountries: 'Pays précédents',
+      nextCountries: 'Pays suivants',
+      welcome: 'Bienvenue chez Les Fleurs',
+    },
     nav: {
       home: 'Accueil',
       story: 'Notre Histoire',
@@ -207,7 +245,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     menu: {
       eyebrow: 'Gastronomie & Saveurs',
-      title: 'Notre Carte',
+      title: 'Our Menu',
       subtitle:
         'Découvrez l’intégralité de la carte du Restaurant Les Fleurs : entrées, fruits de mer, grillades, grands classiques marocains, desserts et boissons.',
       allCategories: 'Toutes les catégories',
@@ -295,8 +333,8 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     location: {
       eyebrow: 'Casablanca, Maroc',
-      title: 'Nous trouver',
-      placeLabel: 'Restaurant Les Fleurs — Casablanca, Maroc',
+      title: 'Find Us',
+      placeLabel: 'Restaurant Les Fleurs — Casablanca, Morocco',
       addressLabel: 'Adresse',
       hoursLabel: 'Horaires',
       directionsBtn: 'Obtenir l’itinéraire',
@@ -304,6 +342,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       mapUnavailableDesc:
         'La carte ne s’est pas chargée. Retrouvez l’adresse ci-dessous et ouvrez Google Maps pour obtenir votre itinéraire.',
       mapBadge: 'Casablanca · Localisation',
+      mapFrameTitle: 'Restaurant Les Fleurs — Google Maps',
     },
     contact: {
       eyebrow: 'Conciergerie & Informations',
@@ -337,6 +376,10 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         successBody:
           'Merci pour votre message. Pour une confirmation immédiate, connectez le formulaire ou renseignez le numéro officiel du restaurant.',
         sendAnother: 'Envoyer un autre message',
+        validation: {
+          required: 'Veuillez renseigner votre nom, votre adresse e-mail et votre message.',
+          invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
+        },
       },
     },
     footer: {
@@ -351,6 +394,22 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
   },
   en: {
+    common: {
+      languageSelector: 'Choose language',
+      primaryNavigation: 'Main navigation',
+      mobileNavigation: 'Mobile navigation',
+      homeLink: 'Restaurant Les Fleurs — Home',
+      loading: 'Loading Restaurant Les Fleurs',
+      instagram: 'Restaurant Les Fleurs on Instagram',
+      maps: 'Restaurant Les Fleurs on Google Maps',
+    },
+    slider: {
+      countriesLabel: 'Flags of international visitors',
+      welcomeTravelers: 'Welcome, travelers',
+      previousCountries: 'Previous countries',
+      nextCountries: 'Next countries',
+      welcome: 'Welcome to Les Fleurs',
+    },
     nav: {
       home: 'Home',
       story: 'Our Story',
@@ -491,6 +550,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       mapUnavailableDesc:
         'The map did not load. Use the address below to open directions in Google Maps.',
       mapBadge: 'Casablanca · Restaurant location',
+      mapFrameTitle: 'Restaurant Les Fleurs — Google Maps',
     },
     contact: {
       eyebrow: 'Concierge & Inquiries',
@@ -524,6 +584,10 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         successBody:
           'Thank you for reaching out. Connect a backend endpoint or official contact number to route live submissions.',
         sendAnother: 'Send another message',
+        validation: {
+          required: 'Please enter your name, email address, and message.',
+          invalidEmail: 'Please enter a valid email address.',
+        },
       },
     },
     footer: {
@@ -537,4 +601,5 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       backToTop: 'Back to top',
     },
   },
+  ...ADDITIONAL_TRANSLATIONS,
 };
