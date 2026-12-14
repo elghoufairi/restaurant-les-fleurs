@@ -16,7 +16,7 @@ export const RESTAURANT_CONFIG: RestaurantConfig = {
   addressFr: 'Avenue des FAR, Casablanca 20000, Maroc',
   addressEn: 'Avenue des FAR, Casablanca 20000, Morocco',
   phoneDisplay: '+212 5 22 31 27 35',
-  email: null,
+  email: 'elghoufairiayoub@gmail.com',
   whatsappNumber: null,
   emailPlaceholder: null,
   googleRating: null,

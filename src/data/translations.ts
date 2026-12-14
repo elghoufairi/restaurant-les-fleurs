@@ -153,6 +153,10 @@ export interface TranslationSchema {
       emailPlaceholder: string;
       phoneLabel: string;
       phonePlaceholder: string;
+      reservationDateLabel: string;
+      reservationTimeLabel: string;
+      partySizeLabel: string;
+      reservationNote: string;
       subjectLabel: string;
       subjectOptions: {
         reservation: string;
@@ -166,10 +170,15 @@ export interface TranslationSchema {
       submittingBtn: string;
       successTitle: string;
       successBody: string;
+      reservationSuccessTitle: string;
+      reservationSuccessBody: string;
+      activationRequired: string;
+      submissionFailed: string;
       sendAnother: string;
       validation: {
         required: string;
         invalidEmail: string;
+        reservationRequired: string;
       };
     };
   };
@@ -360,8 +369,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         namePlaceholder: 'Votre nom et prénom',
         emailLabel: 'Adresse e-mail',
         emailPlaceholder: 'vous@exemple.com',
-        phoneLabel: 'Téléphone',
+        phoneLabel: 'Téléphone (facultatif)',
         phonePlaceholder: '+212 6 XX XX XX XX',
+        reservationDateLabel: 'Date souhaitée',
+        reservationTimeLabel: 'Heure souhaitée',
+        partySizeLabel: 'Nombre de personnes',
+        reservationNote:
+          'Il s’agit d’une demande de réservation. Notre équipe vous contactera par e-mail pour confirmer la disponibilité.',
         subjectLabel: 'Objet de la demande',
         subjectOptions: {
           reservation: 'Demande de réservation',
@@ -373,13 +387,22 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         messagePlaceholder: 'Précisez votre demande, date souhaitée ou attention particulière...',
         submitBtn: 'Envoyer le message',
         submittingBtn: 'Envoi en cours...',
-        successTitle: 'Message enregistré',
+        successTitle: 'Message envoyé',
         successBody:
-          'Merci pour votre message. Pour une confirmation immédiate, connectez le formulaire ou renseignez le numéro officiel du restaurant.',
+          'Merci pour votre message. Notre équipe vous répondra dès que possible.',
+        reservationSuccessTitle: 'Demande de réservation envoyée',
+        reservationSuccessBody:
+          'Votre demande a bien été envoyée. L’équipe vous contactera par e-mail pour confirmer la disponibilité. La réservation n’est pas confirmée avant son retour.',
+        activationRequired:
+          'Le formulaire attend encore son activation. Vérifiez votre boîte e-mail et cliquez sur le lien « Activate Form » de FormSubmit, puis réessayez.',
+        submissionFailed:
+          'Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous contacter par e-mail.',
         sendAnother: 'Envoyer un autre message',
         validation: {
           required: 'Veuillez renseigner votre nom, votre adresse e-mail et votre message.',
           invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
+          reservationRequired:
+            'Veuillez choisir une date, une heure et indiquer au moins une personne.',
         },
       },
     },
@@ -569,8 +592,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         namePlaceholder: 'Your full name',
         emailLabel: 'Email Address',
         emailPlaceholder: 'you@example.com',
-        phoneLabel: 'Phone',
+        phoneLabel: 'Phone (optional)',
         phonePlaceholder: '+212 6 XX XX XX XX',
+        reservationDateLabel: 'Preferred date',
+        reservationTimeLabel: 'Preferred time',
+        partySizeLabel: 'Number of guests',
+        reservationNote:
+          'This is a reservation request. Our team will email you to confirm availability.',
         subjectLabel: 'Inquiry Type',
         subjectOptions: {
           reservation: 'Table Reservation',
@@ -582,13 +610,22 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         messagePlaceholder: 'Share your preferred date, party size, or special request...',
         submitBtn: 'Send Message',
         submittingBtn: 'Sending...',
-        successTitle: 'Message Captured',
+        successTitle: 'Message sent',
         successBody:
-          'Thank you for reaching out. Connect a backend endpoint or official contact number to route live submissions.',
+          'Thank you for your message. Our team will get back to you as soon as possible.',
+        reservationSuccessTitle: 'Reservation request sent',
+        reservationSuccessBody:
+          'Your request has been sent. The restaurant will email you to confirm availability; your reservation is not confirmed until then.',
+        activationRequired:
+          'The form still needs activation. Check your inbox and click FormSubmit’s “Activate Form” link, then try again.',
+        submissionFailed:
+          'Your message could not be sent. Please try again or contact us by email.',
         sendAnother: 'Send another message',
         validation: {
           required: 'Please enter your name, email address, and message.',
           invalidEmail: 'Please enter a valid email address.',
+          reservationRequired:
+            'Please choose a date and time and enter at least one guest.',
         },
       },
     },

@@ -174,8 +174,13 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         namePlaceholder: 'Su nombre y apellidos',
         emailLabel: 'Correo electrónico',
         emailPlaceholder: 'usted@ejemplo.com',
-        phoneLabel: 'Teléfono',
+        phoneLabel: 'Teléfono (opcional)',
         phonePlaceholder: '+212 6 XX XX XX XX',
+        reservationDateLabel: 'Fecha deseada',
+        reservationTimeLabel: 'Hora deseada',
+        partySizeLabel: 'Número de personas',
+        reservationNote:
+          'Esta es una solicitud de reserva. Nuestro equipo le escribirá por correo electrónico para confirmar la disponibilidad.',
         subjectLabel: 'Motivo de la consulta',
         subjectOptions: {
           reservation: 'Solicitud de reserva',
@@ -187,13 +192,22 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         messagePlaceholder: 'Indique la fecha deseada, el número de comensales o su solicitud...',
         submitBtn: 'Enviar mensaje',
         submittingBtn: 'Enviando...',
-        successTitle: 'Mensaje registrado',
+        successTitle: 'Mensaje enviado',
         successBody:
-          'Gracias por escribirnos. Para confirmar su solicitud de inmediato, contacte directamente con el restaurante.',
+          'Gracias por su mensaje. Nuestro equipo se pondrá en contacto con usted lo antes posible.',
+        reservationSuccessTitle: 'Solicitud de reserva enviada',
+        reservationSuccessBody:
+          'Hemos recibido su solicitud. El restaurante le escribirá por correo electrónico para confirmar la disponibilidad; la reserva no queda confirmada hasta entonces.',
+        activationRequired:
+          'El formulario aún necesita activación. Revise su correo y haga clic en el enlace «Activate Form» de FormSubmit; después, inténtelo de nuevo.',
+        submissionFailed:
+          'No se pudo enviar su mensaje. Inténtelo de nuevo o contáctenos por correo electrónico.',
         sendAnother: 'Enviar otro mensaje',
         validation: {
           required: 'Indique su nombre, correo electrónico y mensaje.',
           invalidEmail: 'Introduzca una dirección de correo electrónico válida.',
+          reservationRequired:
+            'Seleccione una fecha y una hora e indique al menos una persona.',
         },
       },
     },
@@ -382,8 +396,13 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         namePlaceholder: 'Vor- und Nachname',
         emailLabel: 'E-Mail-Adresse',
         emailPlaceholder: 'sie@beispiel.de',
-        phoneLabel: 'Telefon',
+        phoneLabel: 'Telefon (optional)',
         phonePlaceholder: '+212 6 XX XX XX XX',
+        reservationDateLabel: 'Wunschdatum',
+        reservationTimeLabel: 'Wunschuhrzeit',
+        partySizeLabel: 'Personenzahl',
+        reservationNote:
+          'Dies ist eine Reservierungsanfrage. Unser Team bestätigt die Verfügbarkeit per E-Mail.',
         subjectLabel: 'Anliegen',
         subjectOptions: {
           reservation: 'Tischreservierung',
@@ -395,13 +414,22 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         messagePlaceholder: 'Nennen Sie Ihren Wunschtermin, die Personenzahl oder Ihr Anliegen...',
         submitBtn: 'Nachricht senden',
         submittingBtn: 'Wird gesendet...',
-        successTitle: 'Nachricht erfasst',
+        successTitle: 'Nachricht gesendet',
         successBody:
-          'Vielen Dank für Ihre Nachricht. Für eine direkte Bestätigung wenden Sie sich bitte telefonisch an das Restaurant.',
+          'Vielen Dank für Ihre Nachricht. Unser Team meldet sich so bald wie möglich bei Ihnen.',
+        reservationSuccessTitle: 'Reservierungsanfrage gesendet',
+        reservationSuccessBody:
+          'Ihre Anfrage wurde gesendet. Das Restaurant bestätigt die Verfügbarkeit per E-Mail; erst danach ist die Reservierung bestätigt.',
+        activationRequired:
+          'Das Formular muss noch aktiviert werden. Prüfen Sie Ihren Posteingang und klicken Sie auf den FormSubmit-Link „Activate Form“. Versuchen Sie es anschließend erneut.',
+        submissionFailed:
+          'Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per E-Mail.',
         sendAnother: 'Weitere Nachricht senden',
         validation: {
           required: 'Bitte geben Sie Ihren Namen, Ihre E-Mail-Adresse und eine Nachricht ein.',
           invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+          reservationRequired:
+            'Bitte wählen Sie Datum und Uhrzeit und geben Sie mindestens eine Person an.',
         },
       },
     },
@@ -590,8 +618,13 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         namePlaceholder: 'Nome e cognome',
         emailLabel: 'Indirizzo e-mail',
         emailPlaceholder: 'tu@esempio.it',
-        phoneLabel: 'Telefono',
+        phoneLabel: 'Telefono (facoltativo)',
         phonePlaceholder: '+212 6 XX XX XX XX',
+        reservationDateLabel: 'Data desiderata',
+        reservationTimeLabel: 'Orario desiderato',
+        partySizeLabel: 'Numero di persone',
+        reservationNote:
+          'Questa è una richiesta di prenotazione. Il nostro team ti contatterà via e-mail per confermare la disponibilità.',
         subjectLabel: 'Motivo della richiesta',
         subjectOptions: {
           reservation: 'Richiesta di prenotazione',
@@ -603,13 +636,22 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         messagePlaceholder: 'Indicate la data desiderata, il numero di ospiti o la vostra richiesta...',
         submitBtn: 'Invia il messaggio',
         submittingBtn: 'Invio in corso...',
-        successTitle: 'Messaggio registrato',
+        successTitle: 'Messaggio inviato',
         successBody:
-          'Grazie per averci contattato. Per una conferma immediata, contattate direttamente il ristorante.',
+          'Grazie per il messaggio. Il nostro team vi risponderà il prima possibile.',
+        reservationSuccessTitle: 'Richiesta di prenotazione inviata',
+        reservationSuccessBody:
+          'La richiesta è stata inviata. Il ristorante ti contatterà via e-mail per confermare la disponibilità; la prenotazione non è confermata fino ad allora.',
+        activationRequired:
+          'Il modulo deve ancora essere attivato. Controlla la posta in arrivo e fai clic sul link «Activate Form» di FormSubmit, quindi riprova.',
+        submissionFailed:
+          'Non è stato possibile inviare il messaggio. Riprova o contattaci via e-mail.',
         sendAnother: 'Invia un altro messaggio',
         validation: {
           required: 'Inserite il nome, l’indirizzo e-mail e il messaggio.',
           invalidEmail: 'Inserite un indirizzo e-mail valido.',
+          reservationRequired:
+            'Scegli una data e un orario e indica almeno una persona.',
         },
       },
     },
@@ -798,8 +840,13 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         namePlaceholder: 'الاسم والنسب',
         emailLabel: 'البريد الإلكتروني',
         emailPlaceholder: 'name@example.com',
-        phoneLabel: 'الهاتف',
+        phoneLabel: 'الهاتف (اختياري)',
         phonePlaceholder: '+212 6 XX XX XX XX',
+        reservationDateLabel: 'التاريخ المطلوب',
+        reservationTimeLabel: 'الوقت المطلوب',
+        partySizeLabel: 'عدد الأشخاص',
+        reservationNote:
+          'هذا طلب حجز. سيتواصل معكم فريقنا عبر البريد الإلكتروني لتأكيد توفر الموعد.',
         subjectLabel: 'موضوع الطلب',
         subjectOptions: {
           reservation: 'طلب حجز',
@@ -811,13 +858,22 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
         messagePlaceholder: 'اذكروا التاريخ المطلوب وعدد الضيوف أو تفاصيل طلبكم...',
         submitBtn: 'إرسال الرسالة',
         submittingBtn: 'جارٍ الإرسال...',
-        successTitle: 'تم تسجيل الرسالة',
+        successTitle: 'تم إرسال الرسالة',
         successBody:
-          'شكرًا لتواصلكم معنا. لتأكيد طلبكم فورًا، يرجى الاتصال بالمطعم مباشرة.',
+          'شكرًا على رسالتكم. سيتواصل معكم فريقنا في أقرب وقت ممكن.',
+        reservationSuccessTitle: 'تم إرسال طلب الحجز',
+        reservationSuccessBody:
+          'تم إرسال طلبكم. سيتواصل معكم المطعم عبر البريد الإلكتروني لتأكيد التوفر؛ ولا يُعد الحجز مؤكداً قبل ذلك.',
+        activationRequired:
+          'لا يزال النموذج بحاجة إلى التفعيل. تحققوا من البريد الوارد واضغطوا على رابط «Activate Form» من FormSubmit، ثم أعيدوا المحاولة.',
+        submissionFailed:
+          'تعذّر إرسال رسالتكم. يرجى المحاولة مرة أخرى أو التواصل معنا عبر البريد الإلكتروني.',
         sendAnother: 'إرسال رسالة أخرى',
         validation: {
           required: 'يرجى إدخال الاسم والبريد الإلكتروني والرسالة.',
           invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+          reservationRequired:
+            'يرجى اختيار التاريخ والوقت وإدخال عدد لا يقل عن شخص واحد.',
         },
       },
     },

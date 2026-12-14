@@ -91,7 +91,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="col-span-11 col-start-2 overflow-hidden rounded-3xl border border-gold-400/45 bg-noir-900 shadow-luxury"
+                className="col-span-12 col-start-1 overflow-hidden rounded-3xl border border-gold-400/45 bg-noir-900 shadow-luxury sm:col-span-11 sm:col-start-2"
               >
                 <motion.div style={{ y: primaryImgY }} className="relative aspect-[16/11]">
                   <img
@@ -113,7 +113,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="col-span-7 col-start-1 -mt-14 overflow-hidden rounded-2xl border-2 border-gold-400/60 bg-noir-900 shadow-luxury sm:-mt-20 lg:-mt-28"
+                className="col-span-8 col-start-5 row-start-2 justify-self-end overflow-hidden rounded-2xl border-2 border-gold-400/60 bg-noir-900 shadow-luxury sm:col-span-7 sm:col-start-1 sm:row-start-auto sm:-mt-20 lg:-mt-28"
               >
                 <motion.div style={{ y: secondaryImgY }} className="relative aspect-[4/3]">
                   <img

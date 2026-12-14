@@ -19,16 +19,22 @@ export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [reservationDate, setReservationDate] = useState('');
+  const [reservationTime, setReservationTime] = useState('');
+  const [partySize, setPartySize] = useState('');
   const [subject, setSubject] = useState<'reservation' | 'privateEvent' | 'menuInquiry' | 'other'>(
     'reservation'
   );
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    if (isSubmitting) return;
+    const isReservation = subject === 'reservation';
+    if (!name.trim() || !email.trim() || (!isReservation && !message.trim())) {
       setFormError(t.contact.form.validation.required);
       return;
     }
@@ -36,8 +42,73 @@ export function ContactSection() {
       setFormError(t.contact.form.validation.invalidEmail);
       return;
     }
+    if (
+      isReservation &&
+      (!reservationDate ||
+        !reservationTime ||
+        !partySize ||
+        !Number.isInteger(Number(partySize)) ||
+        Number(partySize) < 1)
+    ) {
+      setFormError(t.contact.form.validation.reservationRequired);
+      return;
+    }
     setFormError('');
-    setSubmitted(true);
+    if (!RESTAURANT_CONFIG.email) {
+      setFormError(t.contact.form.submissionFailed);
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(RESTAURANT_CONFIG.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            subject: t.contact.form.subjectOptions[subject],
+            message: message.trim(),
+            reservationDate: isReservation ? reservationDate : '',
+            reservationTime: isReservation ? reservationTime : '',
+            partySize: isReservation ? partySize : '',
+            _replyto: email.trim(),
+            _subject: `Restaurant Les Fleurs — ${t.contact.form.subjectOptions[subject]}`,
+            _template: 'table',
+          }),
+        }
+      );
+      const result: unknown = await response.json();
+      if (!response.ok) {
+        throw new Error(`FormSubmit returned HTTP ${response.status}.`);
+      }
+      if (typeof result !== 'object' || result === null || !('success' in result)) {
+        throw new Error('FormSubmit did not accept the message.');
+      }
+      if (result.success !== true && result.success !== 'true') {
+        if (
+          'message' in result &&
+          typeof result.message === 'string' &&
+          /needs activation/i.test(result.message)
+        ) {
+          setFormError(t.contact.form.activationRequired);
+          return;
+        }
+        throw new Error('FormSubmit did not accept the message.');
+      }
+      setSubmitted(true);
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      setFormError(t.contact.form.submissionFailed);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -45,6 +116,10 @@ export function ContactSection() {
     setName('');
     setEmail('');
     setPhone('');
+    setReservationDate('');
+    setReservationTime('');
+    setPartySize('');
+    setSubject('reservation');
     setMessage('');
     setFormError('');
   };
@@ -177,10 +252,14 @@ export function ContactSection() {
                   <CheckCircle2 className="h-7 w-7" strokeWidth={1.4} />
                 </div>
                 <h3 className="mt-5 font-serif text-3xl font-medium text-noir-900">
-                  {t.contact.form.successTitle}
+                  {subject === 'reservation'
+                    ? t.contact.form.reservationSuccessTitle
+                    : t.contact.form.successTitle}
                 </h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-noir-700">
-                  {t.contact.form.successBody}
+                  {subject === 'reservation'
+                    ? t.contact.form.reservationSuccessBody
+                    : t.contact.form.successBody}
                 </p>
                 <button
                   type="button"
@@ -195,8 +274,18 @@ export function ContactSection() {
                 <h3 className="font-serif text-3xl font-medium text-noir-900">
                   {t.contact.form.title}
                 </h3>
+                {subject === 'reservation' && (
+                  <p className="mt-2 text-sm leading-relaxed text-noir-700">
+                    {t.contact.form.reservationNote}
+                  </p>
+                )}
 
-                <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  aria-busy={isSubmitting}
+                  className="mt-6 space-y-5"
+                >
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-noir-900">
@@ -255,15 +344,16 @@ export function ContactSection() {
                       </span>
                       <select
                         value={subject}
-                        onChange={(e) =>
+                        onChange={(e) => {
                           setSubject(
                             e.target.value as
                               | 'reservation'
                               | 'privateEvent'
                               | 'menuInquiry'
                               | 'other'
-                          )
-                        }
+                          );
+                          setFormError('');
+                        }}
                         className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 focus:border-gold-400 focus:bg-white focus:outline-none"
                       >
                         <option value="reservation">
@@ -280,6 +370,60 @@ export function ContactSection() {
                     </label>
                   </div>
 
+                  {subject === 'reservation' && (
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <label className="block">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-noir-900">
+                          {t.contact.form.reservationDateLabel}
+                        </span>
+                        <input
+                          type="date"
+                          value={reservationDate}
+                          onChange={(e) => {
+                            setReservationDate(e.target.value);
+                            setFormError('');
+                          }}
+                          aria-required="true"
+                          className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 focus:border-gold-400 focus:bg-white focus:outline-none"
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-noir-900">
+                          {t.contact.form.reservationTimeLabel}
+                        </span>
+                        <input
+                          type="time"
+                          value={reservationTime}
+                          onChange={(e) => {
+                            setReservationTime(e.target.value);
+                            setFormError('');
+                          }}
+                          aria-required="true"
+                          className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 focus:border-gold-400 focus:bg-white focus:outline-none"
+                        />
+                      </label>
+
+                      <label className="block sm:col-span-2">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-noir-900">
+                          {t.contact.form.partySizeLabel}
+                        </span>
+                        <input
+                          type="number"
+                          min="1"
+                          step="1"
+                          value={partySize}
+                          onChange={(e) => {
+                            setPartySize(e.target.value);
+                            setFormError('');
+                          }}
+                          aria-required="true"
+                          className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 focus:border-gold-400 focus:bg-white focus:outline-none"
+                        />
+                      </label>
+                    </div>
+                  )}
+
                   <label className="block">
                     <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-noir-900">
                       {t.contact.form.messageLabel}
@@ -291,7 +435,7 @@ export function ContactSection() {
                         setMessage(e.target.value);
                         setFormError('');
                       }}
-                      aria-required="true"
+                      aria-required={subject !== 'reservation'}
                       placeholder={t.contact.form.messagePlaceholder}
                       className="w-full rounded-xl border border-noir-900/15 bg-cream-50 px-4 py-3 text-sm text-noir-900 placeholder:text-noir-700/45 focus:border-gold-400 focus:bg-white focus:outline-none"
                     />
@@ -305,14 +449,19 @@ export function ContactSection() {
 
                   <button
                     type="submit"
-                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full border border-gold-400 bg-noir-900 px-7 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-gold-400 transition hover:bg-noir-800 hover:shadow-goldGlow"
+                    disabled={isSubmitting}
+                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full border border-gold-400 bg-noir-900 px-7 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-gold-400 transition hover:bg-noir-800 hover:shadow-goldGlow disabled:cursor-wait disabled:opacity-70"
                   >
                     <Send
                       className="h-4 w-4 text-flame-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.4}
                       aria-hidden="true"
                     />
-                    <span>{t.contact.form.submitBtn}</span>
+                    <span>
+                      {isSubmitting
+                        ? t.contact.form.submittingBtn
+                        : t.contact.form.submitBtn}
+                    </span>
                   </button>
                 </form>
               </>
