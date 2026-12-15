@@ -3,8 +3,8 @@ import { Canvas, useFrame, type Dpr } from '@react-three/fiber';
 import { Float, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { useMediaPreferences } from '../../hooks/useMediaPreferences';
-import { useDocumentVisibility } from '../../hooks/useDocumentVisibility';
 import { HeroFloatingPetals } from './HeroFloatingPetals';
+import { HeroFlowerFallback } from './HeroFlowerFallback';
 import { createCurvedPetalGeometry } from './heroFloralGeometry';
 
 /** Error boundary ensuring graceful fallback if WebGL context fails. */
@@ -64,6 +64,8 @@ function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureP
   const innerRingRef = useRef<THREE.Group>(null);
   const middleRingRef = useRef<THREE.Group>(null);
   const outerRingRef = useRef<THREE.Group>(null);
+  const autoRotationRef = useRef(0);
+  const pointerRotationRef = useRef(0);
   const [hovered, setHovered] = useState(false);
 
   const innerPetalGeo = useMemo(() => createCurvedPetalGeometry(1.05, 0.55, 0.25), []);
@@ -211,9 +213,22 @@ function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureP
     if (!rootRef.current) return;
 
     const baseY = isMobile ? -0.6 : 0.1;
+    const pointerX = THREE.MathUtils.clamp(pointerRef.current.x, -1, 1);
+
+    // Keep the flower moving regardless of touch support, pointer input, or
+    // the user's reduced-motion preference.
+    autoRotationRef.current = (autoRotationRef.current + delta * 0.22) % (Math.PI * 2);
+    pointerRotationRef.current = THREE.MathUtils.damp(
+      pointerRotationRef.current,
+      pointerX * 0.6,
+      2.4,
+      delta
+    );
+    rootRef.current.rotation.y = autoRotationRef.current + pointerRotationRef.current;
 
     if (reducedMotion) {
-      rootRef.current.rotation.set(0.38, 0, 0);
+      rootRef.current.rotation.x = 0.38;
+      rootRef.current.rotation.z = 0;
       rootRef.current.position.y = baseY;
       innerRingRef.current?.children.forEach((child) => { child.rotation.x = 0.42; });
       middleRingRef.current?.children.forEach((child) => { child.rotation.x = 0.78; });
@@ -222,23 +237,11 @@ function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureP
     }
 
     const elapsed = state.clock.elapsedTime;
-    const pointerX = THREE.MathUtils.clamp(pointerRef.current.x, -1, 1);
     const pointerY = THREE.MathUtils.clamp(pointerRef.current.y, -1, 1);
 
-    const targetRotY = pointerX * 0.6;
     const targetRotX = 0.38 + Math.sin(elapsed * 0.46) * 0.045 - pointerY * 0.14;
     const targetRotZ = Math.sin(elapsed * 0.29) * 0.025 - pointerX * 0.025;
 
-    if (isMobile) {
-      rootRef.current.rotation.y += delta * 0.4;
-    } else {
-      rootRef.current.rotation.y = THREE.MathUtils.damp(
-        rootRef.current.rotation.y,
-        targetRotY,
-        2.4,
-        delta
-      );
-    }
     rootRef.current.rotation.x = THREE.MathUtils.damp(rootRef.current.rotation.x, targetRotX, 2.4, delta);
     rootRef.current.rotation.z = THREE.MathUtils.damp(rootRef.current.rotation.z, targetRotZ, 2.4, delta);
     rootRef.current.position.y = THREE.MathUtils.damp(
@@ -350,23 +353,38 @@ export function FloralHeroCanvas({
   pointerRef: HeroPointerRef;
 }) {
   const { isMobile, isLowPower, prefersReducedMotion, supportsWebGL } = useMediaPreferences();
-  const pageVisible = useDocumentVisibility();
   const liteMode = isMobile || isLowPower;
   const dpr: Dpr = isMobile
-    ? [1, isLowPower ? 1.25 : 1.5]
+    ? [1, 1.5]
     : liteMode
       ? 1
       : [1, 1.25];
-  const animationActive = isVisible && pageVisible && !prefersReducedMotion;
+  const [webGLFailed, setWebGLFailed] = useState(false);
+  const contextCleanupRef = useRef<(() => void) | null>(null);
 
-  if (!supportsWebGL) {
-    return null;
+  useEffect(
+    () => () => {
+      contextCleanupRef.current?.();
+    },
+    []
+  );
+
+  const handleCanvasCreated = (state: { gl: THREE.WebGLRenderer }) => {
+    contextCleanupRef.current?.();
+    const canvas = state.gl.domElement;
+    const handleContextLost = () => setWebGLFailed(true);
+    canvas.addEventListener('webglcontextlost', handleContextLost, { once: true });
+    contextCleanupRef.current = () => canvas.removeEventListener('webglcontextlost', handleContextLost);
+  };
+
+  if (!supportsWebGL || webGLFailed) {
+    return <HeroFlowerFallback />;
   }
 
   return (
     <WebGLErrorBoundary
-      fallback={null}
-      active={animationActive}
+      fallback={<HeroFlowerFallback />}
+      active={isVisible}
       retryOnActivation={isMobile}
     >
       <div
@@ -376,11 +394,12 @@ export function FloralHeroCanvas({
         <Canvas
           style={{ touchAction: 'pan-y' }}
           dpr={dpr}
-          frameloop={animationActive ? 'always' : 'demand'}
+          frameloop="always"
+          onCreated={handleCanvasCreated}
           camera={{ position: [0, 0.2, 5.4], fov: isMobile ? 56 : 42 }}
           gl={{
             alpha: true,
-            antialias: isMobile ? !isLowPower : !liteMode,
+            antialias: !liteMode,
             powerPreference: isLowPower ? 'low-power' : 'high-performance',
           }}
         >

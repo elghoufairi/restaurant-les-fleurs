@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="petal" cx="0" cy="0" r="1" gradientTransform="matrix(0 142 -88 0 256 224)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9E8"/>
+      <stop offset=".58" stop-color="#E8D49A"/>
+      <stop offset="1" stop-color="#B89435"/>
+    </radialGradient>
+    <radialGradient id="inner" cx="0" cy="0" r="1" gradientTransform="matrix(0 95 -59 0 256 235)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF4"/>
+      <stop offset="1" stop-color="#D9B84D"/>
+    </radialGradient>
+    <radialGradient id="center" cx="0" cy="0" r="1" gradientTransform="matrix(0 56 -56 0 256 276)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8E3A0"/>
+      <stop offset=".7" stop-color="#C4962C"/>
+      <stop offset="1" stop-color="#75511C"/>
+    </radialGradient>
+    <filter id="glow" x="20" y="12" width="472" height="488" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <g opacity=".28" filter="url(#glow)">
+    <circle cx="256" cy="254" r="174" fill="#D4AF37"/>
+  </g>
+  <g stroke="#F6E7B8" stroke-opacity=".7" stroke-width="2">
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(30 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(60 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(90 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(120 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(150 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(180 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(210 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(240 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(270 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(300 256 256)"/>
+    <ellipse cx="256" cy="149" rx="51" ry="111" fill="url(#petal)" transform="rotate(330 256 256)"/>
+  </g>
+  <g stroke="#FFF6D8" stroke-opacity=".8" stroke-width="2">
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)"/>
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)" transform="rotate(45 256 256)"/>
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)" transform="rotate(90 256 256)"/>
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)" transform="rotate(135 256 256)"/>
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)" transform="rotate(180 256 256)"/>
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)" transform="rotate(225 256 256)"/>
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)" transform="rotate(270 256 256)"/>
+    <ellipse cx="256" cy="185" rx="34" ry="79" fill="url(#inner)" transform="rotate(315 256 256)"/>
+  </g>
+  <circle cx="256" cy="256" r="53" fill="url(#center)" stroke="#F7E1A0" stroke-width="3"/>
+  <g fill="#FFF0B7">
+    <circle cx="256" cy="216" r="5"/><circle cx="278" cy="223" r="5"/>
+    <circle cx="294" cy="240" r="5"/><circle cx="296" cy="263" r="5"/>
+    <circle cx="282" cy="283" r="5"/><circle cx="260" cy="296" r="5"/>
+    <circle cx="237" cy="289" r="5"/><circle cx="220" cy="273" r="5"/>
+    <circle cx="218" cy="249" r="5"/><circle cx="233" cy="229" r="5"/>
+    <circle cx="256" cy="256" r="9" fill="#FFF9E5"/>
+  </g>
+  <g stroke="#A67E28" stroke-linecap="round" stroke-width="5" opacity=".8">
+    <path d="M256 312c-7 43-8 83-1 127"/>
+    <path d="M254 386c-43-43-70-36-94-30 13 33 42 51 96 46"/>
+    <path d="M257 412c39-42 67-39 92-35-12 35-42 54-92 50"/>
+  </g>
+</svg>

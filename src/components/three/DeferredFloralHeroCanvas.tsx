@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useMediaPreferences } from '../../hooks/useMediaPreferences';
+import { HeroFlowerFallback } from './HeroFlowerFallback';
 import type { HeroPointerRef } from './FloralHeroCanvas';
 
 const FloralHeroScene = lazy(() =>
@@ -9,7 +10,7 @@ const FloralHeroScene = lazy(() =>
 );
 
 export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPointerRef }) {
-  const { prefersReducedMotion, supportsWebGL } = useMediaPreferences();
+  const { supportsWebGL } = useMediaPreferences();
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -17,7 +18,6 @@ export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPoint
     const container = containerRef.current;
     if (
       !supportsWebGL ||
-      prefersReducedMotion ||
       !container ||
       !('IntersectionObserver' in window)
     ) {
@@ -30,9 +30,9 @@ export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPoint
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, [prefersReducedMotion, supportsWebGL]);
+  }, [supportsWebGL]);
 
-  if (!supportsWebGL) return null;
+  if (!supportsWebGL) return <HeroFlowerFallback />;
 
   return (
     <div ref={containerRef} className="absolute inset-0 z-10" aria-hidden="true">
