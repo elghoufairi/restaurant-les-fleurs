@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { ArrowRight, CakeSlice, Fish, Flame } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -47,8 +48,15 @@ export function ChefsSection() {
             const Icon = chefIcons[index];
 
             return (
-              <article
+              <motion.div
                 key={chef.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full"
+              >
+              <article
                 className="touch-hover-static group overflow-hidden rounded-[1.5rem] border border-gold-400/25 bg-noir-900/80 shadow-luxury transition duration-500 hover:-translate-y-1 hover:border-gold-400/65 hover:shadow-goldGlow"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-noir-800">
@@ -83,6 +91,7 @@ export function ChefsSection() {
                   </p>
                 </div>
               </article>
+              </motion.div>
             );
           })}
         </div>

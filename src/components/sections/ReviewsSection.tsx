@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { RESTAURANT_CONFIG } from '../../data/restaurantData';
@@ -19,7 +20,13 @@ export function ReviewsSection() {
       </div>
 
       <div className="section-container relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        <div className="mx-auto max-w-xl lg:mx-0">
+        <motion.div
+          initial={{ opacity: 0, x: -16 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-xl lg:mx-0"
+        >
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-700">
               <span className="h-1.5 w-1.5 rounded-full bg-flame-400" />
               {t.reviews.eyebrow}
@@ -76,9 +83,15 @@ export function ReviewsSection() {
                 </div>
               </div>
             </div>
-        </div>
+        </motion.div>
 
-        <div className="group relative mx-auto min-h-[360px] w-full max-w-2xl overflow-hidden rounded-[2rem] border border-gold-400/45 bg-noir-900 shadow-luxury sm:aspect-[5/4] sm:min-h-0">
+        <motion.div
+          initial={{ opacity: 0, x: 16 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="group relative mx-auto min-h-[360px] w-full max-w-2xl overflow-hidden rounded-[2rem] border border-gold-400/45 bg-noir-900 shadow-luxury sm:aspect-[5/4] sm:min-h-0"
+        >
             <img
               src="/images/real-interior.jpg"
               alt={t.reviews.imageAlt}
@@ -101,7 +114,7 @@ export function ReviewsSection() {
                 <p className="mt-1 text-sm leading-relaxed text-warmgray">{address}</p>
               </div>
             </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -52,18 +52,20 @@ export function App({ initialLanguage = getInitialLanguage() }: { initialLanguag
 
           <main className="relative z-10">
             <HeroSection />
-            <AboutSection />
+            <SectionReveal><AboutSection /></SectionReveal>
             <SectionReveal><CuisineFlagSlider /></SectionReveal>
-            <MenuSection
-              activeCategory={activeMenuCategory}
-              onSelectCategory={setActiveMenuCategory}
-            />
-            <SpecialitiesSection />
+            <SectionReveal>
+              <MenuSection
+                activeCategory={activeMenuCategory}
+                onSelectCategory={setActiveMenuCategory}
+              />
+            </SectionReveal>
+            <SectionReveal><SpecialitiesSection /></SectionReveal>
             <SectionReveal><ChefsSection /></SectionReveal>
-            <GallerySection />
+            <SectionReveal><GallerySection /></SectionReveal>
             <SectionReveal><ReviewsSection /></SectionReveal>
-            <LocationSection />
-            <ContactSection />
+            <SectionReveal><LocationSection /></SectionReveal>
+            <SectionReveal><ContactSection /></SectionReveal>
           </main>
 
           <div className="relative z-10">

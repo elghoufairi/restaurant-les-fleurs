@@ -182,7 +182,7 @@ export function LocationSection() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.65, delay: 0.1 }}
             ref={mapPanelRef}
             className="relative min-h-[320px] overflow-hidden rounded-3xl border border-gold-400/35 bg-noir-950 shadow-luxury sm:min-h-[380px] lg:col-span-7"
           >

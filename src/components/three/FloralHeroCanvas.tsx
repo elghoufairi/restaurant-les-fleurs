@@ -1,6 +1,5 @@
 import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, type Dpr } from '@react-three/fiber';
-import { Float, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { useMediaPreferences } from '../../hooks/useMediaPreferences';
 import { HeroFloatingPetals } from './HeroFloatingPetals';
@@ -58,6 +57,49 @@ export interface HeroPointer {
 }
 
 export type HeroPointerRef = { current: HeroPointer };
+
+function HeroSparkles({ count }: { count: number }) {
+  const pointsRef = useRef<THREE.Points>(null);
+  const geometry = useMemo(() => {
+    const positions = new Float32Array(count * 3);
+    for (let index = 0; index < count; index++) {
+      const seed = index + 1;
+      positions[index * 3] = ((seed * 37) % 101) / 100 - 0.5;
+      positions[index * 3 + 1] = ((seed * 61) % 103) / 102 - 0.5;
+      positions[index * 3 + 2] = ((seed * 83) % 107) / 106 - 0.5;
+    }
+
+    const sparkleGeometry = new THREE.BufferGeometry();
+    sparkleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    return sparkleGeometry;
+  }, [count]);
+  const material = useMemo(
+    () =>
+      new THREE.PointsMaterial({
+        color: '#D4AF37',
+        size: 0.018,
+        transparent: true,
+        opacity: 0.5,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    []
+  );
+
+  useEffect(
+    () => () => {
+      geometry.dispose();
+      material.dispose();
+    },
+    [geometry, material]
+  );
+
+  useFrame((_, delta) => {
+    if (pointsRef.current) pointsRef.current.rotation.y += delta * 0.025;
+  });
+
+  return <points ref={pointsRef} geometry={geometry} material={material} scale={[9, 6, 4]} />;
+}
 
 function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureProps) {
   const rootRef = useRef<THREE.Group>(null);
@@ -289,11 +331,6 @@ function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureP
     });
 
   return (
-    <Float
-      speed={reducedMotion ? 0 : 1.4}
-      rotationIntensity={reducedMotion ? 0 : 0.18}
-      floatIntensity={reducedMotion ? 0 : 0.45}
-    >
       <group
         ref={rootRef}
         position={isMobile ? [0.35, -0.6, -0.5] : [1.85, 0.1, 0]}
@@ -341,7 +378,6 @@ function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureP
           );
         })}
       </group>
-    </Float>
   );
 }
 
@@ -420,14 +456,7 @@ export function FloralHeroCanvas({
           />
 
           {!prefersReducedMotion && (
-            <Sparkles
-              count={55}
-              scale={[9, 6, 4]}
-              size={2.1}
-              speed={0.28}
-              opacity={0.5}
-              color="#D4AF37"
-            />
+            <HeroSparkles count={isMobile ? 28 : 55} />
           )}
         </Canvas>
       </div>
