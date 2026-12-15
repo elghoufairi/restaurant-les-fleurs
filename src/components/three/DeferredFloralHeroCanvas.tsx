@@ -8,12 +8,6 @@ const FloralHeroScene = lazy(() =>
   }))
 );
 
-const HeroPetalsScene = lazy(() =>
-  import('./HeroPetalsCanvas').then(({ HeroPetalsCanvas }) => ({
-    default: HeroPetalsCanvas,
-  }))
-);
-
 export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPointerRef }) {
   const { prefersReducedMotion, supportsWebGL } = useMediaPreferences();
   const containerRef = useRef<HTMLDivElement>(null);
