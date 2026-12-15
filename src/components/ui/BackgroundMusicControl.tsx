@@ -5,8 +5,8 @@ const STORAGE_KEY = 'les-fleurs-background-music';
 const MUSIC_URL = '/audio/les-fleurs-background.mp3';
 
 function getInitialPreference() {
-  if (typeof window === 'undefined') return true;
-  return window.localStorage.getItem(STORAGE_KEY) !== 'off';
+  if (typeof window === 'undefined') return false;
+  return window.localStorage.getItem(STORAGE_KEY) === 'on';
 }
 
 interface BackgroundMusicControlProps {
@@ -28,14 +28,15 @@ export function BackgroundMusicControl({
   }, [enabled]);
 
   useEffect(() => {
-    const audio = new Audio(MUSIC_URL);
+    const audio = new Audio();
     audio.loop = true;
-    audio.preload = 'auto';
+    audio.preload = 'none';
     audio.volume = 0.12;
     audioRef.current = audio;
 
     const startOnFirstGesture = () => {
       if (!enabledRef.current || !audio.paused) return;
+      if (!audio.src) audio.src = MUSIC_URL;
       void audio.play()
         .then(() => setStarted(true))
         .catch(() => undefined);
@@ -63,6 +64,7 @@ export function BackgroundMusicControl({
     if (!audio) return;
 
     if (nextEnabled) {
+      if (!audio.src) audio.src = MUSIC_URL;
       void audio.play()
         .then(() => setStarted(true))
         .catch(() => setStarted(false));
