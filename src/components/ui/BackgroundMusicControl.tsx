@@ -1,0 +1,95 @@
+import { useEffect, useRef, useState } from 'react';
+import { Music2, VolumeX } from 'lucide-react';
+
+const STORAGE_KEY = 'les-fleurs-background-music';
+const MUSIC_URL = '/audio/les-fleurs-background.mp3';
+
+function getInitialPreference() {
+  if (typeof window === 'undefined') return true;
+  return window.localStorage.getItem(STORAGE_KEY) !== 'off';
+}
+
+interface BackgroundMusicControlProps {
+  playLabel: string;
+  pauseLabel: string;
+}
+
+export function BackgroundMusicControl({
+  playLabel,
+  pauseLabel,
+}: BackgroundMusicControlProps) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [enabled, setEnabled] = useState(getInitialPreference);
+  const [started, setStarted] = useState(false);
+  const enabledRef = useRef(enabled);
+
+  useEffect(() => {
+    enabledRef.current = enabled;
+  }, [enabled]);
+
+  useEffect(() => {
+    const audio = new Audio(MUSIC_URL);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0.12;
+    audioRef.current = audio;
+
+    const startOnFirstGesture = () => {
+      if (!enabledRef.current || !audio.paused) return;
+      void audio.play()
+        .then(() => setStarted(true))
+        .catch(() => undefined);
+    };
+
+    document.addEventListener('pointerdown', startOnFirstGesture, { passive: true });
+    document.addEventListener('keydown', startOnFirstGesture);
+
+    return () => {
+      document.removeEventListener('pointerdown', startOnFirstGesture);
+      document.removeEventListener('keydown', startOnFirstGesture);
+      audio.pause();
+      audioRef.current = null;
+    };
+  }, []);
+
+  const toggle = () => {
+    const audio = audioRef.current;
+    const nextEnabled = !enabled;
+
+    setEnabled(nextEnabled);
+    enabledRef.current = nextEnabled;
+    window.localStorage.setItem(STORAGE_KEY, nextEnabled ? 'on' : 'off');
+
+    if (!audio) return;
+
+    if (nextEnabled) {
+      void audio.play()
+        .then(() => setStarted(true))
+        .catch(() => setStarted(false));
+    } else {
+      audio.pause();
+      setStarted(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={enabled ? pauseLabel : playLabel}
+      aria-pressed={enabled}
+      title={enabled ? pauseLabel : playLabel}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/35 bg-noir-800/90 text-gold-400 transition-colors hover:border-gold-400 hover:text-gold-300 focus:outline-none focus:ring-1 focus:ring-gold-400/50"
+    >
+      {enabled ? (
+        <Music2
+          className={`h-4 w-4 ${started ? 'animate-pulse' : ''}`}
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+      ) : (
+        <VolumeX className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+      )}
+    </button>
+  );
+}

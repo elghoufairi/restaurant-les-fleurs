@@ -7,6 +7,7 @@ import { getRestaurantText } from '../../data/visualLocalization';
 import { SUPPORTED_LANGUAGES } from '../../data/languages';
 import { BotanicalLogo } from '../ui/BotanicalLogo';
 import { LanguageFlag } from '../ui/LanguageFlag';
+import { BackgroundMusicControl } from '../ui/BackgroundMusicControl';
 
 export function Navbar() {
   const { lang, setLang, t } = useLanguage();
@@ -125,6 +126,24 @@ export function Navbar() {
 
           {/* Actions: Language Selector + Reserve CTA + Mobile Hamburger */}
           <div className="flex items-center gap-3">
+            <BackgroundMusicControl
+              playLabel={
+                lang === 'fr' ? 'Activer la musique'
+                  : lang === 'ar' ? 'تشغيل الموسيقى'
+                  : lang === 'es' ? 'Activar música'
+                  : lang === 'de' ? 'Musik einschalten'
+                  : lang === 'it' ? 'Attiva la musica'
+                  : 'Enable background music'
+              }
+              pauseLabel={
+                lang === 'fr' ? 'Mettre la musique en pause'
+                  : lang === 'ar' ? 'إيقاف الموسيقى مؤقتا'
+                  : lang === 'es' ? 'Pausar música'
+                  : lang === 'de' ? 'Musik pausieren'
+                  : lang === 'it' ? 'Metti in pausa la musica'
+                  : 'Pause background music'
+              }
+            />
             <div className="relative" ref={languageMenuRef}>
               <button
                 ref={languageTriggerRef}
