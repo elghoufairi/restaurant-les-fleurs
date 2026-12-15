@@ -15,7 +15,7 @@ const HeroPetalsScene = lazy(() =>
 );
 
 export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPointerRef }) {
-  const { isTabletOrMobile, prefersReducedMotion, supportsWebGL } = useMediaPreferences();
+  const { prefersReducedMotion, supportsWebGL } = useMediaPreferences();
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -36,19 +36,7 @@ export function DeferredFloralHeroCanvas({ pointerRef }: { pointerRef: HeroPoint
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, [prefersReducedMotion, supportsWebGL, isTabletOrMobile]);
-
-  if (isTabletOrMobile) {
-    if (!supportsWebGL || prefersReducedMotion) return null;
-
-    return (
-      <div ref={containerRef} className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
-        <Suspense fallback={null}>
-          <HeroPetalsScene isVisible={isVisible} />
-        </Suspense>
-      </div>
-    );
-  }
+  }, [prefersReducedMotion, supportsWebGL]);
 
   if (!supportsWebGL) return null;
 

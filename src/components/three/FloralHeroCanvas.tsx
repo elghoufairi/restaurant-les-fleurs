@@ -225,12 +225,20 @@ function BloomSculpture({ isMobile, reducedMotion, pointerRef }: BloomSculptureP
     const pointerX = THREE.MathUtils.clamp(pointerRef.current.x, -1, 1);
     const pointerY = THREE.MathUtils.clamp(pointerRef.current.y, -1, 1);
 
-    const targetRotY =
-      elapsed * 0.065 + Math.sin(elapsed * 0.34) * 0.07 + pointerX * 0.2;
+    const targetRotY = pointerX * 0.6;
     const targetRotX = 0.38 + Math.sin(elapsed * 0.46) * 0.045 - pointerY * 0.14;
     const targetRotZ = Math.sin(elapsed * 0.29) * 0.025 - pointerX * 0.025;
 
-    rootRef.current.rotation.y = THREE.MathUtils.damp(rootRef.current.rotation.y, targetRotY, 2.4, delta);
+    if (isMobile) {
+      rootRef.current.rotation.y += delta * 0.4;
+    } else {
+      rootRef.current.rotation.y = THREE.MathUtils.damp(
+        rootRef.current.rotation.y,
+        targetRotY,
+        2.4,
+        delta
+      );
+    }
     rootRef.current.rotation.x = THREE.MathUtils.damp(rootRef.current.rotation.x, targetRotX, 2.4, delta);
     rootRef.current.rotation.z = THREE.MathUtils.damp(rootRef.current.rotation.z, targetRotZ, 2.4, delta);
     rootRef.current.position.y = THREE.MathUtils.damp(
@@ -387,7 +395,7 @@ export function FloralHeroCanvas({
             pointerRef={pointerRef}
           />
           <HeroFloatingPetals
-            count={24}
+            count={isMobile ? (isLowPower ? 8 : 14) : 24}
             isMobile={isMobile}
             reducedMotion={prefersReducedMotion}
           />
