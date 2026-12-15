@@ -85,15 +85,16 @@ export function HeroFloatingPetals({
 
   useFrame((state, delta) => {
     const instances = groupRef.current;
-    if (!instances || reducedMotion) return;
-    const time = state.clock.elapsedTime;
+    if (!instances) return;
+    const motionScale = reducedMotion ? 0.25 : 1;
+    const time = state.clock.elapsedTime * motionScale;
 
     petals.forEach((petal, index) => {
-      petal.y -= petal.speed * delta;
+      petal.y -= petal.speed * motionScale * delta;
       if (petal.y < -4.2) petal.y = 4.2;
 
       dummy.position.set(
-        petal.x + Math.sin(time * 0.55 + petal.swayOffset) * 0.45,
+        petal.x + Math.sin(time * 0.55 + petal.swayOffset) * 0.45 * motionScale,
         petal.y,
         petal.z
       );
