@@ -108,8 +108,8 @@ export function LocationSection() {
         <div className="mt-12 grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Address & Directions Card */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: -20, y: 18 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7 }}
             className="flex flex-col justify-between rounded-3xl border border-gold-400/35 bg-noir-800 p-6 text-white shadow-luxury sm:p-8 lg:col-span-5 lg:p-10"
@@ -179,8 +179,8 @@ export function LocationSection() {
 
           {/* Verified Google Maps Embed or Honest Architectural Placeholder */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: 20, y: 18 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, delay: 0.1 }}
             ref={mapPanelRef}

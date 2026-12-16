@@ -159,8 +159,8 @@ export function ContactSection() {
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Direct Concierge Channels */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -12, y: 20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
             className="space-y-5 lg:col-span-5"
@@ -240,8 +240,8 @@ export function ContactSection() {
 
           {/* Interactive Contact Form on Cream (#F5F1E8) Secondary Surface */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 12, y: 20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="rounded-3xl border border-gold-400/40 bg-cream-100 p-7 text-noir-900 shadow-luxury sm:p-10 lg:col-span-7"

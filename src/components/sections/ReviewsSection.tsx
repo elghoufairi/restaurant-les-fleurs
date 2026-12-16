@@ -21,8 +21,8 @@ export function ReviewsSection() {
 
       <div className="section-container relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, x: -16, y: 18 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-xl lg:mx-0"
@@ -86,8 +86,8 @@ export function ReviewsSection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 16 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, x: 16, y: 18 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="group relative mx-auto min-h-[360px] w-full max-w-2xl overflow-hidden rounded-[2rem] border border-gold-400/45 bg-noir-900 shadow-luxury sm:aspect-[5/4] sm:min-h-0"

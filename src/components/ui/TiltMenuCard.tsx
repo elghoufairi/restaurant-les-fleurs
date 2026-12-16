@@ -50,8 +50,8 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
     <motion.article
       ref={forwardedRef}
       layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, x: index % 2 === 0 ? -12 : 12, y: 20 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
       exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
       style={{ perspective: 1000 }}

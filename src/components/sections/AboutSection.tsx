@@ -62,7 +62,7 @@ export function AboutSection() {
 
             <motion.p
               initial={{ opacity: 0, x: -14, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-2xl border-l-2 border-gold-400 pl-5 font-serif text-lg italic leading-relaxed text-noir-900 sm:pl-6 sm:text-2xl"

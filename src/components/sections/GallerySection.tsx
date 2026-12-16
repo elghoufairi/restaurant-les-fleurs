@@ -137,10 +137,10 @@ export function GallerySection() {
                   layout
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? -12 : 12, y: 16, scale: 0.98 }}
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.45 }}
+                  transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.16) }}
                   data-cursor="expand"
                   className={`touch-hover-static group relative overflow-hidden rounded-2xl border border-gold-400/45 bg-noir-900 text-left shadow-luxury transition-all duration-300 hover:border-gold-400 hover:shadow-goldGlow focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${spanClasses}`}
                 >
