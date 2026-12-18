@@ -100,7 +100,7 @@ export function CouscousSection() {
           <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] border border-gold-400/30" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-gold-400/45 bg-noir-900 shadow-luxury">
             <img
-              src="/images/real-moroccan-table.jpg"
+              src="/images/moroccan-couscous.jpg"
               alt={t.couscous.imageAlt}
               loading="lazy"
               className="cinematic-photo h-full w-full object-cover"

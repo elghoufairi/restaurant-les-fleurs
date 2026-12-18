@@ -38,12 +38,12 @@ const menuSeeds: MenuSeed[] = [
   ['tagine-kefta', 'marocain', 'Tagines marocains', 'Moroccan Tagines', 'Tagine kefta', 'Kefta tagine', '99 DH', '/images/real-moroccan-table.jpg'],
   ['tagine-legumes', 'marocain', 'Tagines marocains', 'Moroccan Tagines', 'Tagine de légumes', 'Vegetable tagine', '75 DH', '/images/vegetable-tagine.jpg'],
 
-  ['couscous-legumes', 'marocain', 'Couscous', 'Couscous', 'Couscous aux légumes', 'Vegetable couscous', '75 DH', '/images/real-moroccan-table.jpg'],
-  ['couscous-agneau', 'marocain', 'Couscous', 'Couscous', 'Couscous d’agneau', 'Lamb couscous', '99 DH', '/images/real-moroccan-table.jpg'],
-  ['couscous-veau', 'marocain', 'Couscous', 'Couscous', 'Couscous de veau', 'Veal couscous', '98 DH', '/images/real-moroccan-table.jpg'],
-  ['couscous-poulet', 'marocain', 'Couscous', 'Couscous', 'Couscous poulet', 'Chicken couscous', '90 DH', '/images/real-moroccan-table.jpg'],
+  ['couscous-legumes', 'marocain', 'Couscous', 'Couscous', 'Couscous aux légumes', 'Vegetable couscous', '75 DH', '/images/moroccan-couscous.jpg'],
+  ['couscous-agneau', 'marocain', 'Couscous', 'Couscous', 'Couscous d’agneau', 'Lamb couscous', '99 DH', '/images/moroccan-couscous.jpg'],
+  ['couscous-veau', 'marocain', 'Couscous', 'Couscous', 'Couscous de veau', 'Veal couscous', '98 DH', '/images/moroccan-couscous.jpg'],
+  ['couscous-poulet', 'marocain', 'Couscous', 'Couscous', 'Couscous poulet', 'Chicken couscous', '90 DH', '/images/moroccan-couscous.jpg'],
   ['couscous-poisson', 'marocain', 'Couscous', 'Couscous', 'Couscous de poisson', 'Fish couscous', '120 DH', '/images/dish-seafood.jpg'],
-  ['couscous-royal', 'marocain', 'Couscous', 'Couscous', 'Couscous royal', 'Royal couscous', '140 DH', '/images/real-moroccan-table.jpg'],
+  ['couscous-royal', 'marocain', 'Couscous', 'Couscous', 'Couscous royal', 'Royal couscous', '140 DH', '/images/moroccan-couscous.jpg'],
 
   ['pastilla-poulet', 'marocain', 'Pastilla', 'Pastilla', 'Pastilla au poulet', 'Chicken pastilla', '99 DH', '/images/chicken-pastilla.jpg'],
   ['pastilla-fruits-de-mer', 'marocain', 'Pastilla', 'Pastilla', 'Pastilla aux fruits de mer', 'Seafood pastilla', '120 DH', '/images/real-pastilla.jpg'],

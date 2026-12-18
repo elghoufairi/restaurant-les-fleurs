@@ -70,6 +70,10 @@ export const MENU_IMAGE_ALT_TEXT: Record<string, Partial<Record<Language, string
     fr: 'Repas servi à table avec pain et plats marocains',
     en: 'Meal served at the table with bread and Moroccan dishes',
   },
+  '/images/moroccan-couscous.jpg': {
+    fr: 'Couscous marocain garni de légumes et de pois chiches, servi dans un plat traditionnel',
+    en: 'Moroccan couscous topped with vegetables and chickpeas, served in a traditional dish',
+  },
   '/images/real-pastilla.jpg': {
     fr: 'Pâtisserie marocaine saupoudrée de sucre glace et de cannelle, garnie d’amandes',
     en: 'Moroccan pastry dusted with powdered sugar and cinnamon, topped with almonds',
@@ -185,6 +189,12 @@ const ADDITIONAL_MENU_IMAGE_ALT_TEXT: Record<
     de: 'Mahlzeit mit Brot und marokkanischen Gerichten am Tisch serviert',
     it: 'Pasto servito a tavola con pane e piatti marocchini',
     ar: 'وجبة تقدم على المائدة مع الخبز وأطباق مغربية',
+  },
+  '/images/moroccan-couscous.jpg': {
+    es: 'Cuscús marroquí con verduras y garbanzos, servido en una fuente tradicional',
+    de: 'Marokkanischer Couscous mit Gemüse und Kichererbsen in einer traditionellen Schale',
+    it: 'Couscous marocchino con verdure e ceci, servito in un piatto tradizionale',
+    ar: 'كسكس مغربي بالخضار والحمص، يقدم في طبق تقليدي',
   },
   '/images/real-pastilla.jpg': {
     es: 'Pastela marroquí con azúcar glas, canela y almendras',
