@@ -252,6 +252,36 @@ const galleryText: Record<string, Record<AdditionalLanguage, GalleryText>> = {
     it: { title: 'Un tavolo nell’angolo marocchino', caption: 'Un tavolo apparecchiato in un angolo dai dettagli tradizionali' },
     ar: { title: 'مائدة في الركن المغربي', caption: 'مائدة مجهزة في زاوية من القاعة بتفاصيل تقليدية' },
   },
+  'gal-24': {
+    es: { title: 'Ensalada de aguacate y atún', caption: 'Aguacate, atún, tomate y verduras frescas' },
+    de: { title: 'Avocado-Thunfischsalat', caption: 'Avocado, Thunfisch, Tomaten und frisches Gemüse' },
+    it: { title: 'Insalata di avocado e tonno', caption: 'Avocado, tonno, pomodori e verdure fresche' },
+    ar: { title: 'سلطة الأفوكادو والتونة', caption: 'أفوكادو وتونة وطماطم وخضروات طازجة' },
+  },
+  'gal-25': {
+    es: { title: 'Ensalada del chef', caption: 'Una generosa combinación de verduras, atún y guarniciones' },
+    de: { title: 'Salat des Küchenchefs', caption: 'Eine reichhaltige Mischung aus Gemüse, Thunfisch und Beilagen' },
+    it: { title: 'Insalata dello chef', caption: 'Un ricco mix di verdure, tonno e contorni' },
+    ar: { title: 'سلطة الشيف', caption: 'تشكيلة غنية من الخضروات والتونة والإضافات الطازجة' },
+  },
+  'gal-26': {
+    es: { title: 'Ensalada marroquí de verduras', caption: 'Tomate, pepino, zanahoria, aceitunas y cebolla' },
+    de: { title: 'Marokkanischer Gemüsesalat', caption: 'Tomaten, Gurke, Karotten, Oliven und Zwiebeln' },
+    it: { title: 'Insalata marocchina di verdure', caption: 'Pomodori, cetriolo, carote, olive e cipolla' },
+    ar: { title: 'سلطة مغربية بالخضروات', caption: 'طماطم وخيار وجزر وزيتون وبصل' },
+  },
+  'gal-27': {
+    es: { title: 'Ensalada nizarda con atún', caption: 'Atún, huevo, judías verdes, patatas y verduras frescas' },
+    de: { title: 'Nizza-Salat mit Thunfisch', caption: 'Thunfisch, Ei, grüne Bohnen, Kartoffeln und frisches Gemüse' },
+    it: { title: 'Insalata nizzarda al tonno', caption: 'Tonno, uovo, fagiolini, patate e verdure fresche' },
+    ar: { title: 'سلطة نيسواز بالتونة', caption: 'تونة وبيض وفاصولياء خضراء وبطاطس وخضروات طازجة' },
+  },
+  'gal-28': {
+    es: { title: 'Ensalada de tomate fresco', caption: 'Tomates, pimientos, pepino y aceitunas' },
+    de: { title: 'Frischer Tomatensalat', caption: 'Tomaten, Paprika, Gurke und Oliven' },
+    it: { title: 'Insalata di pomodori freschi', caption: 'Pomodori, peperoni, cetriolo e olive' },
+    ar: { title: 'سلطة الطماطم الطازجة', caption: 'طماطم وفلفل وخيار وزيتون' },
+  },
 };
 
 const restaurantText: Record<AdditionalLanguage, { city: string; address: string; hours: string }> = {
