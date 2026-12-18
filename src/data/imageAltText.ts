@@ -22,6 +22,10 @@ export const MENU_IMAGE_ALT_TEXT: Record<string, Partial<Record<Language, string
     fr: 'Salade d’avocat et de thon avec des légumes frais',
     en: 'Avocado and tuna salad with fresh vegetables',
   },
+  '/images/Elegant Avocado Tuna Salad.jpg': {
+    fr: 'Salade d’avocat et de thon dressée avec tomates et légumes frais',
+    en: 'Avocado and tuna salad with tomatoes and fresh vegetables',
+  },
   '/images/salad-chef.jpg': {
     fr: 'Salade du chef composée de légumes, d’œuf et de thon',
     en: 'Chef’s salad with vegetables, egg, and tuna',
@@ -117,6 +121,12 @@ const ADDITIONAL_MENU_IMAGE_ALT_TEXT: Record<
     de: 'Avocado-Thunfisch-Salat mit frischem Gemüse',
     it: 'Insalata di avocado e tonno con verdure fresche',
     ar: 'سلطة أفوكادو وتونة مع خضروات طازجة',
+  },
+  '/images/Elegant Avocado Tuna Salad.jpg': {
+    es: 'Ensalada de aguacate y atún con tomates y verduras frescas',
+    de: 'Avocado-Thunfisch-Salat mit Tomaten und frischem Gemüse',
+    it: 'Insalata di avocado e tonno con pomodori e verdure fresche',
+    ar: 'سلطة أفوكادو وتونة مع الطماطم والخضروات الطازجة',
   },
   '/images/salad-chef.jpg': {
     es: 'Ensalada del chef con verduras, huevo y atún',

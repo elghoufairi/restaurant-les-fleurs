@@ -14,13 +14,13 @@ type MenuSeed = readonly [
 const menuSeeds: MenuSeed[] = [
   ['salade-marocaine', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade marocaine', 'Moroccan salad', '45 DH', '/images/salad-moroccan.jpg'],
   ['salade-tomate', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade tomate', 'Tomato salad', '35 DH', '/images/salad-tomato.jpg'],
-  ['salade-thon', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade de thon', 'Tuna salad', '55 DH', '/images/salad-avocado-tuna.jpg'],
+  ['salade-thon', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade de thon', 'Tuna salad', '55 DH', '/images/Elegant Avocado Tuna Salad.jpg'],
   ['salade-nicoise', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade niçoise', 'Nicoise salad', '45 DH', '/images/salad-nicoise.jpg'],
   ['salade-mexicaine', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade mexicaine', 'Mexican salad', '50 DH', '/images/salad-nicoise.jpg'],
   ['salade-russe', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade russe', 'Russian salad', '50 DH', '/images/salad-chef.jpg'],
   ['salade-italienne', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade italienne', 'Italian salad', '50 DH', '/images/salad-tomato.jpg'],
-  ['salade-avocat-dinde', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade avocat à la dinde', 'Turkey avocado salad', '60 DH', '/images/salad-avocado-tuna.jpg'],
-  ['salade-avocat-thon', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade avocat au thon', 'Tuna avocado salad', '65 DH', '/images/salad-avocado-tuna.jpg'],
+  ['salade-avocat-dinde', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade avocat à la dinde', 'Turkey avocado salad', '60 DH', '/images/Elegant Avocado Tuna Salad.jpg'],
+  ['salade-avocat-thon', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade avocat au thon', 'Tuna avocado salad', '65 DH', '/images/Elegant Avocado Tuna Salad.jpg'],
   ['salade-chef', 'entrees', 'Entrées froides', 'Cold Starters', 'Salade du chef', "Chef's salad", '58 DH', '/images/salad-chef.jpg'],
 
   ['crevettes-pil-pil', 'entrees', 'Entrées chaudes', 'Warm Starters', 'Crevettes pil pil', 'Shrimp pil pil', '85 DH', '/images/dish-seafood.jpg'],

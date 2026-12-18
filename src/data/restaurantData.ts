@@ -391,7 +391,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'Avocado and Tuna Salad',
     captionFr: 'Avocat, thon, tomates et légumes frais.',
     captionEn: 'Avocado, tuna, tomatoes, and fresh vegetables.',
-    image: '/images/salad-avocado-tuna.jpg',
+    image: '/images/Elegant Avocado Tuna Salad.jpg',
   },
   {
     id: 'gal-25',
