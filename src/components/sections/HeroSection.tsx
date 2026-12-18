@@ -52,6 +52,7 @@ export function HeroSection() {
   return (
     <section
       id="accueil"
+      aria-labelledby="hero-title"
       className="hero-section relative flex items-center overflow-hidden bg-noir-900"
       onPointerMoveCapture={updatePointer}
       onPointerLeave={resetPointer}
@@ -104,6 +105,7 @@ export function HeroSection() {
           </motion.div>
 
           <motion.h1
+            id="hero-title"
             initial={{ opacity: 1, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}

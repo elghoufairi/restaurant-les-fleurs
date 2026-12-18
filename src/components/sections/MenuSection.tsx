@@ -117,6 +117,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
   return (
     <section
       id="menu"
+      aria-labelledby="menu-title"
       className="section-anchor relative bg-noir-900 text-white section-padding"
     >
       <div className="section-container">
@@ -130,7 +131,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
           </RevealText>
 
           <RevealText delay={0.08}>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h2 id="menu-title" className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
               {t.menu.title}
             </h2>
           </RevealText>

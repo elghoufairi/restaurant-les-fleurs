@@ -65,6 +65,7 @@ export interface GalleryItem {
   captionFr: string;
   captionEn: string;
   image: string;
+  video?: string;
   span?: 'tall' | 'wide' | 'normal';
 }
 

@@ -81,6 +81,7 @@ export function LocationSection() {
   return (
     <section
       id="localisation"
+      aria-labelledby="location-title"
       className="section-anchor relative bg-noir-900 text-white section-padding"
     >
       <div className="section-container">
@@ -93,7 +94,7 @@ export function LocationSection() {
           </RevealText>
 
           <RevealText delay={0.08}>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h2 id="location-title" className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
               {t.location.title}
             </h2>
           </RevealText>

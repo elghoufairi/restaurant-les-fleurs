@@ -6,7 +6,11 @@ const MUSIC_URL = '/audio/les-fleurs-background.mp3';
 
 function getInitialPreference() {
   if (typeof window === 'undefined') return false;
-  return window.localStorage.getItem(STORAGE_KEY) === 'on';
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === 'on';
+  } catch {
+    return false;
+  }
 }
 
 interface BackgroundMusicControlProps {
@@ -59,7 +63,11 @@ export function BackgroundMusicControl({
 
     setEnabled(nextEnabled);
     enabledRef.current = nextEnabled;
-    window.localStorage.setItem(STORAGE_KEY, nextEnabled ? 'on' : 'off');
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextEnabled ? 'on' : 'off');
+    } catch {
+      // Playback remains available for this session without persistent storage.
+    }
 
     if (!audio) return;
 

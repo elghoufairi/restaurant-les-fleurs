@@ -29,9 +29,12 @@ export interface TranslationSchema {
     home: string;
     story: string;
     menu: string;
+    specialities: string;
     gallery: string;
     reviews: string;
-    chefs: string;
+    couscous: string;
+    tourism: string;
+    location: string;
     contact: string;
     reserve: string;
     openMenu: string;
@@ -96,8 +99,30 @@ export interface TranslationSchema {
       atmosphere: string;
     };
     closeLightbox: string;
+    openLightbox: string;
     prevImage: string;
     nextImage: string;
+    pauseAutoplay: string;
+    resumeAutoplay: string;
+  };
+  couscous: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    dailyLabel: string;
+    fridayLabel: string;
+    selectionTitle: string;
+    imageAlt: string;
+    cta: string;
+  };
+  tourism: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    imageAlt: string;
+    features: Array<{ title: string; description: string }>;
+    menuCta: string;
+    visitCta: string;
   };
   reviews: {
     eyebrow: string;
@@ -216,9 +241,12 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       home: 'Accueil',
       story: 'Notre Histoire',
       menu: 'Menu',
+      specialities: 'Spécialités',
       gallery: 'Galerie',
       reviews: 'Avis',
-      chefs: 'Nos chefs',
+      couscous: 'Couscous',
+      tourism: 'Tourisme',
+      location: 'Accès',
       contact: 'Contact',
       reserve: 'Réserver une table',
       openMenu: 'Ouvrir le menu de navigation',
@@ -226,7 +254,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     hero: {
       eyebrow: 'Casablanca · Maroc',
-      title: 'Restaurant marocain à Casablanca',
+      title: 'Découvrez Casablanca à travers ses saveurs',
       tagline: 'Restaurant Les Fleurs · Avenue des FAR',
       subtitle:
         'Une carte de cuisine marocaine, de grillades, de poissons et de fruits de mer, complétée par des options méditerranéennes et internationales.',
@@ -251,7 +279,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       pillarThreeTitle: 'Carte variée',
       pillarThreeText: 'Des options méditerranéennes et internationales complètent la cuisine marocaine.',
       captionLeft: 'Salle intérieure du Restaurant Les Fleurs, Casablanca',
-      captionRight: 'Terrasse du Restaurant Les Fleurs, Casablanca',
+      captionRight: 'Banquette et table dressée du Restaurant Les Fleurs, Casablanca',
     },
     menu: {
       eyebrow: 'Gastronomie & Saveurs',
@@ -290,8 +318,34 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         atmosphere: 'Atmosphère',
       },
       closeLightbox: 'Fermer l’aperçu',
+      openLightbox: 'Ouvrir l’aperçu',
       prevImage: 'Image précédente',
       nextImage: 'Image suivante',
+      pauseAutoplay: 'Suspendre le défilement automatique',
+      resumeAutoplay: 'Reprendre le défilement automatique',
+    },
+    couscous: {
+      eyebrow: 'Tradition marocaine · Tous les jours',
+      title: 'Le couscous, chaque jour',
+      subtitle: 'Une sélection généreuse de couscous marocains, à savourer toute la semaine.',
+      dailyLabel: 'Disponible tous les jours',
+      fridayLabel: 'À découvrir tout particulièrement le vendredi',
+      selectionTitle: 'Choisissez votre couscous',
+      imageAlt: 'Couscous marocain servi à table chez Restaurant Les Fleurs',
+      cta: 'Découvrir le menu complet',
+    },
+    tourism: {
+      eyebrow: 'Pour les voyageurs',
+      title: 'Votre escale gourmande à Casablanca',
+      subtitle: 'Profitez de votre passage pour découvrir les saveurs marocaines chez Les Fleurs et préparer votre visite en toute simplicité.',
+      imageAlt: 'Salle marocaine du Restaurant Les Fleurs à Casablanca',
+      features: [
+        { title: 'Cuisine marocaine', description: 'Tajines, couscous, pastillas et spécialités de la mer à découvrir sur notre carte.' },
+        { title: 'Une carte en six langues', description: 'Consultez le menu en français, anglais, espagnol, allemand, italien ou arabe.' },
+        { title: 'Préparez votre visite', description: 'Retrouvez nos informations pratiques et contactez le restaurant avant votre passage.' },
+      ],
+      menuCta: 'Explorer le menu',
+      visitCta: 'Préparer ma visite',
     },
     reviews: {
       eyebrow: 'Avis & Expériences',
@@ -343,8 +397,8 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     location: {
       eyebrow: 'Casablanca, Maroc',
-      title: 'Find Us',
-      placeLabel: 'Restaurant Les Fleurs — Casablanca, Morocco',
+      title: 'Nous trouver',
+      placeLabel: 'Restaurant Les Fleurs — Casablanca, Maroc',
       addressLabel: 'Adresse',
       hoursLabel: 'Horaires',
       directionsBtn: 'Obtenir l’itinéraire',
@@ -439,9 +493,12 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       home: 'Home',
       story: 'Our Story',
       menu: 'Menu',
+      specialities: 'Specialities',
       gallery: 'Gallery',
       reviews: 'Reviews',
-      chefs: 'Our Chefs',
+      couscous: 'Couscous',
+      tourism: 'For Visitors',
+      location: 'Location',
       contact: 'Contact',
       reserve: 'Book a Table',
       openMenu: 'Open navigation menu',
@@ -449,7 +506,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     hero: {
       eyebrow: 'Casablanca · Morocco',
-      title: 'Moroccan Restaurant in Casablanca',
+      title: 'Discover Casablanca Through Its Flavors',
       tagline: 'Restaurant Les Fleurs · Avenue des FAR',
       subtitle:
         'Explore Moroccan cuisine, grills, fish and seafood, alongside Mediterranean and international options.',
@@ -474,7 +531,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       pillarThreeTitle: 'A varied menu',
       pillarThreeText: 'Mediterranean and international options complement the Moroccan cuisine.',
       captionLeft: 'Restaurant Les Fleurs dining room, Casablanca',
-      captionRight: 'Restaurant Les Fleurs terrace, Casablanca',
+      captionRight: 'Restaurant Les Fleurs booth and set table, Casablanca',
     },
     menu: {
       eyebrow: 'Gastronomy & Flavours',
@@ -513,8 +570,34 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         atmosphere: 'Atmosphere',
       },
       closeLightbox: 'Close preview',
+      openLightbox: 'Open preview',
       prevImage: 'Previous image',
       nextImage: 'Next image',
+      pauseAutoplay: 'Pause automatic slideshow',
+      resumeAutoplay: 'Resume automatic slideshow',
+    },
+    couscous: {
+      eyebrow: 'Moroccan tradition · Every day',
+      title: 'Couscous, every day',
+      subtitle: 'A generous selection of Moroccan couscous to enjoy throughout the week.',
+      dailyLabel: 'Available every day',
+      fridayLabel: 'Especially on Fridays',
+      selectionTitle: 'Choose your couscous',
+      imageAlt: 'Moroccan couscous served at Restaurant Les Fleurs',
+      cta: 'Explore the full menu',
+    },
+    tourism: {
+      eyebrow: 'For travelers',
+      title: 'A flavorful stop in Casablanca',
+      subtitle: 'Make time during your visit to discover Moroccan flavors at Les Fleurs and plan your stop with ease.',
+      imageAlt: 'Moroccan dining room at Restaurant Les Fleurs in Casablanca',
+      features: [
+        { title: 'Moroccan cuisine', description: 'Discover tagines, couscous, pastillas, and seafood specialties on our menu.' },
+        { title: 'A menu in six languages', description: 'Browse the menu in French, English, Spanish, German, Italian, or Arabic.' },
+        { title: 'Plan your visit', description: 'Find practical information and contact the restaurant before you arrive.' },
+      ],
+      menuCta: 'Explore the menu',
+      visitCta: 'Plan your visit',
     },
     reviews: {
       eyebrow: 'Reviews & Experiences',

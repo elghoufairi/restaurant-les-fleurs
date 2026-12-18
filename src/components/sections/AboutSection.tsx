@@ -1,7 +1,5 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
-import { useMediaPreferences } from '../../hooks/useMediaPreferences';
 import {
   ChefCraftIcon,
   HospitalityIcon,
@@ -11,21 +9,6 @@ import { BotanicalDivider } from '../ui/MotionPrimitives';
 
 export function AboutSection() {
   const { t } = useLanguage();
-  const { isMobile, prefersReducedMotion } = useMediaPreferences();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const parallaxDistance = prefersReducedMotion ? 0 : isMobile ? 10 : 30;
-  const primaryImgY = useTransform(scrollYProgress, [0, 1], [parallaxDistance, -parallaxDistance]);
-  const secondaryImgY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [-parallaxDistance * 0.6, parallaxDistance * 0.85]
-  );
 
   const pillars = [
     { Icon: ChefCraftIcon, title: t.about.pillarOneTitle, text: t.about.pillarOneText },
@@ -35,8 +18,8 @@ export function AboutSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="histoire"
+      aria-labelledby="story-title"
       className="section-anchor relative overflow-hidden bg-cream-100 text-noir-900 section-padding"
     >
       {/* Subtle gold & warm orange ambient glow */}
@@ -54,7 +37,7 @@ export function AboutSection() {
               {t.about.eyebrow}
             </span>
 
-            <h2 className="mt-3 font-serif text-4xl font-medium tracking-tight text-noir-900 sm:text-5xl lg:text-6xl">
+            <h2 id="story-title" className="mt-3 font-serif text-4xl font-medium tracking-tight text-noir-900 sm:text-5xl lg:text-6xl">
               {t.about.title}
             </h2>
 
@@ -83,50 +66,46 @@ export function AboutSection() {
 
           </div>
 
-          {/* Asymmetric Parallax Photography Composition */}
-          <div className="relative mx-auto w-full max-w-2xl lg:col-span-7 lg:mx-0 lg:max-w-none lg:pt-8">
-            <div className="relative grid grid-cols-12 items-start gap-3 sm:gap-4">
-              <motion.div
-                initial={{ opacity: 0, x: 28, scale: 0.98 }}
-                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+          {/* New restaurant photos, shown in a simple aligned pair. */}
+          <div className="mx-auto w-full max-w-2xl lg:col-span-7 lg:mx-0 lg:max-w-none lg:pt-8">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <motion.figure
+                initial={{ opacity: 0, x: 24, y: 10 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="col-span-12 col-start-1 overflow-hidden rounded-3xl border border-gold-400/45 bg-noir-900 shadow-luxury sm:col-span-11 sm:col-start-2"
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative aspect-[2/3] overflow-hidden rounded-2xl border border-gold-400/45 bg-noir-900 shadow-luxury sm:aspect-[3/5] sm:rounded-3xl"
               >
-                <motion.div style={{ y: primaryImgY }} className="relative aspect-[16/11]">
-                  <img
-                    src="/images/real-interior.jpg"
-                    alt={t.about.captionLeft}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noir-950/90 via-noir-950/35 to-transparent p-5">
-                    <p className="text-xs tracking-[0.14em] text-cream-100">
-                      {t.about.captionLeft}
-                    </p>
-                  </div>
-                </motion.div>
-              </motion.div>
+                <img
+                  src="/images/real-moroccan-dining-room-main.jpg"
+                  alt={t.about.captionLeft}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noir-950/90 via-noir-950/35 to-transparent px-3 pb-4 pt-10 text-[9px] font-medium leading-relaxed tracking-[0.1em] text-cream-100 sm:px-5 sm:pb-5 sm:text-[11px] sm:tracking-[0.14em]">
+                  {t.about.captionLeft}
+                </figcaption>
+              </motion.figure>
 
-              <motion.div
-                initial={{ opacity: 0, x: -22, y: 18, scale: 0.98 }}
-                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+              <motion.figure
+                initial={{ opacity: 0, x: -18, y: 14 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="col-span-8 col-start-5 row-start-2 justify-self-end overflow-hidden rounded-2xl border-2 border-gold-400/60 bg-noir-900 shadow-luxury sm:col-span-7 sm:col-start-1 sm:row-start-auto sm:-mt-20 lg:-mt-28"
+                transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative aspect-[2/3] overflow-hidden rounded-2xl border border-gold-400/45 bg-noir-900 shadow-luxury sm:aspect-[3/5] sm:rounded-3xl"
               >
-                <motion.div style={{ y: secondaryImgY }} className="relative aspect-[4/3]">
-                  <img
-                    src="/images/real-terrace.jpg"
-                    alt={t.about.captionRight}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </motion.div>
-                <div className="bg-noir-900 px-4 py-3 text-[10px] uppercase tracking-[0.16em] text-gold-400 sm:text-[11px] sm:tracking-[0.18em]">
+                <img
+                  src="/images/real-moroccan-booth-table.jpg"
+                  alt={t.about.captionRight}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noir-950/90 via-noir-950/35 to-transparent px-3 pb-4 pt-10 text-[9px] font-medium leading-relaxed tracking-[0.1em] text-cream-100 sm:px-5 sm:pb-5 sm:text-[11px] sm:tracking-[0.14em]">
                   {t.about.captionRight}
-                </div>
-              </motion.div>
+                </figcaption>
+              </motion.figure>
             </div>
           </div>
         </div>

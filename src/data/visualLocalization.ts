@@ -108,6 +108,12 @@ const specialityText: Record<string, Record<AdditionalLanguage, SpecialityText>>
 };
 
 const galleryText: Record<string, Record<AdditionalLanguage, GalleryText>> = {
+  'gal-video-1': {
+    es: { title: 'Una velada en Les Fleurs', caption: 'Descubre el comedor y su cálido ambiente nocturno.' },
+    de: { title: 'Ein Abend im Les Fleurs', caption: 'Entdecken Sie den Speisesaal und seine warme Abendstimmung.' },
+    it: { title: 'Una serata da Les Fleurs', caption: 'Scopri la sala e la sua calda atmosfera serale.' },
+    ar: { title: 'أمسية في مطعم ليه فلور', caption: 'اكتشف قاعة المطعم وأجواءها الدافئة في المساء.' },
+  },
   'gal-1': {
     es: { title: 'Fachada iluminada — Restaurant Les Fleurs', caption: 'Nuestra emblemática fachada de la Avenue des FAR al anochecer' },
     de: { title: 'Beleuchtete Fassade — Restaurant Les Fleurs', caption: 'Unsere markante Fassade an der Avenue des FAR in der Abenddämmerung' },
@@ -127,10 +133,10 @@ const galleryText: Record<string, Record<AdditionalLanguage, GalleryText>> = {
     ar: { title: 'الأسماك والمأكولات البحرية', caption: 'باييّا بحرية ومقليات بحرية ونكهات الأطلسي' },
   },
   'gal-4': {
-    es: { title: 'Servicio y hospitalidad', caption: 'Una atención cercana en el corazón del restaurante' },
-    de: { title: 'Gastlichkeit und Service', caption: 'Aufmerksamer Service im Herzen des Restaurants' },
-    it: { title: 'Accoglienza e servizio', caption: 'Un’accoglienza attenta nel cuore del ristorante' },
-    ar: { title: 'الضيافة وحسن الخدمة', caption: 'عناية بالضيوف في قلب المطعم' },
+    es: { title: 'Un rincón marroquí', caption: 'Bancos bordados, cojines de colores y mesas preparadas' },
+    de: { title: 'Eine marokkanische Sitzecke', caption: 'Bestickte Sitzbänke, farbige Kissen und gedeckte Tische' },
+    it: { title: 'Un angolo marocchino', caption: 'Panche ricamate, cuscini colorati e tavoli apparecchiati' },
+    ar: { title: 'ركن مغربي', caption: 'مقاعد مزخرفة ووسائد ملونة وطاولات مجهزة' },
   },
   'gal-5': {
     es: { title: 'Parrilla y cortes selectos', caption: 'Entrecot de ternera, chuletas de cordero y salsas de la casa' },
@@ -223,10 +229,10 @@ const galleryText: Record<string, Record<AdditionalLanguage, GalleryText>> = {
     ar: { title: 'باييّا بالمأكولات البحرية', caption: 'أرز ومأكولات بحرية في مقلاة الباييّا' },
   },
   'gal-20': {
-    es: { title: 'Salón de estilo marroquí', caption: 'Bancos, mesas preparadas y techo decorado' },
-    de: { title: 'Salon im marokkanischen Stil', caption: 'Sitzbänke, gedeckte Tische und verzierte Decke' },
-    it: { title: 'Salotto in stile marocchino', caption: 'Sedute, tavoli apparecchiati e soffitto decorato' },
-    ar: { title: 'صالة بطراز مغربي', caption: 'مقاعد وطاولات مجهزة وسقف مزخرف' },
+    es: { title: 'Detalles artesanales marroquíes', caption: 'Zellige, yeso tallado y detalles de cobre en el comedor' },
+    de: { title: 'Marokkanische Handwerkskunst', caption: 'Zellige, geschnitzter Gips und Kupferdetails im Speisesaal' },
+    it: { title: 'Dettagli artigianali marocchini', caption: 'Zellige, gesso scolpito e dettagli in rame nella sala' },
+    ar: { title: 'تفاصيل من الصناعة المغربية', caption: 'زليج وجص منقوش ولمسات نحاسية في القاعة' },
   },
   'gal-21': {
     es: { title: 'Bebida caliente con canela', caption: 'Una bebida caliente espolvoreada con canela' },
@@ -239,6 +245,12 @@ const galleryText: Record<string, Record<AdditionalLanguage, GalleryText>> = {
     de: { title: 'Marokkanischer Teeservice', caption: 'Teekanne und Glas auf einem Tablett' },
     it: { title: 'Servizio di tè marocchino', caption: 'Teiera e bicchiere presentati su un vassoio' },
     ar: { title: 'جلسة الشاي المغربي', caption: 'إبريق وكأس شاي على صينية' },
+  },
+  'gal-23': {
+    es: { title: 'Una mesa en el rincón marroquí', caption: 'Una mesa preparada en un rincón con detalles tradicionales' },
+    de: { title: 'Ein gedeckter Tisch in der marokkanischen Sitzecke', caption: 'Ein gedeckter Tisch in einer Sitzecke mit traditionellen Details' },
+    it: { title: 'Un tavolo nell’angolo marocchino', caption: 'Un tavolo apparecchiato in un angolo dai dettagli tradizionali' },
+    ar: { title: 'مائدة في الركن المغربي', caption: 'مائدة مجهزة في زاوية من القاعة بتفاصيل تقليدية' },
   },
 };
 

@@ -8,13 +8,12 @@ import { AboutSection } from './components/sections/AboutSection';
 import { MenuSection } from './components/sections/MenuSection';
 import { SpecialitiesSection } from './components/sections/SpecialitiesSection';
 import { GallerySection } from './components/sections/GallerySection';
-import { ChefsSection } from './components/sections/ChefsSection';
+import { CouscousSection } from './components/sections/CouscousSection';
+import { TourismSection } from './components/sections/TourismSection';
 import { ReviewsSection } from './components/sections/ReviewsSection';
 import { LocationSection } from './components/sections/LocationSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { BotanicalCursor } from './components/ui/BotanicalCursor';
-import { ScrollingChefIcon } from './components/ui/ScrollingChefIcon';
-import { CuisineFlagSlider } from './components/ui/CuisineFlagSlider';
 import { SectionReveal } from './components/ui/SectionReveal';
 import { DeferredSectionPetalsCanvas } from './components/three/DeferredSectionPetalsCanvas';
 import { getLanguageFromPath } from './data/languages';
@@ -48,12 +47,10 @@ export function App({ initialLanguage = getInitialLanguage() }: { initialLanguag
           <DeferredSectionPetalsCanvas />
 
           <Navbar />
-          <ScrollingChefIcon />
 
           <main className="relative z-10">
             <HeroSection />
             <SectionReveal><AboutSection /></SectionReveal>
-            <SectionReveal><CuisineFlagSlider /></SectionReveal>
             <SectionReveal>
               <MenuSection
                 activeCategory={activeMenuCategory}
@@ -61,9 +58,10 @@ export function App({ initialLanguage = getInitialLanguage() }: { initialLanguag
               />
             </SectionReveal>
             <SectionReveal><SpecialitiesSection /></SectionReveal>
-            <SectionReveal><ChefsSection /></SectionReveal>
+            <SectionReveal><CouscousSection /></SectionReveal>
             <SectionReveal><GallerySection /></SectionReveal>
             <SectionReveal><ReviewsSection /></SectionReveal>
+            <SectionReveal><TourismSection /></SectionReveal>
             <SectionReveal><LocationSection /></SectionReveal>
             <SectionReveal><ContactSection /></SectionReveal>
           </main>

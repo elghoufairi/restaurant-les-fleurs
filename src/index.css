@@ -83,6 +83,16 @@
     max-height: 50dvh;
   }
 
+  .gallery-carousel-track {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .gallery-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
   .menu-category-scroll {
     -webkit-overflow-scrolling: touch;
     scrollbar-color: rgba(212, 175, 55, 0.48) transparent;

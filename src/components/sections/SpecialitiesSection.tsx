@@ -23,6 +23,7 @@ export function SpecialitiesSection() {
   return (
     <section
       id="specialites"
+      aria-labelledby="specialities-title"
       className="section-anchor relative overflow-hidden border-y border-gold-400/20 bg-noir-950 text-white section-padding"
     >
       <div className="section-container relative z-10">
@@ -35,7 +36,7 @@ export function SpecialitiesSection() {
           </RevealText>
 
           <RevealText delay={0.1}>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h2 id="specialities-title" className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
               {t.specialities.title}
             </h2>
           </RevealText>

@@ -60,18 +60,33 @@ export function Footer({ onSelectCategory }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="#specialites" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
+                  {t.nav.specialities}
+                </a>
+              </li>
+              <li>
+                <a href="#couscous" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
+                  {t.nav.couscous}
+                </a>
+              </li>
+              <li>
                 <a href="#galerie" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
                   {t.nav.gallery}
                 </a>
               </li>
               <li>
-                <a href="#chefs" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
-                  {t.nav.chefs}
+                <a href="#avis" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
+                  {t.nav.reviews}
                 </a>
               </li>
               <li>
-                <a href="#avis" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
-                  {t.nav.reviews}
+                <a href="#tourism" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
+                  {t.nav.tourism}
+                </a>
+              </li>
+              <li>
+                <a href="#localisation" className="inline-flex min-h-11 items-center transition hover:text-gold-400">
+                  {t.nav.location}
                 </a>
               </li>
               <li>

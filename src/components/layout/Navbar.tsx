@@ -15,6 +15,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const languageTriggerRef = useRef<HTMLButtonElement>(null);
   const languageMenuRef = useRef<HTMLDivElement>(null);
   const selectedLanguage = SUPPORTED_LANGUAGES.find(({ code }) => code === lang);
@@ -37,7 +38,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const desktopQuery = window.matchMedia('(min-width: 1360px)');
     const closeOnDesktop = () => {
       if (desktopQuery.matches) setMobileOpen(false);
     };
@@ -45,6 +46,20 @@ export function Navbar() {
     desktopQuery.addEventListener('change', closeOnDesktop);
     return () => desktopQuery.removeEventListener('change', closeOnDesktop);
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        mobileTriggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (!languageMenuOpen) return;
@@ -70,12 +85,14 @@ export function Navbar() {
   }, [languageMenuOpen]);
 
   const navItems = [
-    { href: '#accueil', label: t.nav.home },
     { href: '#histoire', label: t.nav.story },
     { href: '#menu', label: t.nav.menu },
+    { href: '#specialites', label: t.nav.specialities },
+    { href: '#couscous', label: t.nav.couscous },
     { href: '#galerie', label: t.nav.gallery },
-    { href: '#chefs', label: t.nav.chefs },
     { href: '#avis', label: t.nav.reviews },
+    { href: '#tourism', label: t.nav.tourism },
+    { href: '#localisation', label: t.nav.location },
     { href: '#contact', label: t.nav.contact },
   ];
 
@@ -108,14 +125,14 @@ export function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-2.5 min-[1360px]:flex min-[1360px]:gap-3">
             {navItems.map((item) => (
               <li key={item.href}>
                 <motion.a
                   href={item.href}
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="group relative py-1 text-xs font-medium uppercase tracking-[0.2em] text-white/90 transition-colors hover:text-gold-400 focus:outline-none focus-visible:text-gold-400"
+                  className="group relative whitespace-nowrap py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-white/90 transition-colors hover:text-gold-400 focus:outline-none focus-visible:text-gold-400"
                 >
                   {item.label}
                   <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-gradient-to-r from-gold-400 to-flame-400 transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
@@ -204,11 +221,12 @@ export function Navbar() {
 
             {/* Mobile Hamburger */}
             <button
+              ref={mobileTriggerRef}
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={mobileOpen}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/35 bg-noir-800/85 text-white transition-colors hover:border-gold-400 hover:text-gold-400 lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/35 bg-noir-800/85 text-white transition-colors hover:border-gold-400 hover:text-gold-400 min-[1360px]:hidden"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {mobileOpen ? (
@@ -246,7 +264,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="mobile-nav-drawer fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto overscroll-contain bg-noir-950/95 px-5 backdrop-blur-2xl lg:hidden"
+            className="mobile-nav-drawer fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto overscroll-contain bg-noir-950/95 px-5 backdrop-blur-2xl min-[1360px]:hidden"
           >
             <nav aria-label={t.common.mobileNavigation}>
               <motion.ul

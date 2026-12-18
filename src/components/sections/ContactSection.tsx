@@ -127,6 +127,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
+      aria-labelledby="contact-title"
       className="section-anchor relative overflow-hidden border-t border-gold-400/20 bg-noir-900 text-white section-padding"
     >
       <div
@@ -144,7 +145,7 @@ export function ContactSection() {
           </RevealText>
 
           <RevealText delay={0.08}>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h2 id="contact-title" className="mt-3 font-serif text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
               {t.contact.title}
             </h2>
           </RevealText>

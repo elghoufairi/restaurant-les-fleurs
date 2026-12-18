@@ -32,7 +32,12 @@ export function LanguageProvider({
 
   useEffect(() => {
     const urlLanguage = getLanguageFromPath(window.location.pathname);
-    const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    let savedLanguage: string | null = null;
+    try {
+      savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    } catch {
+      // The selected language still works when browser storage is unavailable.
+    }
     const storedLanguage = SUPPORTED_LANGUAGES.some(({ code }) => code === savedLanguage)
       ? (savedLanguage as Language)
       : null;
@@ -88,7 +93,11 @@ export function LanguageProvider({
         ?.setAttribute('href', `${SEO_BASE_URL}${getLanguagePath(code)}`);
     }
 
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+    } catch {
+      // Keep the current page usable when browser storage is unavailable.
+    }
     const expectedPath = getLanguagePath(lang);
     if (window.location.pathname !== expectedPath) {
       window.history.replaceState(
