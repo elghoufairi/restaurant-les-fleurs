@@ -18,6 +18,50 @@ export const MENU_IMAGE_ALT_TEXT: Record<string, Partial<Record<Language, string
     fr: 'Poisson et crevettes servis avec du citron',
     en: 'Fish and shrimp served with lemon',
   },
+  '/images/gratin-fruits-de-mer.png': {
+    fr: 'Gratin de fruits de mer doré et gratiné',
+    en: 'Golden baked seafood gratin',
+  },
+  '/images/soupe-harira.png': {
+    fr: 'Soupe marocaine harira servie chaude',
+    en: 'Moroccan harira soup served hot',
+  },
+  '/images/tagine-kefta.png': {
+    fr: 'Tagine de kefta garni de tomates et d’œufs',
+    en: 'Kefta tagine topped with tomatoes and eggs',
+  },
+  '/images/tagine-poisson.png': {
+    fr: 'Tagine de poisson garni de légumes',
+    en: 'Fish tagine topped with vegetables',
+  },
+  '/images/tagine-legumes.png': {
+    fr: 'Tagine marocain de légumes frais',
+    en: 'Moroccan tagine with fresh vegetables',
+  },
+  '/images/tagine-veau.png': {
+    fr: 'Tagine de veau aux légumes, pruneaux et olives',
+    en: 'Veal tagine with vegetables, prunes, and olives',
+  },
+  '/images/tagine-poulet.png': {
+    fr: 'Tagine de poulet aux légumes',
+    en: 'Chicken tagine with vegetables',
+  },
+  '/images/pastilla-fruits-de-mer.png': {
+    fr: 'Pastilla croustillante aux fruits de mer',
+    en: 'Crisp seafood pastilla',
+  },
+  '/images/brochettes-agneau.png': {
+    fr: 'Brochettes d’agneau grillées avec des légumes et du riz',
+    en: 'Grilled lamb skewers with vegetables and rice',
+  },
+  '/images/nougat-glace.png': {
+    fr: 'Nougat glacé nappé de chocolat',
+    en: 'Iced nougat drizzled with chocolate',
+  },
+  '/images/crepes-chocolat-bananes.png': {
+    fr: 'Crêpe au chocolat et à la banane',
+    en: 'Chocolate and banana crêpe',
+  },
   '/images/salad-avocado-tuna.jpg': {
     fr: 'Salade d’avocat et de thon avec des légumes frais',
     en: 'Avocado and tuna salad with fresh vegetables',
@@ -29,6 +73,14 @@ export const MENU_IMAGE_ALT_TEXT: Record<string, Partial<Record<Language, string
   '/images/salad-chef.jpg': {
     fr: 'Salade du chef composée de légumes, d’œuf et de thon',
     en: 'Chef’s salad with vegetables, egg, and tuna',
+  },
+  '/images/salade-russe.jpg': {
+    fr: 'Assiette de salade russe garnie de légumes et d’œuf',
+    en: 'Russian salad topped with vegetables and egg',
+  },
+  '/images/salade-mexicaine.jpg': {
+    fr: 'Salade mexicaine garnie de légumes, de maïs et d’œuf',
+    en: 'Mexican salad topped with vegetables, corn, and egg',
   },
   '/images/salad-moroccan.jpg': {
     fr: 'Salade marocaine de crudités avec olives et légumes frais',
@@ -116,6 +168,72 @@ const ADDITIONAL_MENU_IMAGE_ALT_TEXT: Record<
     it: 'Pesce e gamberi serviti con limone',
     ar: 'سمك وروبيان يقدمان مع الليمون',
   },
+  '/images/gratin-fruits-de-mer.png': {
+    es: 'Gratín dorado de mariscos',
+    de: 'Goldbraun überbackenes Meeresfrüchtegratin',
+    it: 'Gratin di frutti di mare dorato al forno',
+    ar: 'غراتان المأكولات البحرية المحمر',
+  },
+  '/images/soupe-harira.png': {
+    es: 'Sopa marroquí harira servida caliente',
+    de: 'Heiße marokkanische Harira-Suppe',
+    it: 'Zuppa marocchina harira servita calda',
+    ar: 'حريرة مغربية ساخنة',
+  },
+  '/images/tagine-kefta.png': {
+    es: 'Tajín de kefta con tomate y huevo',
+    de: 'Kefta-Tajine mit Tomaten und Ei',
+    it: 'Tajine di kefta con pomodori e uova',
+    ar: 'طاجين كفتة بالطماطم والبيض',
+  },
+  '/images/tagine-poisson.png': {
+    es: 'Tajín de pescado con verduras',
+    de: 'Fisch-Tajine mit Gemüse',
+    it: 'Tajine di pesce con verdure',
+    ar: 'طاجين السمك بالخضار',
+  },
+  '/images/tagine-legumes.png': {
+    es: 'Tajín marroquí de verduras frescas',
+    de: 'Marokkanische Tajine mit frischem Gemüse',
+    it: 'Tajine marocchina con verdure fresche',
+    ar: 'طاجين مغربي بالخضروات الطازجة',
+  },
+  '/images/tagine-veau.png': {
+    es: 'Tajín de ternera con verduras, ciruelas y aceitunas',
+    de: 'Kalbs-Tajine mit Gemüse, Pflaumen und Oliven',
+    it: 'Tajine di vitello con verdure, prugne e olive',
+    ar: 'طاجين لحم العجل بالخضار والبرقوق والزيتون',
+  },
+  '/images/tagine-poulet.png': {
+    es: 'Tajín de pollo con verduras',
+    de: 'Hähnchen-Tajine mit Gemüse',
+    it: 'Tajine di pollo con verdure',
+    ar: 'طاجين الدجاج بالخضار',
+  },
+  '/images/pastilla-fruits-de-mer.png': {
+    es: 'Pastela crujiente de mariscos',
+    de: 'Knusprige Pastilla mit Meeresfrüchten',
+    it: 'Pastilla croccante ai frutti di mare',
+    ar: 'بسطيلة مقرمشة بالمأكولات البحرية',
+  },
+  '/images/brochettes-agneau.png': {
+    es: 'Brochetas de cordero a la parrilla con verduras y arroz',
+    de: 'Gegrillte Lammspieße mit Gemüse und Reis',
+    it: 'Spiedini d’agnello alla griglia con verdure e riso',
+    ar: 'أسياخ لحم الضأن المشوية مع الخضار والأرز',
+  },
+  '/images/nougat-glace.png': {
+    es: 'Nougat helado cubierto de chocolate',
+    de: 'Geeister Nougat mit Schokolade',
+    it: 'Nougat gelato ricoperto di cioccolato',
+    ar: 'نوجا مثلجة مغطاة بالشوكولاتة',
+  },
+  '/images/crepes-chocolat-bananes.png': {
+    es: 'Crepe de chocolate y plátano',
+    de: 'Crêpe mit Schokolade und Banane',
+    it: 'Crêpe al cioccolato e banana',
+    ar: 'كريب بالشوكولاتة والموز',
+  },
   '/images/salad-avocado-tuna.jpg': {
     es: 'Ensalada de aguacate y atún con verduras frescas',
     de: 'Avocado-Thunfisch-Salat mit frischem Gemüse',
@@ -134,6 +252,12 @@ const ADDITIONAL_MENU_IMAGE_ALT_TEXT: Record<
     it: 'Insalata dello chef con verdure, uovo e tonno',
     ar: 'سلطة الشيف بالخضروات والبيض والتونة',
   },
+  '/images/salade-russe.jpg': {
+    es: 'Ensalada rusa con verduras y huevo',
+    de: 'Russischer Salat mit Gemüse und Ei',
+    it: 'Insalata russa con verdure e uovo',
+    ar: 'سلطة روسية بالخضار والبيض',
+  },
   '/images/salad-moroccan.jpg': {
     es: 'Ensalada marroquí de verduras frescas y aceitunas',
     de: 'Marokkanischer Salat mit frischem Gemüse und Oliven',
@@ -145,6 +269,12 @@ const ADDITIONAL_MENU_IMAGE_ALT_TEXT: Record<
     de: 'Nizza-Salat mit Thunfisch, Kartoffeln, Ei und Gemüse',
     it: 'Insalata nizzarda con tonno, patate, uovo e verdure',
     ar: 'سلطة نيسواز بالتونة والبطاطس والبيض والخضروات',
+  },
+  '/images/salade-mexicaine.jpg': {
+    es: 'Ensalada mexicana con verduras, maíz y huevo',
+    de: 'Mexikanischer Salat mit Gemüse, Mais und Ei',
+    it: 'Insalata messicana con verdure, mais e uovo',
+    ar: 'سلطة مكسيكية بالخضار والذرة والبيض',
   },
   '/images/salad-tomato.jpg': {
     es: 'Ensalada de tomate fresco con pimientos y aceitunas',
