@@ -2,39 +2,39 @@ import type { Language } from '../types/restaurant';
 
 export const SEO_METADATA: Record<Language, { title: string; description: string; locale: string }> = {
   fr: {
-    title: 'Restaurant marocain à Casablanca | Les Fleurs',
+    title: 'Restaurant Les Fleurs à Casablanca | Cuisine marocaine',
     description:
-      'Restaurant Les Fleurs, avenue des FAR à Casablanca : cuisine marocaine et carte méditerranéenne et internationale. Consultez la carte et l’itinéraire.',
+      'Restaurant Les Fleurs à Casablanca, avenue des FAR : cuisine marocaine, tajines, couscous, grillades et poissons. Consultez la carte et préparez votre visite.',
     locale: 'fr_MA',
   },
   en: {
-    title: 'Moroccan Restaurant in Casablanca | Les Fleurs',
+    title: 'Restaurant Les Fleurs in Casablanca | Moroccan Cuisine',
     description:
-      'Restaurant Les Fleurs on Avenue des FAR in Casablanca. Discover Moroccan cuisine alongside Mediterranean and international options. View the menu and directions.',
+      'Restaurant Les Fleurs in Casablanca, on Avenue des FAR: Moroccan cuisine, tagines, couscous, grilled dishes and seafood. Explore the menu before your visit.',
     locale: 'en_MA',
   },
   es: {
-    title: 'Restaurante marroquí en Casablanca | Les Fleurs',
+    title: 'Restaurante Les Fleurs en Casablanca | Cocina marroquí',
     description:
-      'Restaurant Les Fleurs, en Avenue des FAR, Casablanca. Descubra la cocina marroquí y una carta mediterránea e internacional. Consulte el menú y cómo llegar.',
+      'Restaurant Les Fleurs, en Casablanca (Avenue des FAR): cocina marroquí, tajines, cuscús, parrilla y pescado. Consulte la carta antes de su visita.',
     locale: 'es_MA',
   },
   de: {
-    title: 'Marokkanisches Restaurant in Casablanca | Les Fleurs',
+    title: 'Restaurant Les Fleurs in Casablanca | Marokkanische Küche',
     description:
-      'Restaurant Les Fleurs an der Avenue des FAR in Casablanca. Entdecken Sie marokkanische Küche sowie mediterrane und internationale Gerichte. Speisekarte und Wegbeschreibung ansehen.',
+      'Restaurant Les Fleurs in Casablanca, an der Avenue des FAR: marokkanische Küche, Tajines, Couscous, Grillgerichte und Fisch. Speisekarte ansehen.',
     locale: 'de_MA',
   },
   it: {
-    title: 'Ristorante marocchino a Casablanca | Les Fleurs',
+    title: 'Ristorante Les Fleurs a Casablanca | Cucina marocchina',
     description:
-      'Restaurant Les Fleurs, in Avenue des FAR a Casablanca. Scoprite la cucina marocchina e un menu mediterraneo e internazionale. Consultate il menu e le indicazioni.',
+      'Ristorante Les Fleurs a Casablanca, in Avenue des FAR: cucina marocchina, tajine, couscous, grigliate e pesce. Scoprite il menu prima della visita.',
     locale: 'it_MA',
   },
   ar: {
-    title: 'مطعم مغربي في الدار البيضاء | Les Fleurs',
+    title: 'مطعم Les Fleurs في الدار البيضاء | مطبخ مغربي',
     description:
-      'مطعم Les Fleurs في شارع الجيش الملكي بالدار البيضاء، يقدم المأكولات المغربية وأطباقًا متوسطية وعالمية. اكتشفوا قائمة الطعام وطريقة الوصول.',
+      'مطعم Les Fleurs في الدار البيضاء، بشارع الجيش الملكي: أطباق مغربية وطواجن وكسكس ومشاوي وأسماك. اكتشفوا القائمة قبل زيارتكم.',
     locale: 'ar_MA',
   },
 };

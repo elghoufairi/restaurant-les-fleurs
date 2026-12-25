@@ -76,6 +76,7 @@ export interface RestaurantConfig {
   addressFr: string;
   addressEn: string;
   phoneDisplay: string | null;
+  administrationPhones: string[];
   email: string | null;
   whatsappNumber: string | null;
   emailPlaceholder: string | null;

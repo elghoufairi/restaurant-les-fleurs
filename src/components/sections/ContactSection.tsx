@@ -188,6 +188,25 @@ export function ContactSection() {
                       {t.contact.phonePlaceholder}
                     </p>
                   )}
+                  {RESTAURANT_CONFIG.administrationPhones.length > 0 && (
+                    <div className="mt-4 border-t border-gold-400/15 pt-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">
+                        {t.contact.administrationPhoneLabel}
+                      </p>
+                      <div className="mt-1 space-y-1">
+                        {RESTAURANT_CONFIG.administrationPhones.map((number) => (
+                          <a
+                            key={number}
+                            href={`tel:${number.replace(/[^\d+]/g, '')}`}
+                            dir="ltr"
+                            className="block w-fit font-serif text-lg text-white transition hover:text-gold-400"
+                          >
+                            {number}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

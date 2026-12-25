@@ -103,6 +103,8 @@ const groupText: Record<string, LocaleTuple> = {
 };
 
 const menuNames: Record<string, LocaleTuple> = {
+  'loup-grille': ['Lubina a la parrilla', 'Gegrillter Wolfsbarsch', 'Branzino alla griglia', 'قاروص مشوي'],
+  dorade: ['Dorada', 'Goldbrasse', 'Orata', 'سمك الدنيس'],
   'salade-marocaine': ['Ensalada marroquí', 'Marokkanischer Salat', 'Insalata marocchina', 'سلطة مغربية'],
   'salade-tomate': ['Ensalada de tomate', 'Tomatensalat', 'Insalata di pomodori', 'سلطة طماطم'],
   'salade-thon': ['Ensalada de atún', 'Thunfischsalat', 'Insalata di tonno', 'سلطة تونة'],

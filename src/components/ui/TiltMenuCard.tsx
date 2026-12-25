@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import type { Language, MenuItem } from '../../types/restaurant';
 import { getMenuImageAltText } from '../../data/imageAltText';
 import { getMenuItemText } from '../../data/menuLocalization';
+import { hasMenuDishPhoto } from '../../data/menuItems';
 import { TRANSLATIONS } from '../../data/translations';
 import { MenuCategoryIcon } from './LuxuryIcons';
 
@@ -45,6 +46,7 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
 
   const { name, description, badge } = getMenuItemText(item, lang);
   const price = item.priceMad ?? TRANSLATIONS[lang].menu.priceNotListed;
+  const showDishPhoto = item.category !== 'boissons' && hasMenuDishPhoto(item.id);
 
   return (
     <motion.article
@@ -85,29 +87,30 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
           }}
         />
 
-        {/* Dark Cinematic Dish Photography */}
-        <div className="relative aspect-[4/3] overflow-hidden bg-noir-950">
-          <img
-            src={item.image}
-            alt={getMenuImageAltText(item.image, lang)}
-            loading="lazy"
-            className="cinematic-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-noir-900 via-noir-900/20 to-transparent" />
+        {showDishPhoto && (
+          <div className="relative aspect-[4/3] overflow-hidden bg-noir-950">
+            <img
+              src={item.image}
+              alt={getMenuImageAltText(item.image, lang)}
+              loading="lazy"
+              className="cinematic-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-noir-900 via-noir-900/20 to-transparent" />
 
-          {badge && (
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-gold-400/45 bg-noir-900/85 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-gold-300 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-flame-400" />
-              {badge}
-            </span>
-          )}
+            {badge && (
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-gold-400/45 bg-noir-900/85 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-gold-300 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-flame-400" />
+                {badge}
+              </span>
+            )}
 
-          <div className="absolute bottom-3.5 right-4 rounded-full border border-gold-400/55 bg-noir-900/90 px-3.5 py-1.5 backdrop-blur-md">
-            <span className="font-serif text-base font-semibold tracking-wide text-gold-400">
-              {price}
-            </span>
+            <div className="absolute bottom-3.5 right-4 rounded-full border border-gold-400/55 bg-noir-900/90 px-3.5 py-1.5 backdrop-blur-md">
+              <span className="font-serif text-base font-semibold tracking-wide text-gold-400">
+                {price}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Dish name, MAD price, and an optional description */}
         <div className="relative z-10 flex flex-1 flex-col justify-between p-6">

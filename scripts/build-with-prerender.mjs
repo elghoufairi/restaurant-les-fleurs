@@ -31,7 +31,7 @@ function escapeAttribute(value) {
 
 function setMetaContent(html, attribute, value) {
   return html.replace(/<meta\b[^>]*>/g, (tag) => {
-    if (!tag.includes(`${attribute}="`)) return tag;
+    if (!tag.includes(attribute)) return tag;
     return tag.replace(/content="[^"]*"/, `content="${escapeAttribute(value)}"`);
   });
 }

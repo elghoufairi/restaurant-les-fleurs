@@ -167,6 +167,7 @@ export interface TranslationSchema {
     title: string;
     subtitle: string;
     phoneLabel: string;
+    administrationPhoneLabel: string;
     phonePlaceholder: string;
     emailLabel: string;
     directionsLabel: string;
@@ -254,7 +255,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     hero: {
       eyebrow: 'Casablanca · Maroc',
-      title: 'Découvrez Casablanca à travers ses saveurs',
+      title: 'À Casablanca, découvrez la cuisine marocaine au Restaurant Les Fleurs',
       tagline: 'Restaurant Les Fleurs · Avenue des FAR',
       subtitle:
         'Une carte de cuisine marocaine, de grillades, de poissons et de fruits de mer, complétée par des options méditerranéennes et internationales.',
@@ -414,6 +415,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       subtitle:
         'Pour toute demande particulière, privatisation ou information complémentaire, notre équipe reste à votre écoute.',
       phoneLabel: 'Téléphone',
+      administrationPhoneLabel: 'Administration',
       phonePlaceholder: '+212 [Numéro de téléphone à compléter]',
       emailLabel: 'E-mail',
       directionsLabel: 'Itinéraire Google Maps',
@@ -506,7 +508,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     hero: {
       eyebrow: 'Casablanca · Morocco',
-      title: 'Discover Casablanca Through Its Flavors',
+      title: 'Discover Moroccan Cuisine in Casablanca at Restaurant Les Fleurs',
       tagline: 'Restaurant Les Fleurs · Avenue des FAR',
       subtitle:
         'Explore Moroccan cuisine, grills, fish and seafood, alongside Mediterranean and international options.',
@@ -666,6 +668,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       subtitle:
         'For private dining, special requests, or menu inquiries, our team is delighted to assist you.',
       phoneLabel: 'Phone',
+      administrationPhoneLabel: 'Administration',
       phonePlaceholder: '+212 [Phone number placeholder]',
       emailLabel: 'Email',
       directionsLabel: 'Google Maps Directions',

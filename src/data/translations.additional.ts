@@ -35,7 +35,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
     },
     hero: {
       eyebrow: 'Casablanca · Marruecos',
-      title: 'Descubra Casablanca a través de sus sabores',
+      title: 'Descubra los sabores marroquíes de Casablanca en Restaurant Les Fleurs',
       tagline: 'Restaurant Les Fleurs · Avenue des FAR',
       subtitle:
         'Descubra la cocina marroquí, las carnes a la parrilla, el pescado y el marisco, junto con opciones mediterráneas e internacionales.',
@@ -194,6 +194,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       subtitle:
         'Para solicitudes especiales, eventos privados o cualquier información, nuestro equipo estará encantado de atenderle.',
       phoneLabel: 'Teléfono',
+      administrationPhoneLabel: 'Administración',
       phonePlaceholder: '+212 [Número de teléfono pendiente]',
       emailLabel: 'Correo electrónico',
       directionsLabel: 'Indicaciones de Google Maps',
@@ -286,7 +287,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
     },
     hero: {
       eyebrow: 'Casablanca · Marokko',
-      title: 'Entdecken Sie Casablanca durch seine Aromen',
+      title: 'Entdecken Sie marokkanische Küche in Casablanca im Restaurant Les Fleurs',
       tagline: 'Restaurant Les Fleurs · Avenue des FAR',
       subtitle:
         'Entdecken Sie marokkanische Küche, Grillgerichte, Fisch und Meeresfrüchte sowie mediterrane und internationale Angebote.',
@@ -445,6 +446,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       subtitle:
         'Bei besonderen Wünschen, privaten Veranstaltungen oder weiteren Fragen hilft Ihnen unser Team gerne weiter.',
       phoneLabel: 'Telefon',
+      administrationPhoneLabel: 'Verwaltung',
       phonePlaceholder: '+212 [Telefonnummer folgt]',
       emailLabel: 'E-Mail',
       directionsLabel: 'Google-Maps-Route',
@@ -537,7 +539,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
     },
     hero: {
       eyebrow: 'Casablanca · Marocco',
-      title: 'Scoprite Casablanca attraverso i suoi sapori',
+      title: 'A Casablanca, scoprite la cucina marocchina al Restaurant Les Fleurs',
       tagline: 'Restaurant Les Fleurs · Avenue des FAR',
       subtitle:
         'Scoprite la cucina marocchina, le grigliate, il pesce e i frutti di mare, insieme a proposte mediterranee e internazionali.',
@@ -696,6 +698,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       subtitle:
         'Per richieste speciali, eventi privati o ulteriori informazioni, il nostro team è a vostra disposizione.',
       phoneLabel: 'Telefono',
+      administrationPhoneLabel: 'Amministrazione',
       phonePlaceholder: '+212 [Numero di telefono da confermare]',
       emailLabel: 'E-mail',
       directionsLabel: 'Indicazioni di Google Maps',
@@ -788,7 +791,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
     },
     hero: {
       eyebrow: 'الدار البيضاء · المغرب',
-      title: 'اكتشفوا الدار البيضاء من خلال نكهاتها',
+      title: 'اكتشفوا المطبخ المغربي في الدار البيضاء مع مطعم Les Fleurs',
       tagline: 'مطعم Les Fleurs · شارع الجيش الملكي',
       subtitle:
         'اكتشفوا المطبخ المغربي والمشاوي والأسماك والمأكولات البحرية، إلى جانب خيارات متوسطية وعالمية.',
@@ -947,6 +950,7 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       subtitle:
         'للطلبات الخاصة أو المناسبات الخاصة أو لمزيد من المعلومات، يسعد فريقنا بمساعدتكم.',
       phoneLabel: 'الهاتف',
+      administrationPhoneLabel: 'الإدارة',
       phonePlaceholder: '+212 [سيُضاف رقم الهاتف]',
       emailLabel: 'البريد الإلكتروني',
       directionsLabel: 'الاتجاهات عبر خرائط Google',

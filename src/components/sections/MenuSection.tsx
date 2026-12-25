@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/restaurantData';
+import { hasMenuDishPhoto } from '../../data/menuItems';
 import {
   assertMenuTranslations,
   getLocalizedMenuSearchText,
@@ -291,16 +292,43 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
                   <span>{group.label}</span>
                   <span className="h-px flex-1 bg-gold-400/25" aria-hidden="true" />
                 </h3>
-                <motion.div
-                  layout
-                  className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
-                >
-                  <AnimatePresence mode="popLayout">
-                    {group.items.map((item, idx) => (
-                      <TiltMenuCard key={item.id} item={item} lang={lang} index={idx} />
-                    ))}
-                  </AnimatePresence>
-                </motion.div>
+                {group.items.some((item) => hasMenuDishPhoto(item.id)) && (
+                  <motion.div
+                    layout
+                    className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+                  >
+                    <AnimatePresence mode="popLayout">
+                      {group.items
+                        .filter((item) => hasMenuDishPhoto(item.id))
+                        .map((item, idx) => (
+                          <TiltMenuCard key={item.id} item={item} lang={lang} index={idx} />
+                        ))}
+                    </AnimatePresence>
+                  </motion.div>
+                )}
+                {group.items.some((item) => !hasMenuDishPhoto(item.id)) && (
+                  <ul className="mt-5 divide-y divide-gold-400/15 border-y border-gold-400/15">
+                    {group.items
+                      .filter((item) => !hasMenuDishPhoto(item.id))
+                      .map((item) => {
+                        const { name } = getMenuItemText(item, lang);
+                        const price = item.priceMad ?? t.menu.priceNotListed;
+                        return (
+                          <li
+                            key={item.id}
+                            className="flex items-baseline justify-between gap-5 py-3.5"
+                          >
+                            <span className="min-w-0 text-sm font-medium leading-relaxed text-white sm:text-base">
+                              {name}
+                            </span>
+                            <span className="shrink-0 font-serif text-base font-semibold tracking-wide text-gold-400 sm:text-lg">
+                              {price}
+                            </span>
+                          </li>
+                        );
+                      })}
+                  </ul>
+                )}
               </div>
             ))}
           </motion.div>

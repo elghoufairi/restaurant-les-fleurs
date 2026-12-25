@@ -16,7 +16,8 @@ export const RESTAURANT_CONFIG: RestaurantConfig = {
   addressFr: 'Avenue des FAR, Casablanca 20000, Maroc',
   addressEn: 'Avenue des FAR, Casablanca 20000, Morocco',
   phoneDisplay: '+212 5 22 31 27 35',
-  email: 'elghoufairiayoub@gmail.com',
+  administrationPhones: ['0522312751'],
+  email: 'aurestaurantdesfleurs@gmail.com',
   whatsappNumber: null,
   emailPlaceholder: null,
   googleRating: null,
@@ -106,7 +107,7 @@ export const SPECIALITIES: SpecialityItem[] = [
     descriptionEn:
       'A generous coastal signature prepared with fresh seafood, celebrating the ocean spirit of Restaurant Les Fleurs.',
     priceMad: '135 DH',
-    image: '/images/dish-seafood.jpg',
+    image: '/images/seafood-paella.jpg',
     tagFr: 'Signature I',
     tagEn: 'Signature I',
   },
@@ -136,7 +137,7 @@ export const SPECIALITIES: SpecialityItem[] = [
     descriptionEn:
       'Golden crisp phyllo pastry filled with delicately spiced seafood, uniting Casablanca heritage with fine dining finesse.',
     priceMad: '120 DH',
-    image: '/images/real-moroccan-table.jpg',
+    image: '/images/pastilla-fruits-de-mer.png',
     tagFr: 'Signature III',
     tagEn: 'Signature III',
   },
@@ -181,7 +182,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'Fish & Seafood',
     captionFr: 'Paella aux fruits de mer, fritures côtières et saveurs de l’Atlantique',
     captionEn: 'Seafood paella, crispy coastal platters, and Atlantic freshness',
-    image: '/images/dish-seafood.jpg',
+    image: '/images/gratin-fruits-de-mer.png',
     span: 'normal',
   },
   {
@@ -201,7 +202,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'Flame & Grills',
     captionFr: 'Entrecôte de boeuf, côtes d’agneau et sauces maison',
     captionEn: 'Grilled beef steak, lamb ribs, and classic house sauces',
-    image: '/images/real-grill-plate.jpg',
+    image: '/images/Brochettes d’agneau.png',
     span: 'normal',
   },
   {
@@ -221,7 +222,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'Starters & Culinary Artistry',
     captionFr: 'Assiettes dressées avec soin pour déjeuners et dîners',
     captionEn: 'Thoughtfully plated dishes for midday and evening dining',
-    image: '/images/dish-entree.jpg',
+    image: '/images/soupe-harira.png',
     span: 'normal',
   },
   {
@@ -231,7 +232,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'Desserts & Sweet Finales',
     captionFr: 'Crème caramel, nougat glacé, crêpes et salades de fruits frais',
     captionEn: 'Cream caramel, iced nougat, crepes, and fresh fruit medleys',
-    image: '/images/dish-dessert.jpg',
+    image: '/images/Nougat glacé.png',
     span: 'wide',
   },
   {
@@ -261,7 +262,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     titleEn: 'A Moroccan Meal to Share',
     captionFr: 'Pastilla, tajine et accompagnements servis à table.',
     captionEn: 'Pastilla, tagine, and sides served at the table.',
-    image: '/images/real-moroccan-table.jpg',
+    image: '/images/tagine-kefta.png',
     span: 'wide',
   },
   {
