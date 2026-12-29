@@ -83,6 +83,21 @@
     max-height: 50dvh;
   }
 
+  .dish-3d-panel {
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - max(1.5rem, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+    overflow-y: auto;
+  }
+
+  .dish-3d-model {
+    --poster-color: transparent;
+    background: transparent;
+  }
+
+  .dish-3d-control {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-gold-400/30 bg-noir-950/60 p-2 text-gold-200 transition hover:border-gold-400 hover:bg-gold-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+  }
+
   .gallery-carousel-track {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -110,6 +125,12 @@
   .menu-category-scroll::-webkit-scrollbar-thumb {
     border-radius: 9999px;
     background: rgba(212, 175, 55, 0.48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 

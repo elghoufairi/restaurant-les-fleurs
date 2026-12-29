@@ -19,6 +19,12 @@ export interface MenuCategory {
   subtitleEn: string;
 }
 
+export interface Dish3DModelConfiguration {
+  glb: string | null;
+  usdz: string | null;
+  enabled: boolean;
+}
+
 export interface MenuItem {
   id: string;
   category: Exclude<MenuCategoryId, 'all'>;
@@ -30,6 +36,7 @@ export interface MenuItem {
   descriptionFr: string;
   descriptionEn: string;
   image: string;
+  model3D: Dish3DModelConfiguration;
   badgeFr?: string;
   badgeEn?: string;
   isPlaceholder: boolean;

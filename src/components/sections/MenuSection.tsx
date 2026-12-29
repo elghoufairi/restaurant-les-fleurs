@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -15,6 +15,10 @@ import { MenuCategoryIcon } from '../ui/LuxuryIcons';
 import { BotanicalDivider, RevealText } from '../ui/MotionPrimitives';
 import { TiltMenuCard } from '../ui/TiltMenuCard';
 
+const Dish3DViewer = lazy(() =>
+  import('../ui/Dish3DViewer').then((module) => ({ default: module.Dish3DViewer }))
+);
+
 interface MenuSectionProps {
   activeCategory: MenuCategoryId;
   onSelectCategory: (category: MenuCategoryId) => void;
@@ -28,6 +32,7 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
   const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllInAllTab, setShowAllInAllTab] = useState(false);
+  const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null);
   const categoryFiltersRef = useRef<HTMLDivElement>(null);
   const previousCategoryRef = useRef(activeCategory);
   const prefersReducedMotion = useReducedMotion();
@@ -301,7 +306,13 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
                       {group.items
                         .filter((item) => hasMenuDishPhoto(item.id))
                         .map((item, idx) => (
-                          <TiltMenuCard key={item.id} item={item} lang={lang} index={idx} />
+                          <TiltMenuCard
+                            key={item.id}
+                            item={item}
+                            lang={lang}
+                            index={idx}
+                            onView3D={setSelectedDish}
+                          />
                         ))}
                     </AnimatePresence>
                   </motion.div>
@@ -369,6 +380,27 @@ export function MenuSection({ activeCategory, onSelectCategory }: MenuSectionPro
             </div>
           )}
       </div>
+      {selectedDish && (
+        <Suspense fallback={null}>
+          <Dish3DViewer
+            modelSrc={
+              selectedDish.model3D.enabled ? selectedDish.model3D.glb : null
+            }
+            iosSrc={
+              selectedDish.model3D.enabled ? selectedDish.model3D.usdz : null
+            }
+            poster={selectedDish.image}
+            dishName={getMenuItemText(selectedDish, lang).name}
+            price={selectedDish.priceMad ?? t.menu.priceNotListed}
+            description={
+              getMenuItemText(selectedDish, lang).description ||
+              t.dishViewer.descriptionUnavailable
+            }
+            language={lang}
+            onClose={() => setSelectedDish(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

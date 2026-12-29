@@ -1,5 +1,6 @@
 import React, { forwardRef, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Box } from 'lucide-react';
 import type { Language, MenuItem } from '../../types/restaurant';
 import { getMenuImageAltText } from '../../data/imageAltText';
 import { getMenuItemText } from '../../data/menuLocalization';
@@ -11,10 +12,11 @@ interface TiltMenuCardProps {
   item: MenuItem;
   lang: Language;
   index: number;
+  onView3D: (item: MenuItem) => void;
 }
 
 export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function TiltMenuCard(
-  { item, lang, index },
+  { item, lang, index, onView3D },
   forwardedRef
 ) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -135,6 +137,15 @@ export const TiltMenuCard = forwardRef<HTMLElement, TiltMenuCardProps>(function 
             </span>
             <span className="font-semibold text-gold-400">{price}</span>
           </div>
+          <button
+            type="button"
+            onClick={() => onView3D(item)}
+            aria-label={`${TRANSLATIONS[lang].dishViewer.view3D} — ${name}`}
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-gold-400/45 bg-noir-900/65 px-4 py-2.5 text-xs font-semibold tracking-[0.08em] text-gold-300 transition hover:border-gold-400 hover:bg-gold-400 hover:text-noir-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+          >
+            <Box className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+            {TRANSLATIONS[lang].dishViewer.view3D}
+          </button>
         </div>
       </div>
     </motion.article>

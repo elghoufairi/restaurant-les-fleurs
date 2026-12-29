@@ -80,6 +80,28 @@ export interface TranslationSchema {
     frenchLabel: string;
     englishLabel: string;
   };
+  dishViewer: {
+    view3D: string;
+    title: string;
+    close: string;
+    loading: string;
+    modelUnavailableTitle: string;
+    modelUnavailableDescription: string;
+    modelLoadError: string;
+    descriptionUnavailable: string;
+    rotateLeft: string;
+    rotateRight: string;
+    zoomIn: string;
+    zoomOut: string;
+    resetView: string;
+    autoRotate: string;
+    fullscreen: string;
+    exitFullscreen: string;
+    viewOnTable: string;
+    arUnavailable: string;
+    priceLabel: string;
+    imageAlt: string;
+  };
   specialities: {
     eyebrow: string;
     title: string;
@@ -297,6 +319,29 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       priceNotListed: 'Prix non indiqué',
       frenchLabel: 'FR',
       englishLabel: 'EN',
+    },
+    dishViewer: {
+      view3D: 'Voir en 3D',
+      title: 'Une expérience à table',
+      close: 'Fermer le visualiseur 3D',
+      loading: 'Préparation de votre expérience 3D…',
+      modelUnavailableTitle: 'Modèle 3D bientôt disponible',
+      modelUnavailableDescription:
+        'La photographie du plat est présentée en attendant que son modèle 3D soit ajouté.',
+      modelLoadError: 'Impossible de charger ce modèle 3D. Veuillez réessayer plus tard.',
+      descriptionUnavailable: 'La description de ce plat n’est pas encore disponible.',
+      rotateLeft: 'Tourner à gauche',
+      rotateRight: 'Tourner à droite',
+      zoomIn: 'Zoom avant',
+      zoomOut: 'Zoom arrière',
+      resetView: 'Réinitialiser la vue',
+      autoRotate: 'Rotation automatique',
+      fullscreen: 'Plein écran',
+      exitFullscreen: 'Quitter le plein écran',
+      viewOnTable: 'Voir sur ma table',
+      arUnavailable: 'La réalité augmentée n’est pas disponible sur cet appareil. Vous pouvez explorer le plat en 3D.',
+      priceLabel: 'Prix',
+      imageAlt: 'Photographie du plat',
     },
     specialities: {
       eyebrow: 'Signatures de la Maison',
@@ -550,6 +595,29 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       priceNotListed: 'Price not listed',
       frenchLabel: 'FR',
       englishLabel: 'EN',
+    },
+    dishViewer: {
+      view3D: 'View in 3D',
+      title: 'A dining experience',
+      close: 'Close 3D viewer',
+      loading: 'Preparing your 3D experience…',
+      modelUnavailableTitle: '3D model coming soon',
+      modelUnavailableDescription:
+        'The dish photograph is shown while its 3D model is being prepared.',
+      modelLoadError: 'This 3D model could not be loaded. Please try again later.',
+      descriptionUnavailable: 'A description for this dish is not available yet.',
+      rotateLeft: 'Rotate left',
+      rotateRight: 'Rotate right',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      resetView: 'Reset view',
+      autoRotate: 'Auto-rotate',
+      fullscreen: 'Full screen',
+      exitFullscreen: 'Exit full screen',
+      viewOnTable: 'View on My Table',
+      arUnavailable: 'Augmented reality is not available on this device. You can still explore the dish in 3D.',
+      priceLabel: 'Price',
+      imageAlt: 'Dish photograph',
     },
     specialities: {
       eyebrow: 'House Signatures',
