@@ -35,7 +35,9 @@ pil. The supplied `public/images/Salade_3D.usdz` is assigned to Salade avocat au
 thon. That USDZ opens through Quick Look on compatible iPhones and iPads; an
 interactive browser preview for that salad requires its matching GLB. Other
 dishes remain disabled and show their existing photographs until matching
-models are added.
+models are added. AR uses horizontal surface placement for tables and a fixed
+model scale to prevent pinch-to-resize; native AR apps can still let customers
+reposition the dish after placement.
 
 To publish a dish model:
 

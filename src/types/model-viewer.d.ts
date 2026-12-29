@@ -16,10 +16,13 @@ declare module 'react' {
         'camera-orbit'?: string;
         'min-camera-orbit'?: string;
         'max-camera-orbit'?: string;
+        'orbit-sensitivity'?: string;
         'shadow-intensity'?: string;
         exposure?: string;
         ar?: boolean;
         'ar-modes'?: string;
+        'ar-scale'?: string;
+        'ar-placement'?: string;
         loading?: string;
         reveal?: string;
         'auto-rotate'?: boolean | string;

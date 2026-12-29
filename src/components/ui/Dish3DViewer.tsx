@@ -195,10 +195,13 @@ export function Dish3DViewer({
                 camera-orbit={INITIAL_ORBIT}
                 min-camera-orbit="auto auto 0.2m"
                 max-camera-orbit="auto auto 20m"
+                orbit-sensitivity="0.5"
                 shadow-intensity="0.8"
                 exposure="1"
                 ar
                 ar-modes="webxr scene-viewer quick-look"
+                ar-scale="fixed"
+                ar-placement="floor"
                 loading="eager"
                 reveal="auto"
                 auto-rotate={isAutoRotating && !prefersReducedMotion ? '' : undefined}
