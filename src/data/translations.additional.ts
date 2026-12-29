@@ -87,6 +87,8 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       modelUnavailableDescription:
         'Se muestra la fotografía del plato mientras se prepara su modelo 3D.',
       modelLoadError: 'No se pudo cargar este modelo 3D. Inténtelo de nuevo más tarde.',
+      arOnlyModel:
+        'Este modelo USDZ se abre en realidad aumentada en iPhone y iPad compatibles. La vista 3D interactiva en el navegador requiere un archivo GLB.',
       descriptionUnavailable: 'La descripción de este plato todavía no está disponible.',
       rotateLeft: 'Girar a la izquierda',
       rotateRight: 'Girar a la derecha',
@@ -362,6 +364,8 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       modelUnavailableDescription:
         'Bis das 3D-Modell verfügbar ist, wird ein Foto des Gerichts angezeigt.',
       modelLoadError: 'Dieses 3D-Modell konnte nicht geladen werden. Bitte versuchen Sie es später erneut.',
+      arOnlyModel:
+        'Dieses USDZ-Modell lässt sich auf kompatiblen iPhones und iPads in Augmented Reality öffnen. Für eine interaktive 3D-Ansicht im Browser wird eine GLB-Datei benötigt.',
       descriptionUnavailable: 'Für dieses Gericht ist noch keine Beschreibung verfügbar.',
       rotateLeft: 'Nach links drehen',
       rotateRight: 'Nach rechts drehen',
@@ -637,6 +641,8 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       modelUnavailableDescription:
         'Viene mostrata la fotografia del piatto in attesa del modello 3D.',
       modelLoadError: 'Impossibile caricare questo modello 3D. Riprova più tardi.',
+      arOnlyModel:
+        'Questo modello USDZ si apre in realtà aumentata su iPhone e iPad compatibili. Per un’anteprima 3D interattiva nel browser è necessario un file GLB.',
       descriptionUnavailable: 'La descrizione di questo piatto non è ancora disponibile.',
       rotateLeft: 'Ruota a sinistra',
       rotateRight: 'Ruota a destra',
@@ -912,6 +918,8 @@ export const ADDITIONAL_TRANSLATIONS: Record<'ar' | 'es' | 'de' | 'it', Translat
       modelUnavailableDescription:
         'تُعرض صورة الطبق إلى حين إضافة نموذجه ثلاثي الأبعاد.',
       modelLoadError: 'تعذر تحميل هذا النموذج ثلاثي الأبعاد. يرجى المحاولة لاحقاً.',
+      arOnlyModel:
+        'يفتح نموذج USDZ هذا بالواقع المعزز على أجهزة iPhone وiPad المتوافقة. يلزم ملف GLB لعرض تفاعلي ثلاثي الأبعاد في المتصفح.',
       descriptionUnavailable: 'وصف هذا الطبق غير متوفر حالياً.',
       rotateLeft: 'تدوير إلى اليسار',
       rotateRight: 'تدوير إلى اليمين',

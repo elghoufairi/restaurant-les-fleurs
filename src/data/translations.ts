@@ -88,6 +88,7 @@ export interface TranslationSchema {
     modelUnavailableTitle: string;
     modelUnavailableDescription: string;
     modelLoadError: string;
+    arOnlyModel: string;
     descriptionUnavailable: string;
     rotateLeft: string;
     rotateRight: string;
@@ -329,6 +330,8 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       modelUnavailableDescription:
         'La photographie du plat est présentée en attendant que son modèle 3D soit ajouté.',
       modelLoadError: 'Impossible de charger ce modèle 3D. Veuillez réessayer plus tard.',
+      arOnlyModel:
+        'Ce modèle USDZ s’ouvre en réalité augmentée sur les iPhone et iPad compatibles. Un aperçu 3D dans le navigateur nécessite un fichier GLB.',
       descriptionUnavailable: 'La description de ce plat n’est pas encore disponible.',
       rotateLeft: 'Tourner à gauche',
       rotateRight: 'Tourner à droite',
@@ -605,6 +608,8 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       modelUnavailableDescription:
         'The dish photograph is shown while its 3D model is being prepared.',
       modelLoadError: 'This 3D model could not be loaded. Please try again later.',
+      arOnlyModel:
+        'This USDZ model opens in augmented reality on compatible iPhones and iPads. An interactive browser preview requires a GLB file.',
       descriptionUnavailable: 'A description for this dish is not available yet.',
       rotateLeft: 'Rotate left',
       rotateRight: 'Rotate right',

@@ -182,11 +182,11 @@ export function Dish3DViewer({
         </button>
 
         <div className="relative flex min-h-[min(56vh,32rem)] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_42%,rgba(212,175,55,0.12),transparent_58%),linear-gradient(145deg,#191714,#090909)] sm:min-h-[25rem] lg:min-h-[38rem]">
-          {modelSrc ? (
+          {modelSrc || iosSrc ? (
             <>
               <model-viewer
                 ref={modelRef}
-                src={modelSrc}
+                src={modelSrc ?? undefined}
                 ios-src={iosSrc ?? undefined}
                 poster={poster}
                 alt={`${dishName} — ${copy.imageAlt}`}
@@ -213,7 +213,12 @@ export function Dish3DViewer({
                   {copy.viewOnTable}
                 </button>
               </model-viewer>
-              {!modelLoaded && !modelFailed && (
+              {!modelSrc && iosSrc && (
+                <p className="pointer-events-none absolute inset-x-4 top-4 z-10 mx-auto max-w-md rounded-xl border border-gold-400/25 bg-noir-950/85 px-4 py-3 text-center text-xs leading-relaxed text-warmgray backdrop-blur-md">
+                  {copy.arOnlyModel}
+                </p>
+              )}
+              {modelSrc && !modelLoaded && !modelFailed && (
                 <div
                   className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-noir-950/20"
                   role="status"

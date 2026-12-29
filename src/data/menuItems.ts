@@ -199,7 +199,18 @@ const menuSeeds: MenuSeed[] = [
   ['eau-oulmes-1l', 'boissons', 'Eaux', 'Water', '1 L eau gazeuse Oulmes', '1 L Oulmes sparkling water', '20 DH', '/images/drink-botanical.jpg'],
 ];
 
-export const MENU_3D_MODELS: Partial<Record<string, Dish3DModelConfiguration>> = {};
+export const MENU_3D_MODELS: Partial<Record<string, Dish3DModelConfiguration>> = {
+  'salade-avocat-thon': {
+    glb: null,
+    usdz: '/images/Salade_3D.usdz',
+    enabled: true,
+  },
+  'crevettes-pil-pil': {
+    glb: '/models/crevettes_pil_pil.glb',
+    usdz: null,
+    enabled: true,
+  },
+};
 
 export const MENU_ITEMS: MenuItem[] = menuSeeds.map(
   ([id, category, groupFr, groupEn, nameFr, nameEn, priceMad, image]) => ({
